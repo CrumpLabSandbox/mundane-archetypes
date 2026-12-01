@@ -1,0 +1,23 @@
+{
+  "scenes": {
+    "bedroom": [], "doorway": ["inside", "outside"], "kitchen": ["stove", "sink", "fridge", "counter", "microwave"],
+    "table": [], "bathroom": [], "couch": [], "window": ["street", "fireescape", "airshaft", "highrise"],
+    "hallway": ["mailboxes", "stairs", "door", "buzzer"], "elevator": [],
+    "subwaycar": ["elevated"], "platform": ["wait", "stairs", "corridor", "elevated"], "turnstile": [],
+    "bus": ["stop", "inside", "driver"], "car": ["driving", "parked", "doublepark"], "bike": ["ride", "dock", "handoff"],
+    "street": ["plain", "crosswalk", "scaffold", "curb", "storefront", "back"], "gate": ["open", "close"], "stoop": [],
+    "bodega": [], "grocery": ["aisle", "checkout", "produce"], "laundromat": [],
+    "park": ["bench", "path", "court", "tables", "waterfront", "boardwalk"], "playground": [], "school": ["gate", "classroom"],
+    "library": [], "worship": ["church", "mosque", "synagogue", "temple"], "salon": ["barber", "braids", "nails"],
+    "counter": ["deli", "cafe", "pharmacy", "post", "bank", "dmv", "remit", "retail", "atm"],
+    "office": ["desk", "meeting", "timeclock", "breakroom"], "backhouse": ["line", "dish", "prep"],
+    "worksite": ["construction", "warehouse", "cleaning", "loading", "ward"], "waitingroom": ["clinic", "agency", "er"],
+    "phone": [], "still": ["table", "counter", "sill", "floor", "hand", "nightstand"]
+  },
+  "screens": ["chat", "feed", "battery", "bank", "alarm", "map", "call", "password", "gig", "weather", "photo", "video"],
+  "props": ["coffee", "mug", "thermos", "bottle", "phone", "keys", "wallet", "metrocard", "receipt", "cash", "coins", "envelope", "mail", "package", "form", "pen", "book", "notebook", "laptop", "newspaper", "alarm", "remote", "charger", "headphones", "glasses", "pill", "toothbrush", "towel", "comb", "tupperware", "sandwich", "takeout", "pizza", "plate", "pot", "kettle", "dishes", "sponge", "lunchbox", "groceries", "tote", "backpack", "laundrybag", "basket", "detergent", "trashbag", "cart", "stroller", "umbrella", "broom", "mop", "bucket", "shovel", "toolbox", "plant", "flowers", "candle", "beads", "lottery", "dominoes", "ball", "cane", "suitcase", "ac", "fan", "lamp", "chair", "shoes", "helmet", "deliverybag", "box", "handtruck", "badge"],
+  "poses": ["stand", "walk", "sit", "bend", "lean", "crouch", "lie", "reach"],
+  "wear": ["scrubs", "vest", "apron", "whites", "suit", "coat", "uniform", "hoodie", "pajamas", "robe", "backpack", "headphones"],
+  "wx": ["clear", "rain", "snow", "heat", "gray"],
+  "with": ["child", "teen", "elder", "baby", "partner", "friend", "coworker", "dog", "cat"]
+}

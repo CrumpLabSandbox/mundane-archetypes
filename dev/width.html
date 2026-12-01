@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out"></pre>
+<script>
+// Loads each view in a 390px iframe and reports its scroll width (horizontal overflow check).
+const views = ['', '#/canon', '#/a/VI.1', '#/lives', '#/life/nadia', '#/hours', '#/about'];
+const f = document.createElement('iframe'); f.style.cssText = 'width:390px;height:900px;border:0'; document.body.append(f);
+(async () => { for (const v of views) { f.src = '../index.html' + v; await new Promise(r => setTimeout(r, 1500));
+  const d = f.contentDocument.documentElement, wide = [...f.contentDocument.querySelectorAll('main *')].filter(e => e.getBoundingClientRect().right > 392).slice(0, 3).map(e => e.tagName + '.' + e.className);
+  document.getElementById('out').textContent += `${v || 'cover'} ${d.scrollWidth} ${wide.join(' ')}\n`; } document.title = 'done'; })();
+</script>

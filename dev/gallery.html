@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>scene gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>
+  body { margin: 12px; background: #f4ecd8; font: 12px monospace; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 8px; }
+  figure { margin: 0; border: 2.5px solid #27231f; aspect-ratio: 4/3; position: relative; background: #fff; }
+  figure svg { width: 100%; height: 100%; display: block; }
+  figcaption { position: absolute; left: 0; top: 0; background: #fff8; padding: 1px 4px; font-size: 10px; }
+</style>
+<div id="defs"></div><div class="grid" id="grid"></div>
+<script type="module">
+// ?scene=NAME                     7 panels across the times of day, cycling weather/crowd/companions
+//   &kinds=a,b  &props=x,y  &poses=sit,stand  &screens=..   one row per value (whichever list is given)
+//   &v={"wear":"apron"}           JSON merged into every panel's options
+//   &cols=4 &who=marisol          &scene=_props shows every prop; &scene=_people shows the figure sheet
+import { DEFS, P, rect, line, rng } from '../js/ink.js';
+import { renderPanel } from '../js/panel.js';
+import { PROPS, prop } from '../js/props.js';
+import { person, makeLook, animal, baby } from '../js/figure.js';
+import PEOPLE from '../data/people.js';
+const q = new URLSearchParams(location.search), scene = q.get('scene') || 'subwaycar';
+document.getElementById('defs').innerHTML = DEFS;
+const grid = document.getElementById('grid');
+grid.style.setProperty('--cols', q.get('cols') || 4);
+const fig = (svg, label) => grid.insertAdjacentHTML('beforeend', `<figure>${svg}<figcaption>${label}</figcaption></figure>`);
+const wrap = inner => `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="${P.cream}"/>${inner}</svg>`;
+if (scene === '_props') {
+  for (const [name, d] of Object.entries(PROPS)) {
+    const s = Math.min(330 / d.w, 230 / d.h);
+    fig(wrap(line(0, 265, 400, 265) + prop(name, 200, 265, s)), `${name} ${d.w}x${d.h}`);
+  }
+} else if (scene === '_held') {
+  const r = rng(5);
+  for (const name of Object.keys(PROPS)) fig(wrap(line(0, 280, 400, 280) + person(makeLook(r), { x: 120, y: 280, s: 2.4, arm: 'fwd', carry: name }) + person(makeLook(r), { x: 280, y: 280, s: 2.4, pose: 'walk', carry: name, face: -1 })), name);
+} else if (scene === '_people') {
+  const r = rng(11), poses = ['stand', 'walk', 'sit', 'bend', 'lean', 'crouch'], arms = ['down', 'fwd', 'out', 'up', 'mouth', 'lap', 'push', 'hip'];
+  for (const [id, p] of Object.entries(PEOPLE)) fig(wrap(line(0, 270, 400, 270) + [1, 0, 2, -1].map((f, i) => person(p.look, { x: 60 + i * 95, y: 270, s: 2.1, face: f, pose: i == 3 ? 'walk' : 'stand' })).join('')), id);
+  for (const pose of poses) fig(wrap(line(0, 270, 400, 270) + [1, 0, 2, -1].map((f, i) => person(makeLook(r), { x: 60 + i * 95, y: 270, s: 2, face: f, pose })).join('')), pose);
+  for (const arm of arms) fig(wrap(line(0, 270, 400, 270) + [1, 0, 2, -1].map((f, i) => person(makeLook(r, { age: ['adult', 'elder', 'teen', 'child'][i] }), { x: 60 + i * 95, y: 270, s: 2, face: f, arm, carry: i % 2 ? 'coffee' : null })).join('')), 'arm ' + arm);
+  fig(wrap(line(0, 270, 400, 270) + animal('dog', 70, 270, 2.5) + animal('cat', 180, 270, 2.5) + animal('pigeon', 260, 270, 2.5) + animal('rat', 330, 270, 2.5) + baby(makeLook(r), 200, 100, 3)), 'animals');
+} else {
+  const times = ['08:10', '13:00', '16:20', '18:40', '22:15', '03:10', '05:50'];
+  const wxs = ['clear', 'clear', 'rain', 'clear', 'clear', 'snow', 'gray'], withs = [[], ['child'], [], ['dog'], ['elder'], [], ['baby']];
+  const whos = ['f-adult', 'm-elder', 'x-teen', 'm-adult', 'f-elder', 'f-adult', 'm-adult'];
+  const base = JSON.parse(q.get('v') || '{}');
+  let key = 'kind', vals = [''];
+  for (const [param, k] of [['kinds', 'kind'], ['props', 'prop'], ['poses', 'pose'], ['screens', 'screen']]) if (q.get(param)) { key = k; vals = q.get(param).split(','); }
+  let n = 0;
+  for (const val of vals) times.forEach((t, i) => {
+    const v = { scene, who: whos[i], wx: wxs[i], crowd: i % 4, with: withs[i], ...(val ? { [key]: val } : {}), ...base };
+    fig(renderPanel({ id: `g${scene}${val}${n++}`, t, w: q.get('who') || undefined, v }), `${val} ${t} ${v.wx} c${v.crowd} ${v.with}`);
+  });
+}
+</script>
