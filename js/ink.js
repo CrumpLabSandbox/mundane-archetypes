@@ -86,7 +86,11 @@ ${pt('checker', 16, 16, `<rect width="8" height="8" fill="${INK}" opacity="0.25"
 </defs></svg>`;
 
 // ---- colour -------------------------------------------------------------
-const h2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+// accepts #rgb and #rrggbb
+const h2 = h => {
+  if (h.length === 4) h = '#' + [...h.slice(1)].map(ch => ch + ch).join('');
+  return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+};
 export function mix(a, b, t = 0.5) {
   const x = h2(a), y = h2(b);
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');

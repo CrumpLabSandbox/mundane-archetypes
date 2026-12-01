@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio · Mundane Archetypes</title>
+  <meta name="description" content="Build characters, compose panels and assemble a short comic of New York life, drawn by the same engine as the book.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body class="studio">
+  <header class="bar">
+    <a class="home" href="index.html#/">Mundane Archetypes</a>
+    <nav>
+      <a href="index.html#/canon">The Book</a>
+      <a href="studio.html" class="on">Studio</a>
+    </nav>
+  </header>
+  <div id="defs"></div>
+  <main id="studio">
+    <div class="st-head">
+      <div>
+        <p class="kicker">The Studio</p>
+        <h1>Make a page of the city</h1>
+      </div>
+      <div class="st-tabs" role="tablist">
+        <button role="tab" data-tab="characters">Characters</button>
+        <button role="tab" data-tab="panel">Panel</button>
+        <button role="tab" data-tab="story">Story</button>
+        <button class="st-settings" data-open="settings" title="Settings: Claude, model, library">Settings</button>
+      </div>
+    </div>
+    <p class="st-status" id="st-status" aria-live="polite"></p>
+    <section id="tab-characters" class="st-tab" role="tabpanel" hidden></section>
+    <section id="tab-panel" class="st-tab" role="tabpanel" hidden></section>
+    <section id="tab-story" class="st-tab" role="tabpanel" hidden></section>
+    <noscript><p class="loading">The Studio needs JavaScript.</p></noscript>
+  </main>
+  <div id="print-root" aria-hidden="true"></div>
+  <footer class="foot">
+    <p>Everything is drawn in your browser. Your characters and stories are saved in this browser only. <a href="index.html#/about">Colophon</a></p>
+  </footer>
+  <script type="module" src="js/studio/main.js"></script>
+</body>
+</html>

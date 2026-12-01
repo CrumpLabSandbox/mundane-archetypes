@@ -5,6 +5,12 @@
 //   grip    where a hand holds it
 //   ground  true if it stands on the floor beside the person rather than hanging from a hand
 // Props are also shown large as still lifes (scale 10+), so give them honest detail.
+import FOOD from './props/food.js';
+import HOME from './props/home.js';
+import WEAR from './props/wear.js';
+import WORK from './props/work.js';
+import STREET from './props/street.js';
+import LEISURE from './props/leisure.js';
 import { INK, P, SKIN, rect, circle, ellipse, path, poly, line, text, capsule, scaled, shade, mix, g, rng } from './ink.js';
 
 // ---- small helpers ------------------------------------------------------
@@ -666,6 +672,14 @@ export const PROPS = {
       + barcode(-2.4, -1.7, 4.8, 1.1, 12),
   },
 };
+for (const k in PROPS) PROPS[k].cat ||= 'core';
+// Category files add the rest of the ~750 objects. Names must be unique across files.
+for (const [cat, set] of Object.entries({ food: FOOD, home: HOME, wear: WEAR, work: WORK, street: STREET, leisure: LEISURE })) {
+  for (const [k, d] of Object.entries(set)) {
+    if (PROPS[k]) { console.warn('duplicate prop', k, cat); continue; }
+    PROPS[k] = { ...d, cat: d.cat || cat };
+  }
+}
 
 // prop(name, x, y, s, { anchor: 'base' | 'grip', flip })
 // Places the prop's bottom-centre (or its grip point) at (x,y), scaled by s.

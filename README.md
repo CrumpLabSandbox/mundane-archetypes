@@ -38,6 +38,14 @@ An observance looks like this:
   v: { scene: 'subwaycar', pose: 'reach', prop: 'coffee', crowd: 3, sign: 'R' } }
 ```
 
+## The Studio
+
+`studio.html` lets visitors make their own pages with the same drawing engine: build characters (or start from the book's 24 people), compose panels (location, time, weather, cast, poses, props, animals, camera, balloons), and lay them out as comic pages. Stories autosave in the browser and export as JSON, PNG pages or print/PDF. Each step can also be described in words to Claude, using the visitor's own Anthropic API key (kept in their browser's localStorage only) or a proxy URL; every dropdown works without one. Code: `js/studio/*.js`, `css/studio.css`; contract in `dev/STUDIO.md`.
+
+Test hooks: `studio.html?demo=1` loads a demo story, `&test=1` runs a JSON round trip and PNG export, `&uitest=1` drives the controls, `?dry=panel` shows a Claude request without sending it.
+
+The Studio draws from a shared library: 535 named NYC locations built on 97 set bases (`js/sets/`), 846 objects (`js/props/`), 210 animals (`js/animals/`), and character looks with 40 hair styles, 21 kinds of headwear, 16 tops, 15 outer layers, 20 accessories, 12 expressions and 11 poses (`js/figure.js`). `js/stage.js` composes a story panel from a set, a cast, a camera shot and balloons; `js/catalog.js` lists every option for the dropdowns and for Claude.
+
 ## Working on it
 
 ```sh

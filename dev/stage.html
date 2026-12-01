@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>stage test</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>
+  body { margin: 12px; background: #f4ecd8; font: 12px monospace; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 8px; }
+  figure { margin: 0; border: 2.5px solid #27231f; position: relative; background: #fff; }
+  figure svg { width: 100%; height: 100%; display: block; }
+  figcaption { position: absolute; left: 0; bottom: 0; background: #fff8; padding: 1px 4px; font-size: 10px; }
+</style>
+<div id="defs"></div><div class="grid" id="grid"></div>
+<script type="module">
+// Story-panel test sheet. ?location=ID (default: first) &t=HH:MM &aspect=1.333 &cols=3
+//   &scene=kitchen renders a book scene instead of a location.  &all=1 shows one wide panel per location.
+import { DEFS } from '../js/ink.js';
+import { renderStory } from '../js/stage.js';
+import { LOCATIONS } from '../js/sets/index.js';
+import PEOPLE from '../data/people.js';
+const q = new URLSearchParams(location.search), grid = document.getElementById('grid');
+document.getElementById('defs').innerHTML = DEFS;
+grid.style.setProperty('--cols', q.get('cols') || 3);
+const aspect = +(q.get('aspect') || 4 / 3);
+const characters = Object.fromEntries(Object.entries(PEOPLE).map(([id, p]) => [id, { id, name: p.name, look: p.look }]));
+const fig = (svg, label) => grid.insertAdjacentHTML('beforeend', `<figure style="aspect-ratio:${aspect}">${svg}<figcaption>${label}</figcaption></figure>`);
+const loc = q.get('location') || LOCATIONS[0]?.id, scene = q.get('scene');
+const where = scene ? { scene, kind: q.get('kind') || undefined } : { location: loc };
+if (q.get('all')) {
+  for (const l of LOCATIONS) fig(renderStory({ location: l.id, t: q.get('t') || '10:30', seed: 7, crowd: 2, cast: [{ who: 'marisol' }, { who: 'desmond' }] }, { characters }, aspect).svg, `${l.id} (${l.base})`);
+} else {
+  const cast = [
+    { who: 'marisol', pose: 'stand', prop: 'coffee', expression: 'tired' },
+    { who: 'desmond', pose: 'stand', expression: 'smile', arm: 'wave' },
+    { who: 'extra:f-elder', slot: 'back-right' },
+  ];
+  const balloons = [{ type: 'speech', who: 1, text: 'Morning! Rain again, huh?' }, { type: 'speech', who: 0, text: 'Every day this week.' }];
+  const cases = [
+    ['wide', { camera: { shot: 'wide' }, caption: 'Monday. 7:42 a.m.' }],
+    ['medium on 0', { camera: { shot: 'medium', focus: 0 } }],
+    ['close on 1', { camera: { shot: 'close', focus: 1 }, balloons: [{ type: 'shout', who: 1, text: 'HEY! You forgot your change!' }] }],
+    ['extreme-close 0', { camera: { shot: 'extreme-close', focus: 0 }, balloons: [{ type: 'thought', who: 0, text: 'Nine more minutes.' }] }],
+    ['over-shoulder 1', { camera: { shot: 'over-shoulder', focus: 1 }, balloons: [{ type: 'whisper', who: 1, text: 'Don\'t tell anyone.' }] }],
+    ['low angle, sfx', { camera: { shot: 'medium', focus: 0, angle: 'low' }, balloons: [{ type: 'sfx', text: 'SPLASH' }] }],
+    ['night crowd 3', { t: '22:40', crowd: 3 }],
+    ['dawn rain', { t: '06:10', wx: 'rain', crowd: 1 }],
+    ['snow', { t: '13:10', wx: 'snow', crowd: 2, animals: [{ kind: 'dog', slot: 'right' }] }],
+  ];
+  cases.forEach(([label, extra], i) => fig(renderStory({ ...where, t: '08:10', seed: 40 + i, cast, balloons, ...extra }, { characters }, aspect).svg, label));
+}
+</script>
