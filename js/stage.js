@@ -299,11 +299,11 @@ export function renderStory(panel = {}, ctx = {}, aspect = 4 / 3) {
   // mood 'memory': the past, drawn faded and warm, with a soft paper vignette
   if (panel.mood === 'memory') {
     const f = uid('mem');
-    scene = `<filter id="${f}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.52 0.52 0.13 0 0.05  0.43 0.55 0.12 0 0.04  0.33 0.43 0.14 0 0.03  0 0 0 1 0"/></filter>`
+    scene = `<filter id="${f}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.56 0.5 0.12 0 0.02  0.45 0.54 0.11 0 0.01  0.34 0.42 0.16 0 0  0 0 0 1 0"/></filter>`
       + `<g filter="url(#${f})">${scene}</g>`
-      + `<rect width="${W}" height="${H}" fill="#f4e6c6" opacity="0.22"/>`
-      + `<rect x="-6" y="-6" width="${W + 12}" height="${H + 12}" rx="34" fill="none" stroke="#f6ecd4" stroke-width="30" opacity="0.75"/>`
-      + `<rect x="9" y="9" width="${W - 18}" height="${H - 18}" rx="22" fill="none" stroke="#f6ecd4" stroke-width="6" opacity="0.6"/>`;
+      // a light warm wash and a narrow paper edge: faded, but every line stays sharp
+      + `<rect width="${W}" height="${H}" fill="#f4e6c6" opacity="0.1"/>`
+      + `<rect x="-2" y="-2" width="${W + 4}" height="${H + 4}" rx="18" fill="none" stroke="#f6ecd4" stroke-width="10" opacity="0.85"/>`;
   }
   const svg = `<svg class="pv story" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img">`
     + `<rect width="${W}" height="${H}" fill="${PAPER}"/>` + scene + words + `</svg>`;

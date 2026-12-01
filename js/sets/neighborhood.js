@@ -228,10 +228,10 @@ const chimney = (M, u, v0, v1, w, col) => box(M, u, u + 2.4, v0, v1, w - 2.2, w,
 // ---- houses ---------------------------------------------------------------------------
 // Each draws into frame M from u0, W feet wide, front face at w = 0; S = season state. Returns { s, foot: [u, w], light }.
 // foot is the ground at the bottom of the steps; yard is the kind of front garden edge it likes.
-const WIDTH = { 'tudor-row': 18, victorian: 26, frame: 22, 'brick-two-family': 21, 'semi-detached': 34, church: 42, 'apartment-building': 62, 'grand-victorian': 50, meetinghouse: 50 };
-const SETBACK = { 'apartment-building': 9, church: 4, meetinghouse: -8, 'grand-victorian': -16 };
-const YARD = { 'tudor-row': 'brick-wall', victorian: 'hedge', frame: 'chain', 'brick-two-family': 'iron', 'semi-detached': 'hedge', church: 'iron', 'apartment-building': 'iron', 'grand-victorian': 'hedge', meetinghouse: 'hedge' };
-const HEIGHT = { 'tudor-row': 34, victorian: 38, frame: 30, 'brick-two-family': 26, 'semi-detached': 33, church: 40, 'apartment-building': 40, 'grand-victorian': 46, meetinghouse: 46 };
+const WIDTH = { 'tudor-row': 18, victorian: 26, frame: 22, 'brick-two-family': 21, 'semi-detached': 34, church: 42, 'apartment-building': 62, 'grand-victorian': 50, meetinghouse: 50, school: 64 };
+const SETBACK = { 'apartment-building': 9, church: 4, meetinghouse: -8, 'grand-victorian': -16, school: 6 };
+const YARD = { 'tudor-row': 'brick-wall', victorian: 'hedge', frame: 'chain', 'brick-two-family': 'iron', 'semi-detached': 'hedge', church: 'iron', 'apartment-building': 'iron', 'grand-victorian': 'hedge', meetinghouse: 'hedge', school: 'iron' };
+const HEIGHT = { 'tudor-row': 34, victorian: 38, frame: 30, 'brick-two-family': 26, 'semi-detached': 33, church: 40, 'apartment-building': 40, 'grand-victorian': 46, meetinghouse: 46, school: 42 };
 const DETACHED = t => !['tudor-row', 'apartment-building'].includes(t);
 
 function tudorUnit(c, M, u0, W, S, o) {
@@ -561,7 +561,7 @@ function apartmentBuilding(c, M, u0, W, S, o) {
   return { s, foot: [um, 4], light: null };
 }
 
-const HOUSE = { 'tudor-row': tudorUnit, victorian, frame: frameHouse, 'brick-two-family': brickTwoFamily, 'semi-detached': semiDetached, church, 'apartment-building': apartmentBuilding, 'grand-victorian': grandVictorian, meetinghouse };
+const HOUSE = { 'tudor-row': tudorUnit, victorian, frame: frameHouse, 'brick-two-family': brickTwoFamily, 'semi-detached': semiDetached, church, 'apartment-building': apartmentBuilding, 'grand-victorian': grandVictorian, meetinghouse, school: (c, M, u0, W, S) => schoolBuilding(c, M, u0, W, S) };
 const KINDS = Object.keys(HOUSE);
 
 // Turn opts.houses into a laid-out row: [{ type, u0, W, units, gapAfter }]
@@ -632,13 +632,13 @@ function leafScatter(c, M, u0, u1, w0, w1, n, sz = 0.35) {
 }
 function yard(c, M, h, feet, S, o = {}) {
   const r = c.r, u0 = h.u0 - (o.padL || 0), u1 = h.u0 + h.W + (o.padR || 0), kind = h.opts.yard || o.yard || YARD[h.type], back = h.setback;
-  let s = Q(M, [[u0, 0.01, YD], [u1, 0.01, YD], [u1, 0.01, back], [u0, 0.01, back]], h.type === 'apartment-building' ? mix(P.concrete, P.gray, 0.3) : S.grass, { sw: 0 });
-  if (h.type !== 'apartment-building' && M.k > 1.5 && !S.snow) s += Q(M, [[u0, 0.01, YD], [u1, 0.01, YD], [u1, 0.01, back], [u0, 0.01, back]], pat('dots'), { sw: 0, op: 0.25 });
+  let s = Q(M, [[u0, 0.01, YD], [u1, 0.01, YD], [u1, 0.01, back], [u0, 0.01, back]], h.type === 'apartment-building' || h.type === 'school' ? mix(P.concrete, P.gray, 0.3) : S.grass, { sw: 0 });
+  if (h.type !== 'apartment-building' && h.type !== 'school' && M.k > 1.5 && !S.snow) s += Q(M, [[u0, 0.01, YD], [u1, 0.01, YD], [u1, 0.01, back], [u0, 0.01, back]], pat('dots'), { sw: 0, op: 0.25 });
   // paths from each set of steps to the sidewalk
   for (const [fu, fw] of feet) s += Q(M, [[fu - 1.8, 0.02, YD], [fu + 1.8, 0.02, YD], [fu + 1.8, 0.02, fw + back], [fu - 1.8, 0.02, fw + back]], h.type === 'tudor-row' ? mix(P.brick, P.sand, 0.45) : mix(P.concrete, P.white, 0.2), { sw: 0.8 });
   if (h.opts.park) s += Q(M, [[h.opts.park[0], 0.02, YD], [h.opts.park[1], 0.02, YD], [h.opts.park[1], 0.02, -30], [h.opts.park[0], 0.02, -30]], '#7a7772', { sw: 0.8 });
   // foundation plantings and a garden tree or two
-  if (h.type !== 'apartment-building') {
+  if (h.type !== 'apartment-building' && h.type !== 'school') {
     for (let u = u0 + 1.8; u < u1 - 1; u += r.range(3.2, 5.5)) if (!feet.some(([fu]) => Math.abs(fu - u) < 3.4)) s += shrub(c, M, u, back + r.range(1.2, 3.5), r.range(1, 1.9), S);
     if (S.season === 'spring' && !S.snow) for (let i = 0; i < 10; i++) { const u = r.range(u0 + 1, u1 - 1), w = r.range(YD - 3, YD - 1.6); s += blob(M, u, 0.7, w, 0.22, r.pick([P.red, P.yellow, P.pink, P.white]), { sw: 0.4 }); }
     if (S.season === 'summer' && !S.snow) for (let i = 0; i < 3; i++) s += blob(M, r.range(u0 + 2, u1 - 2), 1.6, back + 2.5, 0.9, r.pick(['#8fa8d8', '#d8a0c0', P.white]), { sw: 0.7 });
@@ -825,10 +825,15 @@ export const bases = {
   //   'semi-detached', 'grand-victorian', 'church', 'meetinghouse', 'apartment-building'], season ('fall'|'summer'|'winter'|'spring'),
   //   leaves (0-1 left on the trees), leafLitter (0-1 drifts on the ground), shade (dappled tree shade), cars (true|false|'packed'),
   //   driveways ('empty' | 'cars'), backdrop ('none'|'apartments'), oneWay (bike lane), bikeLaneCar, trees (true), view.
+  // view 'street' (across the roadway from our curb) adds: parked (0-1, both parking lanes), doubleParked, sweeper, buses (0-10),
+  //   trucks (0-6 garbage trucks), filmShoot, parkingGap (a car-length gap mid-block), oneWay (one-way street: arrow, no centre line),
+  //   nearParked (0-1, our side's parking lane; default from parked, 0 with doubleParked),
+  //   lampX, treeX (far-side tree positions), bins. Slots: near-lane, lane, double-parked, far-lane (scaled for the big-vehicle
+  //   props), parking-gap (scaled for the car props), far-sidewalk(-left|-right), at-gate, on-stoop, in-street, crew-chair (film).
   'mixed-house-block': {
     label: 'Residential block: Tudor rows, frame houses, driveways',
     draw(c) {
-      return (c.opts.view === 'down-the-block' ? downTheBlock : sidewalkView)(c);
+      return (c.opts.view === 'down-the-block' ? downTheBlock : c.opts.view === 'street' ? streetView : sidewalkView)(c);
     },
   },
 };
@@ -853,6 +858,17 @@ export const locations = [
     opts: { signal: 'stop', apartments: true, houses: [{ type: 'tudor-row', units: 3 }, 'victorian', 'frame'] }, tags: ['street', 'residential', 'corner'] },
   { id: 'school-bus-corner', name: 'Corner where the school buses line up', hood: 'Brooklyn', base: 'residential-corner',
     opts: { signal: 'light', buses: 5, houses: ['brick-two-family', 'frame', 'victorian'] }, tags: ['street', 'residential', 'corner', 'school'] },
+  // view 'street': from our curb straight across the roadway (vehicles side-on in their lanes)
+  { id: 'alternate-side-parking-day', name: 'Alternate-side parking day', hood: 'Brooklyn', base: 'mixed-house-block',
+    opts: { view: 'street', houses: ['frame', { type: 'tudor-row', units: 3 }, 'victorian'], parked: 1, doubleParked: true, sweeper: true, oneWay: true }, tags: ['street', 'residential'] },
+  { id: 'street-packed-with-school-buses', name: 'Street packed with school buses', hood: 'Brooklyn', base: 'mixed-house-block',
+    opts: { view: 'street', houses: ['brick-two-family', 'school', 'frame'], buses: 8, season: 'fall', leaves: 0.6 }, tags: ['street', 'residential'] },
+  { id: 'garbage-trucks-idling-on-the-block', name: 'Garbage trucks idling on the block', hood: 'Brooklyn', base: 'mixed-house-block',
+    opts: { view: 'street', houses: ['brick-two-family', 'semi-detached', 'brick-two-family'], trucks: 4, parked: 0.6, leaves: 0.45 }, tags: ['street', 'residential'] },
+  { id: 'parallel-parking-practice', name: 'Parallel parking practice', hood: 'Brooklyn', base: 'mixed-house-block',
+    opts: { view: 'street', houses: ['victorian', 'frame', 'brick-two-family'], parked: 0.9, parkingGap: true }, tags: ['street', 'residential'] },
+  { id: 'film-shoot-on-the-block', name: 'Film shoot on the block', hood: 'Brooklyn', base: 'mixed-house-block',
+    opts: { view: 'street', houses: ['frame', 'grand-victorian', { type: 'tudor-row', units: 2 }], filmShoot: true, parked: 0.5, season: 'fall', leaves: 0.5 }, tags: ['street', 'residential'] },
 ];
 
 const MIXES = [
@@ -1358,7 +1374,7 @@ function cornerView(c) {
       const h = { ...row[0], u0: flip ? -(u + row[0].W) : u, i: k };
       const d = M.depth(h.u0 + h.W / 2, h.setback);
       if (d > 2) items.push({ d: d + 8, fn: () => {
-        const dh = h.type === 'school' ? null : drawHouse(c, M, h, S);
+        const dh = drawHouse(c, M, h, S);
         let s2 = dh.s + yard(c, M, { ...h, opts: { ...h.opts, park: dh.park } }, dh.feet, S);
         if (h.opts.corner) s2 += sideWall(c, shifted(M, h.setback, h.u0), flip ? h.u0 + h.W : h.u0, -90, 0, h.opts.floors || 6, null, { fireEscape: true });
         return s2;
@@ -1469,5 +1485,401 @@ function cornerView(c) {
     crossing: { ...atXZ(7, -6.5, 1.12), face: 1 }, 'crossing-left': { ...atXZ(-6.5, 8, 1.12), face: -1 }, 'far-corner': atXZ(RW + 5, RW + 5, 1.1),
   };
   const crowd = [[RW + 6, RW + 4], [RW + 3, RW + 16], [-6, RW + 6], [RW + 6, -6], [-6, 16], [16, -6], [-2.5, -6.5], [-6.5, -2.5], [-11, -4], [-4, -11]].map(([X, Z]) => atXZ(X, Z, 1.15));
+  return { back, front, slots, crowd };
+}
+
+// ---- view 'street': from our curb, straight across the roadway at the far side -------------------------------------------
+// A raised camera (eye about 20 ft) looks square across the street. Depth D is in feet from the camera: our curb 41,
+// near parking lane 41–49, travel lane 49–67, far parking lane 67–75, far curb 75, far sidewalk 75–87,
+// front gardens 87–101, house fronts 101. Ground lines of constant depth are horizontal; everything standing is side-on.
+const SV = { DN: 41, DF: 101, kF: 3.9 };
+SV.fy = SV.kF * SV.DF; SV.A = 116.5 / (1 / SV.DN - 1 / SV.DF); SV.cy = 175 - SV.A / SV.DF;
+const svY = (D, Y = 0) => f1(SV.cy + (SV.A - SV.fy * Y) / D);       // screen y of a point Y ft up at depth D
+const svK = D => SV.fy / D;                                         // px per foot at depth D
+const svX = (xf, D) => f1(200 + (xf - 200) * SV.DF / D);            // a screen x at the house fronts, carried to depth D
+const svXw = (X, D) => f1(200 + SV.fy * X / D);                     // world x (ft from the centre line) at depth D
+// vehicles and people are drawn a little larger than true so they read against the houses
+const VCH = 1.25, PCH = 1.9;
+const vS = D => +(svK(D) * VCH / 4.4).toFixed(3);                   // the big-vehicle props (bus, garbage truck, sweeper, grip truck)
+const cS = D => +(svK(D) * VCH / 6.8).toFixed(3);                   // the car props (student-driver-car, speeding-car)
+const kS = D => +(svK(D) * VCH / 14.3).toFixed(3);                  // car() in this file
+const pS = D => +(svK(D) * 5.7 * PCH / 100).toFixed(3);             // people and street props (an adult is 100 units)
+const LANE = { near: 42.5, lane: 52, double: 61, far: 68.5 };       // the near side of a vehicle in each lane
+const ROADY = -0.5;
+const wheelY = lane => svY(LANE[lane], ROADY);
+// A prop mirrored with flip keeps its lettering readable: each <text> is mirrored back about its own x.
+const unflipText = svg => svg.replace(/<text x="([-\d.]+)"([^>]*)>/g, (m, x, rest) => {
+  const mt = `matrix(-1 0 0 1 ${+(2 * x).toFixed(2)} 0)`;
+  rest = rest.replace(/text-anchor="(start|end)"/, (q, a) => `text-anchor="${a === 'start' ? 'end' : 'start'}"`);
+  return /transform="/.test(rest) ? `<text x="${x}"${rest.replace(/transform="([^"]*)"/, `transform="${mt} $1"`)}>` : `<text x="${x}"${rest} transform="${mt}">`;
+});
+const fprop = (name, x, y, s, flip) => (flip ? unflipText(prop(name, x, y, s, { flip: true })) : prop(name, x, y, s));
+// a small figure: outer scale thins its ink so distant people don't go heavy
+const smallPerson = (look, x, y, s, o = {}) => { const th = clamp(s / 0.7, 0.4, 1); return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${th})">${person(look, { ...o, x: 0, y: 0, s: s / th })}</g>`; };
+
+// Someone sitting behind the wheel of car() (sedan or suv), nose right; o: paper, cup
+function carDriver(c, x, y, s, flip, o = {}) {
+  const L = makeLook(c.r, { age: c.r.pick(['young', 'adult', 'middle', 'middle', 'elder']) });
+  const t = scaled(x, y, s, () => {
+    let q = path('M-6 -48Q-5 -55.5 5 -55.5L16 -55.5Q25 -55.5 26 -48Z', L.outerC || L.top, { sw: 1.1 });
+    q += circle(11, -59.6, 6.3, L.skin, { sw: 1.1 }) + circle(16.4, -60.4, 0.9, INK, { sw: 0 }) + path('M17 -58.6l1.6 1.2', 'none', { sw: 0.9 });
+    q += L.headwear === 'cap' || L.headwear === 'beanie' ? path('M4.6 -60.4Q4.6 -67.6 11 -67.6Q17.2 -67.6 17.4 -61.4L19.6 -61Z', L.headC || P.navy, { sw: 0.9 })
+      : L.hair === 'bald' ? '' : path('M4.7 -59.6Q4.6 -66.6 11 -66.4Q16.8 -66.4 17.3 -61.6Q14 -63.6 10.6 -62.8Q7.6 -62.2 6.6 -58.6Z', L.hairC, { sw: 0.9 });
+    if (o.paper) q += path('M14 -64.4L25.2 -63L25 -52.4L13.6 -53.2Z', '#efeadc', { sw: 0.9 }) + line(15.6, -61, 23.6, -60.2, { sw: 0.5, op: 0.5 }) + line(15.6, -58.4, 23.6, -57.6, { sw: 0.5, op: 0.5 }) + line(15.6, -55.8, 21, -55.4, { sw: 0.5, op: 0.5 });
+    else if (o.cup) q += rect(18.6, -57, 3.6, 5, P.white, { sw: 0.7 }) + rect(18.6, -57, 3.6, 1.2, P.brick, { sw: 0 });
+    return q;
+  }, flip);
+  if (after(c) && o.phone) c.glow(circle(f1(x + (flip ? -1 : 1) * 19 * s), f1(y - 56 * s), f1(5 * s), '#bcd8ff', { sw: 0, op: 0.5 }));
+  return t;
+}
+// Grit and dust kicked up at a sweeper's broom, centred on (x, y), size k (px per foot)
+function sweepDust(c, x, y, k, dir) {
+  const r = c.r;
+  let s = '';
+  for (let i = 0; i < 16; i++) {
+    const dx = r.range(-2.6, 3.4) * k * dir, dy = -r.range(0, 2.6) * k, rr = r.range(0.5, 1.3) * k;
+    s += ellipse(f1(x + dx), f1(y + dy), f1(rr * 1.3), f1(rr), r.pick(['#cbbf9f', '#b7ab8c', '#d9d0b6', '#a89c80']), { sw: 0, op: r.range(0.35, 0.6) });
+  }
+  for (let i = 0; i < 10; i++) s += circle(f1(x + r.range(-2, 3) * k * dir), f1(y - r.range(0, 1.6) * k), f1(r.range(0.08, 0.18) * k), r.pick(['#8b5a33', '#6e665a', '#d98b2b']), { sw: 0 });
+  return g(s);
+}
+// A grip cart: a rolling two-tier cart with cases, apple boxes, coiled cable and a few stands (person units).
+const gripCart = (x, y, s, flip) => scaled(x, y, s, () => {
+  let q = rect(-30, -8, 60, 3, '#4a4d4a', { sw: 1 }) + rect(-30, -30, 60, 3, '#4a4d4a', { sw: 1 });
+  for (const px of [-29, 28]) q += rect(px, -40, 2.2, 34, P.steel, { sw: 0.8 });
+  q += capsule([[-29, -40], [-29, -46], [-23, -46]], 1.4, P.steel);
+  q += rect(-27, -20, 16, 12, '#22262e', { sw: 0.9, rx: 1 }) + rect(-9, -18, 14, 10, '#9aa5ab', { sw: 0.9, rx: 1 }) + rect(7, -21, 19, 13, '#c8a56a', { sw: 0.9 });
+  q += rect(-26, -42, 22, 12, '#c8a56a', { sw: 0.9 }) + rect(-23, -39, 16, 6, mix('#c8a56a', INK, 0.25), { sw: 0 }) + circle(10, -36, 6, '#22201d', { sw: 1 }) + circle(10, -36, 3, mix(P.gray, INK, 0.4), { sw: 0.7 });
+  for (const sx of [18, 22, 26]) q += line(sx, -30, sx + 2, -66, { sw: 1.2, stroke: P.steel });
+  q += rect(14, -70, 16, 10, '#22201d', { sw: 0.8 });
+  for (const wx of [-24, 24]) q += circle(wx, -3, 3, '#22201d', { sw: 0.8 });
+  return q;
+}, flip);
+// The paper sign a film shoot tapes up on poles (invented production; person units, bottom at the tape)
+const filmSign = (x, y, s) => scaled(x, y, s, () => rect(-11, -30, 22, 30, '#f2ea52', { sw: 0.9 }) + rect(-11, -30, 22, 7, '#e0412f', { sw: 0 })
+  + text(0, -24.6, 'NO PARKING', { size: 3.6, fill: '#fff', weight: 700, font: 'Helvetica,Arial,sans-serif' })
+  + text(0, -18, 'FILMING', { size: 4.2, weight: 700, font: 'Helvetica,Arial,sans-serif' }) + text(0, -12.6, 'TUES–WED', { size: 3, font: 'Helvetica,Arial,sans-serif' })
+  + text(0, -8, '“THE LONG SUMMER”', { size: 2.3, font: 'Helvetica,Arial,sans-serif' }) + text(0, -4.2, 'OLD MILL PICTURES', { size: 2.2, font: 'Helvetica,Arial,sans-serif' })
+  + rect(-12, -31.2, 5, 2.4, '#e9e6dc', { sw: 0, op: 0.85 }) + rect(7, -31.2, 5, 2.4, '#e9e6dc', { sw: 0, op: 0.85 }));
+// A small arrow sign stapled to a pole by a crew (code letters only)
+const crewArrow = (x, y, s, dir = 1) => scaled(x, y, s, () => rect(-10, -9, 20, 9, '#1f1f1f', { sw: 0.8 }) + text(-3, -2.6, 'OMP', { size: 4.2, fill: '#f2ea52', weight: 700, font: 'Helvetica,Arial,sans-serif' })
+  + path('M4 -6.6L8 -4.5L4 -2.4Z', '#f2ea52', { sw: 0 }), dir < 0);
+
+function streetView(c) {
+  const o = c.opts, r = c.r, S = seasonOf(c);
+  const parked = clamp(o.parked ?? 0.75, 0, 1), dbl = !!o.doubleParked, sweep = !!o.sweeper, film = !!o.filmShoot, gapOpt = !!o.parkingGap;
+  const buses = clamp(Math.round(o.buses ?? 0), 0, 10), trucks = clamp(Math.round(o.trucks ?? 0), 0, 6), oneWay = !!o.oneWay;
+  const ambient = c.o.ambient !== false;
+  const nearDir = oneWay ? -1 : 1;                                    // far-side traffic heads left; near side heads right unless one-way
+  const wet = S.wet, swCol = S.snow ? SNOW : wet ? mix(P.concrete, P.slate, 0.25) : mix(P.concrete, P.white, 0.25);
+  const road = S.snow ? mix(ROAD, SNOW, 0.62) : wet ? mix(ROAD, P.slate, 0.3) : ROAD;
+  const kx = SV.kF, yb = svY(SV.DF);
+  // ---- the far row of houses, centred on the focus house -----------------------------------------------------------
+  let main = houseList(c).map(h => ((h?.type || h) === 'tudor-row' && !h.units ? { ...(typeof h === 'object' ? h : {}), type: 'tudor-row', units: r.int(2, 4) } : h));
+  const isSchool = h => (h?.type || h) === 'school';
+  if (buses && !main.some(isSchool)) main[Math.floor((main.length - 1) / 2)] = 'school';
+  const focus = main.findIndex(isSchool) >= 0 ? main.findIndex(isSchool) : Math.floor((main.length - 1) / 2);
+  const lay0 = layoutRow(c, main).row, fH = lay0[focus], fCenter = fH.u0 + fH.W / 2;
+  // the focus house stands mid-frame, or off to the right of a parking-practice gap (which takes the middle)
+  const cx0 = gapOpt ? 330 : 200;
+  const needL = (cx0 - fCenter * kx + 60) / kx, needR = (460 - (cx0 + (lay0.at(-1).u0 + lay0.at(-1).W - fCenter) * kx)) / kx;
+  const FILL = ['frame', 'victorian', 'brick-two-family', 'frame', 'semi-detached', { type: 'tudor-row', units: 2 }];
+  const wOf = h => (WIDTH[h.type || h] || 22) * (h.units || 1) + 10;
+  const left = [], right = [];
+  for (let w = 0; w < needL;) { const h = r.pick(FILL); left.unshift(h); w += wOf(h); }
+  for (let w = 0; w < needR;) { const h = r.pick(FILL); right.push(h); w += wOf(h); }
+  const { row } = layoutRow(c, [...left, ...main, ...right]);
+  const fh = row[left.length + focus], x0 = cx0 - (fh.u0 + fh.W / 2) * kx;
+  const M = flatFrame(x0, yb, kx, kx, (svY(SV.DF - YD) - yb) / YD);
+  const onScreen = (a, b) => M.pt(b, 0)[0] > -80 && M.pt(a, 0)[0] < 480;
+  let back = sky(c, 0, 0, 400, yb + 4, { skyline: false });
+  back += o.backdrop === 'apartments' ? backdropApartments(c, 4, yb) : backyards(c, S, yb);
+  // between detached houses: a driveway every other gap (with a curb cut), a fenced side yard in the others
+  const drives = [];
+  let alt = r.int(0, 1);
+  row.forEach((h, i) => {
+    const nx = row[i + 1];
+    if (!nx || h.gap < 8) return;
+    const a = h.u0 + h.W + 0.8, b = nx.u0 - 0.8, isDrive = alt++ % 2 === 0 || h.gap > 14;
+    if (!onScreen(h.u0 + h.W, nx.u0)) return;
+    if (isDrive) { drives.push([M.pt(a, 0)[0], M.pt(b, 0)[0]]); back += driveway(c, M, a, b, S); return; }
+    back += Q(M, [[a - 0.8, 0.01, YD], [b + 0.8, 0.01, YD], [b + 0.8, 0.01, -36], [a - 0.8, 0.01, -36]], S.grass, { sw: 0 });
+    back += box(M, a - 0.8, b + 0.8, 0, 5.4, -3, -2.6, '#8a6a4a', { pat: 'vlines', patOp: 0.5, top: S.snow ? SNOW : undefined }) + shrub(c, M, (a + b) / 2, 2, 1.6, S);
+  });
+  const order = row.filter(h => onScreen(h.u0, h.u0 + h.W)).sort((a, b) => a.setback - b.setback);
+  const feetAll = [];
+  for (const h of order) {
+    const d = drawHouse(c, M, h, S);
+    back += d.s;
+    h.feet = d.feet; h.park = d.park;
+    feetAll.push(...d.feet.map(([u, w]) => ({ u, w: w + h.setback, h })));
+  }
+  for (const h of order) back += yard(c, M, { ...h, opts: { ...h.opts, park: h.park } }, h.feet, S);
+  // the focus house's front path: where the gate, the stoop and the far-sidewalk centre line up
+  const fFoot = feetAll.filter(f => f.h === fh).sort((a, b) => Math.abs(M.pt(a.u, 0)[0] - 200) - Math.abs(M.pt(b.u, 0)[0] - 200))[0] || { u: fh.u0 + fh.W / 2, w: 6 };
+  const gateX = M.pt(fFoot.u, 0)[0], stoop = M.pt(fFoot.u, 0, fFoot.w);
+  // ---- ground: far sidewalk, curb, roadway, our curb ------------------------------------------------------------------
+  const ySw0 = svY(SV.DF - YD), yCurb = svY(75), yGut = svY(75, ROADY), yNear = svY(SV.DN);
+  back += rect(-2, ySw0, 404, yCurb - ySw0, swCol, { sw: 0 }) + line(-2, ySw0, 402, ySw0, { sw: 0.9 });
+  if (!S.snow) {
+    back += line(-2, svY(81), 402, svY(81), { sw: 0.6, op: 0.3 });
+    for (let X = -120; X <= 120; X += 5) back += line(svXw(X, 87), ySw0, svXw(X, 79.5), svY(79.5), { sw: 0.6, op: 0.32 });
+  }
+  back += rect(-2, yCurb, 404, yGut - yCurb, S.snow ? SNOW : mix(P.gray, P.white, 0.2), { sw: 0.9 });
+  // curb cuts at the driveways: aprons on the sidewalk and a dip in the curb; no parking in front of them
+  const cuts = drives.map(([a, b]) => [svX(a, 75), svX(b, 75)]);
+  for (const [a, b] of cuts) back += poly([[a + 4, svY(79)], [b - 4, svY(79)], [b + 3, yCurb], [a - 3, yCurb]], mix(swCol, P.white, 0.18), { sw: 0.7 }) + rect(f1(a - 3), yCurb, f1(b - a + 6), f1((yGut - yCurb) * 0.5), mix(P.gray, P.white, 0.35), { sw: 0.7 });
+  back += rect(-2, yGut, 404, 300 - yGut, road, { sw: 0 });
+  if (!S.snow) back += shade(-2, yGut, 404, 300 - yGut, 'dots', 0.22);
+  // gutter, lane paint, patches and a manhole cover
+  back += rect(-2, yGut, 404, svY(76.5, ROADY) - yGut, mix(road, INK, 0.12), { sw: 0, op: 0.7 });
+  const stripe = (D, w, col, o2 = {}) => rect(-2, svY(D + w / 2, ROADY), 404, f1(Math.max(0.8, svY(D - w / 2, ROADY) - svY(D + w / 2, ROADY))), col, { sw: 0, ...o2 });
+  if (!S.snow) {
+    for (let i = 0; i < 5; i++) { const D = r.range(50, 74), x = r.range(-20, 380), w = r.range(30, 90); back += rect(f1(x), svY(D + 1.5, ROADY), f1(w), f1(svY(D, ROADY) - svY(D + 1.5, ROADY)), mix(road, INK, 0.18), { sw: 0, op: 0.5 }); }
+    back += stripe(67, 0.35, '#f2efe6', { op: 0.85 }) + stripe(49, 0.35, '#f2efe6', { op: 0.85 });
+    if (oneWay) {
+      const ay = svY(58.5, ROADY), h2 = svY(57, ROADY) - svY(60, ROADY), ax = 112;
+      back += poly([[ax + 34, ay - h2 * 0.14], [ax - 10, ay - h2 * 0.14], [ax - 10, ay - h2 * 0.5], [ax - 34, ay], [ax - 10, ay + h2 * 0.5], [ax - 10, ay + h2 * 0.14], [ax + 34, ay + h2 * 0.14]].map(p => p.map(f1)), '#f2efe6', { sw: 0, op: 0.85 });
+    } else back += stripe(58.15, 0.3, P.mustard, { op: 0.95 }) + stripe(57.55, 0.3, P.mustard, { op: 0.95 });
+    const mh = [r.range(60, 340), svY(55, ROADY)];
+    back += ellipse(f1(mh[0]), mh[1], 14, 2.6, mix(road, INK, 0.45), { sw: 0.9 }) + ellipse(f1(mh[0]), mh[1], 10, 1.7, 'none', { sw: 0.6, op: 0.6 });
+    for (let i = 0; i < 4; i++) { const x = r.range(0, 400), y = r.range(yGut + 10, yNear - 8); back += path(`M${f1(x)} ${f1(y)}l${f1(r.range(8, 20))} ${f1(r.range(-1.5, 1.5))}l${f1(r.range(6, 16))} ${f1(r.range(-1, 1))}`, 'none', { sw: 0.6, op: 0.35 }); }
+  } else {
+    // snow: packed in the parking lanes, tracked down to dark slush in the travel lane
+    for (const D of [53, 56, 60, 63]) back += stripe(D, 1.6, mix(ROAD, P.slate, 0.2), { op: 0.55 });
+    back += rect(-2, yGut - 3, 404, 8, SNOW, { sw: 0.8, rx: 4 }) + rect(-2, yNear - 6, 404, 8, SNOW, { sw: 0.8, rx: 4 });
+  }
+  if (wet) for (let i = 0; i < 9; i++) { const y = r.range(yGut + 6, yNear - 4), x = r.range(0, 400); back += ellipse(f1(x), f1(y), f1(r.range(14, 40) * (y / 250)), f1(1.6 + y / 160), '#c9d4d8', { sw: 0, op: 0.55 }); }
+  if (!S.snow && S.litter > 0) {
+    back += leafScatter(c, flatFrame(0, yGut + 1, 1, 1, 1), 0, 400, 0, 4, Math.round(30 + S.litter * 140), 2.4);
+    back += leafScatter(c, flatFrame(0, ySw0, 1, 1, 1), 0, 400, 1, yCurb - ySw0 - 1, Math.round(8 + S.litter * 60), 2.2);
+    back += leafScatter(c, flatFrame(0, yNear - 5, 1, 1, 1), 0, 400, 0, 5, Math.round(20 + S.litter * 110), 3.4);
+  }
+  // our curb and the edge of our sidewalk
+  back += rect(-2, yNear, 404, svY(40.4) - yNear, S.snow ? SNOW : mix(P.gray, P.white, 0.3), { sw: 1 }) + rect(-2, svY(40.4), 404, 300 - svY(40.4) + 2, swCol, { sw: 0.9 });
+  if (!S.snow) for (let x = -30; x < 430; x += 58) back += line(f1(x), svY(40.4), f1(200 + (x - 200) * 1.06), 302, { sw: 0.6, op: 0.32 });
+  if (!S.snow && S.litter > 0) back += leafScatter(c, flatFrame(0, svY(40.4), 1, 1, 1), 0, 400, 1, 6, Math.round(6 + S.litter * 30), 3.6);
+
+  // the far-side trees shade their own walk and the far parking lane
+  if (sunny(c) && o.shade) back += shadeGround(c, -2, ySw0, 404, svY(66, ROADY) - ySw0, { flat: true });
+  // ---- things standing on the far sidewalk and in the road, painted far to near -------------------------------------
+  const items = [], veh = [];
+  const add = (D, fn) => items.push({ D, fn });
+  // after dark, a vehicle in front of a lit window puts the night tint back over itself (the window's hole is under it)
+  const retint = (x0, x1, top, D) => (c.dark || c.dim ? c.hole(rect(f1(x0 + 3), f1(top + 3), f1(Math.max(0, x1 - x0 - 6)), f1(svY(D, ROADY) - top - 6), '#fff', { sw: 0 })) : '');
+  const addVeh = (D, x0, x1, top, fn, o2 = {}) => { const v = { D, x0, x1, top, ...o2 }; veh.push(v); items.push({ D, fn: () => fn() + retint(x0, x1, top, D) }); return v; };
+  const blocked = { near: [], lane: [], double: [], far: [] };
+  const free = (ln, a, b) => !blocked[ln].some(([p, q]) => a < q && b > p);
+  const addCar = (ln, x, o2 = {}) => {
+    const D = LANE[ln], s = kS(D) * (o2.k || 1), y = wheelY(ln), kind = o2.kind || r.pick(['sedan', 'sedan', 'suv', 'sedan', 'van']), col = o2.col || r.pick(CARS), flip = o2.flip ?? (ln === 'near' || ln === 'lane' ? nearDir < 0 : true);
+    const drv = o2.driver;
+    return addVeh(D, x - 110 * s, x + 110 * s, y - (kind === 'van' ? 96 : 73) * s, () => car(c, x, y, s, col, { kind, flip, leaves: S.season === 'fall' && S.leaves < 0.9 && r.chance(0.6) }) + (drv ? carDriver(c, x, y, s, flip, drv) : ''), { kind: 'car' });
+  };
+  const addBig = (ln, name, x, o2 = {}) => {
+    if (!has(name)) return null;
+    const D = o2.D || LANE[ln], s = vS(D) * (o2.k || 1), y = svY(D, ROADY), d = PROPS[name], flip = o2.flip ?? (ln === 'near' || ln === 'lane' ? nearDir < 0 : true);
+    return addVeh(D, x - d.w / 2 * s, x + d.w / 2 * s, y - d.h * s, () => fprop(name, x, y, s, flip) + (o2.extra ? o2.extra(x, y, s, flip) : ''), { kind: name });
+  };
+  // pack cars into each free stretch of curb, flush with one end or the other, p the chance each spot is taken
+  const fillCars = (ln, from, to, p, o2 = {}) => {
+    const s = kS(LANE[ln]) * (o2.k || 1), len = 220 * s, g0 = (o2.gap?.[0] ?? 8) * s * 2, g1 = (o2.gap?.[1] ?? 30) * s * 2;
+    const segs = [];
+    let x = from;
+    for (const [a, b] of blocked[ln].filter(([a, b]) => b > from && a < to).sort((a, b) => a[0] - b[0])) { if (a > x) segs.push([x, a]); x = Math.max(x, b); }
+    if (x < to) segs.push([x, to]);
+    for (const [a, b] of segs) {
+      const n = Math.floor((b - a + g0) / (len + g0));
+      if (n < 1) continue;
+      const spare = b - a - n * len, gap = n > 1 ? clamp(spare / (n - 1), g0, g1) : 0;
+      let cx = a + Math.max(0, spare - gap * (n - 1)) * (r.chance(0.5) ? r.range(0, 0.25) : r.range(0.75, 1)) + len / 2;
+      for (let i = 0; i < n; i++, cx += len + gap) if (r.chance(p)) (o2.each || (q => addCar(ln, q, o2)))(cx);
+    }
+  };
+  // the far lane: no parking at the driveways, nor by the hydrant in the middle (unless that's the parking-practice gap)
+  const farS = kS(LANE.far);
+  for (const [a, b] of cuts) { const m = (svX(a, LANE.far) + svX(b, LANE.far)) / 2, hw = (svX(b, LANE.far) - svX(a, LANE.far)) * 0.36; blocked.far.push([m - hw, m + hw]); }
+  const gapC = gapOpt ? 200 : null;
+  // the hydrant stands just past the middle (or, on a parking-practice block, beside the gap)
+  const hydX = gapOpt ? 262 : 246, hx = svX(hydX, LANE.far);
+  if (gapOpt) blocked.far.push([200 - 75 * farS * 2, 200 + 75 * farS * 2]);
+  else if (!buses && !trucks && !film) blocked.far.push([hx - 38, hx + 24]);
+
+  // school buses: rows nose to tail across the far lane and the travel lane, a gap left at the school door
+  if (buses) {
+    const rows = [['far', -1, 152], ['far', 1, 248], ['double', -1, 128], ['double', 1, 272], ['lane', -1, 100], ['lane', 1, 300], ['near', -1, 62], ['near', 1, 338], ['far', -1, 152, 1], ['far', 1, 248, 1]];
+    for (let i = 0; i < buses; i++) {
+      const [ln, side, edge, second] = rows[i], s = vS(LANE[ln]), len = 122 * s, x = edge + side * (len / 2 + (second ? len + 8 * s : 0));
+      addBig(ln, 'school-bus', x, { flip: true });
+      blocked[ln].push([x - len / 2 - 6, x + len / 2 + 6]);
+    }
+    for (const ln of ['far', 'double']) blocked[ln].push([-999, 999]);
+    // kids with backpacks and their grown-ups on the far sidewalk, heading for the school door
+    if (ambient) {
+      const spots = [[178, 79, 2], [196, 83.5, 2], [214, 77.5, 1], [230, 81, -1], [168, 85.5, 2], [244, 85, 0], [205, 76.4, 0], [186, 80.8, -1], [222, 86.4, 2]];
+      spots.forEach(([x, D, f], i) => {
+        const grown = i % 3 === 1, look = makeLook(r, { age: grown ? r.pick(['adult', 'middle', 'young']) : r.pick(['child', 'child', 'preteen']) }, grown ? undefined : 'backpack');
+        add(D, () => smallPerson(look, svX(x, D) , svY(D), pS(D), { face: f, pose: f === 2 || r.chance(0.5) ? 'walk' : 'stand', arm: grown && r.chance(0.4) ? 'low' : undefined }));
+      });
+    }
+  }
+  // garbage trucks idling nose to tail along the far curb
+  if (trucks) {
+    const s = vS(LANE.far), len = 124 * s, gap = 44;
+    // centred so the gap between two of them opens in front of the focus house's gate
+    const mid = trucks % 2 ? gateX - 12 - (len + gap) / 2 : gateX - 12;
+    for (let i = 0; i < trucks; i++) { const x = mid + (i - (trucks - 1) / 2) * (len + gap); addBig('far', 'garbage-truck', x, { flip: true }); blocked.far.push([x - len / 2 - 4, x + len / 2 + 4]); }
+    blocked.far.push([-999, 999]);
+  }
+  // a film shoot: the far lane held with cones, a grip truck, lights on stands aimed at the focus house, chairs and crew
+  const filmSlots = {};
+  if (film) {
+    const gx = 26, gs = vS(LANE.far);
+    addBig('far', 'grip-truck', gx, { flip: true });
+    blocked.far.push([-999, 999]);
+    if (has('traffic-cone')) for (const x of [190, 252, 314, 376, 438]) add(70, () => prop('traffic-cone', x, svY(70, ROADY), pS(70)));
+    // cable from the truck's tail up over the curb to each light
+    const lights = [[132, 84.5, 1], [262, 83.5, -1], ...(r.chance(0.6) ? [[96, 78.5, 1]] : [])];
+    const tail = [gx + 62 * gs, svY(69, ROADY) - 2];
+    for (const [lx, D] of lights) {
+      const fx = svX(lx, D), fy = svY(D), my = (yCurb + fy) / 2;
+      back += path(`M${f1(tail[0])} ${f1(tail[1])}C${f1(tail[0] + 20)} ${f1(yCurb + 4)} ${f1(fx - 30)} ${f1(my + 3)} ${f1(fx - 6)} ${f1(fy + 0.6)}`, 'none', { sw: 1.3, stroke: '#1d1d1d' });
+    }
+    back += rect(f1(tail[0] + 6), f1(yCurb - 1), 22, 4, '#e8c23a', { sw: 0.8 }) + rect(f1(tail[0] + 6), f1(yCurb + 2.4), 22, 1.2, '#1d1d1d', { sw: 0 });
+    // the house lit up: beams from each lamp head to the front
+    const target = [gateX, yb - 30];
+    let lit = '';
+    for (const [lx, D, dir] of lights) {
+      const s = pS(D) * 1.3, fx = svX(lx, D), fy = svY(D), head = [fx, fy - 105 * s];
+      add(D + 0.01, () => {
+        let q = prop('film-light', fx, fy, s);
+        // aimed into the house: we see the back of the lamp housing, not its face
+        q += scaled(fx, fy, s, () => rect(-12, -115, 24, 20, '#3d403d', { sw: 1.1, rx: 2 }) + line(-8, -110, 8, -110, { sw: 0.8, stroke: '#6a6d6a' }) + line(-8, -106, 8, -106, { sw: 0.8, stroke: '#6a6d6a' }) + line(-8, -102, 8, -102, { sw: 0.8, stroke: '#6a6d6a' }));
+        if (has('sandbag')) q += prop('sandbag', fx - 12 * s, fy, s * 0.9) + prop('sandbag', fx + 13 * s, fy, s * 0.9, { flip: true });
+        return q;
+      });
+      // the light itself mostly hides its beam from us: a faint cone, and a bright patch where it lands on the house
+      const tx = target[0] - dir * 20 + r.range(-8, 8), ty = target[1] + r.range(-16, 4), [hx, hy] = head;
+      const cone = (w, op) => poly([[f1(hx), f1(hy - 5 * s)], [f1(tx), f1(ty - w)], [f1(tx), f1(ty + w)], [f1(hx), f1(hy + 5 * s)]], '#fff6d8', { sw: 0, op });
+      const beam = cone(30, 0.08) + cone(13, 0.1) + ellipse(f1(tx), f1(ty + 6), 44, 26, '#fff6d8', { sw: 0, op: 0.16 }) + ellipse(f1(tx), f1(ty + 6), 24, 14, '#fffbe8', { sw: 0, op: 0.2 });
+      if (after(c)) c.glow(g(beam, { op: 0.6 })); else lit += beam;
+    }
+    back += g(lit, { style: 'mix-blend-mode:screen' });
+    // the grip cart, a row of director's chairs with crew waiting, a crew member on the walk
+    add(80, () => gripCart(svX(72, 80), svY(80), pS(80), false));
+    const crew = () => makeLook(r, { top: r.pick(['#22262e', '#2b2b2b', '#3a3d44', P.navy]), outer: r.chance(0.4) ? 'denim-jacket' : 'none', headwear: r.pick(['cap', 'beanie', 'none']), bot: r.pick(['#2b2d31', '#3a3d44', '#5a5a52']), botKind: 'cargo', shoeKind: 'work-boots' });
+    const chairs = [292, 316, 340, 364], cD = 80.5, cs = pS(cD);
+    chairs.forEach((x, i) => {
+      const sx = svX(x, cD), sy = svY(cD);
+      add(cD + 0.02 - i * 0.001, () => (has('director-chair') ? prop('director-chair', sx, sy, cs * 1.88) : rect(sx - 8, sy - 30, 16, 30, '#22262e')));
+      if (i === 1) { filmSlots['crew-chair'] = { x: sx, y: sy, s: cs, seat: true, face: -1 }; return; }
+      if (ambient) { const L = crew(); add(cD - i * 0.001, () => smallPerson(L, sx, sy, cs, { pose: 'sit', face: r.pick([0, -1, -1, 1]), arm: r.pick(['lap', 'phone', 'crossed', 'lap']), expression: r.pick(['tired', 'neutral', 'neutral']) })); }
+    });
+    if (ambient) { const L = crew(); add(82.5, () => smallPerson(L, svX(188, 82.5), svY(82.5), pS(82.5), { face: 2, pose: 'stand', arm: 'hip' })); }
+  }
+  // the parked rows
+  if (!buses && parked > 0) {
+    fillCars('far', -150 + r.range(0, 60), 560, gapOpt ? Math.max(parked, 0.97) : parked);
+  }
+  // double-parked: a second row in the travel lane, two or three with a driver sitting and waiting
+  if (dbl && !buses) {
+    const placed = [];
+    fillCars('double', -160 + r.range(0, 40), 560, 1, { gap: [6, 16], each: cx => placed.push(cx) });
+    const vis = placed.filter(x => x > 10 && x < 390), drivers = new Set();
+    for (let n = Math.min(vis.length, r.int(2, 3)), t = 0; drivers.size < n && t < 40; t++) drivers.add(r.pick(vis));
+    let k = 0;
+    for (const cx of placed) addCar('double', cx, { kind: r.pick(['sedan', 'suv', 'sedan']), driver: drivers.has(cx) ? [{ paper: true }, { cup: true }, { phone: true }][k++ % 3] : null });
+  }
+  // the near lane: kept clear in the middle so the far side reads (empty on a sweeping day: it's the side being swept)
+  const nearP = clamp(o.nearParked ?? (dbl ? 0 : Math.min(1, parked + 0.15)), 0, 1);
+  if (nearP > 0 && buses < 7) {
+    const ns = kS(LANE.near), len = 220 * ns;
+    for (const x of [128 - len / 2 - r.range(0, 30), 272 + len / 2 + r.range(0, 30)]) if (r.chance(nearP) && free('near', x - len / 2, x + len / 2)) addCar('near', x, { kind: r.pick(['sedan', 'suv', 'sedan']) });
+  }
+  // the street sweeper coming down the travel lane, broom down, dust at its brushes and a wet track behind it
+  if (sweep && has('street-sweeper')) {
+    const D = LANE.lane, s = vS(D), dir = oneWay ? -1 : 1, x = dir < 0 ? 338 : 62, y = svY(D, ROADY), k = svK(D);
+    const bx = x + dir * 32 * s;
+    // the wet track it leaves: darker asphalt with a sheen of sky in it
+    const tx0 = dir < 0 ? x + 40 * s : -2, tx1 = dir < 0 ? 402 : x - 40 * s, ty0 = svY(D + 3, ROADY), ty1 = svY(D - 0.5, ROADY);
+    back += rect(f1(tx0), ty0, f1(tx1 - tx0), f1(ty1 - ty0), mix(road, '#1c2733', 0.45), { sw: 0, op: 0.7 });
+    for (let i = 0; i < 7; i++) { const sx = r.range(tx0, tx1), sy = r.range(ty0 + 2, ty1 - 2); back += line(f1(sx), f1(sy), f1(sx + r.range(10, 30)), f1(sy), { sw: 1.1, stroke: '#c9d4d8', op: 0.45 }); }
+    addVeh(D, x - 48 * s, x + 48 * s, y - 56 * s, () => {
+      let q = fprop('street-sweeper', x, y, s, dir < 0) + sweepDust(c, bx, y, k * 0.9, dir);
+      const bp = [x + dir * 30 * s, y - 56 * s];
+      if (after(c) || c.dim) c.glow(circle(f1(bp[0]), f1(bp[1]), f1(5 * s), P.orange, { sw: 0, op: 0.6 }));
+      return q;
+    }, { kind: 'street-sweeper' });
+  }
+
+  // far sidewalk furniture: trees, a lamp, the hydrant, the alternate-side sign, bins
+  const fD = 77.2, treeXs = o.trees === false ? [] : (o.treeX || [-40, 52, 352, 448]);
+  for (const tx of treeXs) {
+    const x = svX(tx, fD), y = svY(fD), s = 0.46;
+    if (x < -70 || x > 470) continue;
+    add(fD + 0.4, () => {
+      let q = poly([[x - 11, y - 2.4], [x + 11, y - 2.4], [x + 13, y + 1.6], [x - 13, y + 1.6]], S.snow ? SNOW : '#5f4a3a', { sw: 0.8 });
+      const t = streetTree(c, x, y, s, S, { h: 150, minY: y - 55 });
+      return q + t.trunk + t.crown;
+    });
+  }
+  { const lx = svX(o.lampX ?? (film ? 66 : 300), 75.8), ly = svY(75.8), k = svK(75.8); add(75.8, () => lamp(c, lx, ly, 25 * k, -1, k / 5)); }
+  add(75.9, () => hydrant(svX(hydX, 75.9), svY(75.9), pS(75.9) / 0.75));
+  if (has('no-parking-sign')) {
+    const sxp = svX(gapOpt ? 128 : 126, 76), syp = svY(76), ps = pS(76);
+    add(76, () => prop('no-parking-sign', sxp, syp, ps) + (film ? filmSign(sxp, syp - 92 * ps, ps * 1.1) + crewArrow(sxp, syp - 60 * ps, ps * 1.1, 1) : ''));
+  }
+  if (oneWay && has('one-way-sign')) { const ox = svX(338, 76.2), oy = svY(76.2); add(76.2, () => scaled(ox, oy, pS(76.2), () => PROPS['one-way-sign'].draw({ flip: true }))); }
+  if ((o.bins ?? r.chance(0.5)) && has('recycling-bin') && !film) { const bx = svX(r.pick([86, 318]), 77.5); add(77.5, () => prop('recycling-bin', bx, svY(77.5), pS(77.5)) + prop('recycling-bin', bx + 14 * pS(77.5), svY(77.5) + 0.6, pS(77.5), { color: P.green })); }
+
+  items.sort((a, b) => b.D - a.D);
+  for (const it of items) back += it.fn();
+
+  // ---- front: weather ------------------------------------------------------------------------------------------------
+  let front = '';
+  front += precip(c);
+
+  // ---- slots and crowd -----------------------------------------------------------------------------------------------
+  // someone standing on the far side is hidden below the roof of any vehicle in front of them
+  const cutFor = (x, y, s) => { const hw = 12 * s; let cut = null; for (const v of veh) if (v.x0 < x + hw && v.x1 > x - hw && v.top < y) cut = cut == null ? v.top : Math.min(cut, v.top); return cut; };
+  const at = (x, D, o2 = {}) => { const s = o2.s ?? pS(D), y = o2.y ?? svY(D), sl = { x: f1(x), y: f1(y), s: +s.toFixed(2), ...o2.extra }; const cut = cutFor(x, y, s); if (cut != null) sl.cut = f1(cut); return sl; };
+  // a far-side slot keeps its place if at least the head and shoulders show over what's parked in front,
+  // otherwise it slides up to 45 px along the walk to where the most of the figure shows
+  const atBest = (xf, D) => {
+    let best = null;
+    for (const dx of [0, -15, 15, -30, 30, -45, 45]) {
+      const x = svX(xf, D) + dx;
+      if (x < 24 || x > 376) continue;
+      const sl = at(x, D), h = 100 * sl.s, shows = sl.cut == null ? 1 : clamp((sl.cut - (sl.y - h)) / h, 0, 1);
+      const sc = gapOpt && Math.abs(sl.x - 200) < 88 ? -1 : shows;   // never behind the parking-practice gap
+      if (sc >= 0.42) return sl;
+      if (!best || sc > best.sc + 0.02) best = { sl, sc };
+    }
+    return best.sl;
+  };
+  const lane = (ln, x = 200) => ({ x, y: wheelY(ln), s: vS(LANE[ln]) });
+  // the parking-practice gap: the opt's gap in the middle, otherwise the widest gap in the far lane near the middle
+  let gapX = gapC;
+  if (gapX == null) {
+    const occ = veh.filter(v => v.D === LANE.far).map(v => [v.x0, v.x1]).sort((a, b) => a[0] - b[0]);
+    let best = null, prev = -200;
+    for (const [a, b] of [...occ, [600, 700]]) { if (a - prev > 60) { const m = (a + prev) / 2, sc = (a - prev) - Math.abs(m - 200) * 0.8; if (!best || sc > best.sc) best = { m, sc }; } prev = Math.max(prev, b); }
+    gapX = best ? clamp(best.m, 40, 360) : 200;
+  }
+  const slots = {
+    left: { x: 115, y: 298, s: 1.78 }, center: { x: 200, y: 299, s: 1.82 }, right: { x: 288, y: 298, s: 1.78 },
+    // (beside a parking-practice gap the middle ones step off to either side of it)
+    'back-left': atBest(118, 78), 'back-center': atBest(gapOpt ? 286 : 205, 78.4), 'back-right': atBest(gapOpt ? 336 : 292, 78),
+    'far-sidewalk': atBest(gapOpt ? 262 : 218, 80.5), 'far-sidewalk-left': atBest(gapOpt ? 64 : 100, 80.5), 'far-sidewalk-right': atBest(gapOpt ? 318 : 305, 80.5),
+    'at-gate': at(f1(gateX - 12), 86.4), 'on-stoop': { ...at(stoop[0], 90, { y: Math.min(stoop[1] - 1, svY(86.4) - 1), s: pS(92) }), seat: true },
+    'in-street': at(150, 56.5, { y: svY(56.5, ROADY) }),
+    'near-lane': lane('near'), lane: lane('lane'), 'double-parked': lane('double'), 'far-lane': lane('far'),
+    'parking-gap': { x: f1(gapX), y: wheelY('far'), s: cS(LANE.far) },
+    ...filmSlots,
+  };
+  delete slots['in-street'].cut;
+  // extras: along the far sidewalk (behind whatever is parked), at the gates, then at the edges of our curb
+  const crowd = [[30, 84], [330, 85.5], [150, 81], [262, 79.5], [372, 78.5], [72, 79], [235, 77], [345, 77.5]]
+    .map(([x, D]) => at(svX(x, D), D)).filter(sp => sp.cut == null || sp.cut > sp.y - 100 * sp.s * 0.45)
+    .concat([{ x: 14, y: 298, s: 1.85 }, { x: 390, y: 298, s: 1.85 }]);
   return { back, front, slots, crowd };
 }

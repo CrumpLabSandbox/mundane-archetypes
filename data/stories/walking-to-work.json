@@ -296,16 +296,10 @@
      "caption": "",
      "animals": [],
      "set": [],
-     "scene": "car",
-     "kind": "doublepark",
-     "t": "09:25",
+     "location": "alternate-side-parking-day",
+     "t": "09:05",
      "mood": "memory",
-     "cast": [
-      {
-       "who": "c_walker",
-       "expression": "tired"
-      }
-     ]
+     "cast": []
     },
     {
      "id": "p8",
@@ -340,33 +334,21 @@
     {
      "id": "p9",
      "seed": 164,
-     "crowd": 2,
+     "crowd": 1,
      "camera": {
-      "shot": "medium",
-      "at": [
-       250,
-       175
-      ]
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
      },
      "wx": "clear",
      "balloons": [],
      "caption": "",
      "animals": [],
      "set": [],
-     "location": "school-bus-corner",
+     "location": "street-packed-with-school-buses",
      "t": "07:48",
      "mood": "memory",
-     "opts": {
-      "buses": 6
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "at-corner",
-       "pose": "stand",
-       "face": 2
-      }
-     ]
+     "cast": []
     }
    ]
   },
@@ -431,7 +413,7 @@
    ]
   },
   {
-   "layout": "two-tier",
+   "layout": "grid-4",
    "panels": [
     {
      "id": "p12",
@@ -474,36 +456,6 @@
     {
      "id": "p13",
      "seed": 192,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "scene": "car",
-     "kind": "driving",
-     "t": "21:10",
-     "mood": "memory",
-     "cast": [
-      {
-       "who": "c_walker",
-       "expression": "tired"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "layout": "banner-2",
-   "panels": [
-    {
-     "id": "p14",
-     "seed": 199,
      "crowd": 1,
      "camera": {
       "shot": "wide",
@@ -567,8 +519,8 @@
      ]
     },
     {
-     "id": "p15",
-     "seed": 206,
+     "id": "p14",
+     "seed": 199,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -604,13 +556,11 @@
      ]
     },
     {
-     "id": "p16",
-     "seed": 213,
+     "id": "p15",
+     "seed": 206,
      "crowd": 0,
      "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
+      "shot": "wide"
      },
      "wx": "clear",
      "balloons": [],
@@ -619,8 +569,9 @@
      "set": [
       {
        "prop": "piano-fountain",
-       "slot": "back-center",
-       "dx": 0
+       "slot": "center",
+       "dx": 0,
+       "scale": 1.55
       }
      ],
      "location": "church-and-apartment-block",
@@ -628,7 +579,6 @@
      "mood": "memory",
      "opts": {
       "houses": [
-       "apartment-building",
        "apartment-building"
       ]
      },
@@ -636,18 +586,20 @@
       {
        "who": "c_walker",
        "slot": "center",
-       "dx": -34,
+       "dx": -70,
        "pose": "stand",
-       "face": 2,
-       "scale": 0.8
+       "face": 1,
+       "scale": 0.6,
+       "expression": "smile"
       },
       {
        "who": "c_spouse",
        "slot": "center",
-       "dx": 30,
+       "dx": 72,
        "pose": "stand",
-       "face": 2,
-       "scale": 0.78
+       "face": -1,
+       "scale": 0.58,
+       "expression": "smile"
       }
      ]
     }
@@ -657,8 +609,8 @@
    "layout": "two-banner",
    "panels": [
     {
-     "id": "p17",
-     "seed": 220,
+     "id": "p16",
+     "seed": 213,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -681,8 +633,8 @@
      ]
     },
     {
-     "id": "p18",
-     "seed": 227,
+     "id": "p17",
+     "seed": 220,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -716,24 +668,29 @@
      ]
     },
     {
-     "id": "p19",
-     "seed": 234,
+     "id": "p18",
+     "seed": 227,
      "crowd": 0,
      "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
+      "shot": "wide"
      },
      "wx": "clear",
      "balloons": [],
      "caption": "",
      "animals": [],
      "set": [],
-     "location": "down-a-tree-lined-block",
+     "location": "single-family-block-fall",
      "t": "06:50",
      "mood": "memory",
      "opts": {
-      "season": "summer"
+      "season": "summer",
+      "houses": [
+       "frame",
+       "brick-two-family",
+       "victorian",
+       "frame",
+       "semi-detached"
+      ]
      },
      "cast": [
       {
@@ -764,160 +721,12 @@
         }
        },
        "slot": "center",
+       "dx": -150,
        "pose": "run",
        "face": 1,
-       "expression": "tired"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "layout": "grid-4",
-   "panels": [
-    {
-     "id": "p20",
-     "seed": 241,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [
-      {
-       "kind": "pigeon",
-       "slot": "at-curb-corner",
-       "dx": 0
-      }
-     ],
-     "set": [],
-     "location": "quiet-residential-corner",
-     "t": "08:34",
-     "opts": {
-      "leaves": 0.2,
-      "leafLitter": 0.9
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "at-corner",
-       "pose": "stand",
-       "face": 0,
+       "scale": 0.62,
        "expression": "neutral"
-      }
-     ]
-    },
-    {
-     "id": "p21",
-     "seed": 248,
-     "crowd": 0,
-     "camera": {
-      "shot": "close",
-      "animal": 3
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [
-      {
-       "kind": "white-pigeon",
-       "slot": "at-curb-corner",
-       "dx": -30,
-       "dy": 0,
-       "face": 1
       },
-      {
-       "kind": "pigeon",
-       "slot": "at-curb-corner",
-       "dx": -18,
-       "dy": 4,
-       "face": -1
-      },
-      {
-       "kind": "pigeon",
-       "slot": "at-curb-corner",
-       "dx": -6,
-       "dy": 0,
-       "face": 1
-      },
-      {
-       "kind": "white-pigeon",
-       "slot": "at-curb-corner",
-       "dx": 8,
-       "dy": 4,
-       "face": -1
-      },
-      {
-       "kind": "pigeon",
-       "slot": "at-curb-corner",
-       "dx": 20,
-       "dy": 0,
-       "face": 1
-      },
-      {
-       "kind": "pigeon",
-       "slot": "at-curb-corner",
-       "dx": 32,
-       "dy": 4,
-       "face": -1
-      },
-      {
-       "kind": "white-pigeon",
-       "slot": "at-curb-corner",
-       "dx": 44,
-       "dy": 0,
-       "face": 1
-      },
-      {
-       "kind": "pigeon",
-       "slot": "at-curb-corner",
-       "dx": 12,
-       "dy": 4,
-       "face": -1
-      }
-     ],
-     "set": [
-      {
-       "prop": "rice-pile",
-       "slot": "at-curb-corner",
-       "dx": 0,
-       "scale": 1.6
-      },
-      {
-       "prop": "rice-pile",
-       "slot": "at-curb-corner",
-       "dx": 24,
-       "scale": 1.2
-      }
-     ],
-     "location": "quiet-residential-corner",
-     "t": "08:10",
-     "mood": "memory",
-     "cast": []
-    },
-    {
-     "id": "p22",
-     "seed": 255,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "scene": "bike",
-     "kind": "ride",
-     "t": "18:20",
-     "mood": "memory",
-     "cast": [
       {
        "who": {
         "look": {
@@ -930,213 +739,95 @@
          "hairC": "#5a3f2a",
          "facial": "stubble",
          "eyewear": "square",
-         "topKind": "blazer",
-         "top": "#3d4752",
+         "topKind": "tee",
+         "top": "#5d6b78",
          "pattern": "solid",
-         "botKind": "jeans",
-         "bot": "#8d9096",
-         "outer": "band-jacket",
+         "botKind": "shorts",
+         "bot": "#2d3c58",
+         "outer": "none",
          "outerC": "#c4a57a",
          "shoeKind": "running",
          "shoe": "#9aa0a6",
-         "acc": [
-          "sling"
-         ],
+         "acc": [],
          "cloth": "#d8c29a",
          "temples": "gray",
-         "facialC": "#7d7a74",
-         "headwear": "helmet",
-         "headC": "#2d3c58"
+         "facialC": "#7d7a74"
         }
-       }
-      }
-     ]
-    },
-    {
-     "id": "p23",
-     "seed": 262,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "quiet-residential-corner",
-     "t": "08:38",
-     "opts": {
-      "leaves": 0.2
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "crossing",
-       "pose": "walk",
-       "face": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "layout": "six",
-   "panels": [
-    {
-     "id": "p24",
-     "seed": 269,
-     "crowd": 2,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "avenue-halal-grills",
-     "t": "08:42",
-     "cast": [
-      {
-       "who": "c_walker",
+       },
        "slot": "center",
-       "pose": "walk",
-       "face": -1,
-       "expression": "smile"
-      }
-     ]
-    },
-    {
-     "id": "p25",
-     "seed": 276,
-     "crowd": 1,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "avenue-grill-across",
-     "t": "08:43",
-     "cast": [
+       "dx": -60,
+       "pose": "run",
+       "face": 1,
+       "scale": 0.66,
+       "expression": "neutral"
+      },
       {
-       "who": "c_walker",
+       "who": {
+        "look": {
+         "age": "middle",
+         "build": "average",
+         "height": "average",
+         "g": "m",
+         "skin": "#cf9a6c",
+         "hair": "crop",
+         "hairC": "#5a3f2a",
+         "facial": "stubble",
+         "eyewear": "square",
+         "topKind": "tee",
+         "top": "#5d6b78",
+         "pattern": "solid",
+         "botKind": "shorts",
+         "bot": "#2d3c58",
+         "outer": "none",
+         "outerC": "#c4a57a",
+         "shoeKind": "running",
+         "shoe": "#9aa0a6",
+         "acc": [],
+         "cloth": "#d8c29a",
+         "temples": "gray",
+         "facialC": "#7d7a74"
+        }
+       },
        "slot": "center",
-       "pose": "stand",
-       "face": 2
-      }
-     ]
-    },
-    {
-     "id": "p26",
-     "seed": 283,
-     "crowd": 1,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "avenue-new-buildings",
-     "t": "08:45",
-     "cast": [
+       "dx": 30,
+       "pose": "run",
+       "face": 1,
+       "scale": 0.7,
+       "expression": "neutral"
+      },
       {
-       "who": "c_walker",
+       "who": {
+        "look": {
+         "age": "middle",
+         "build": "average",
+         "height": "average",
+         "g": "m",
+         "skin": "#cf9a6c",
+         "hair": "crop",
+         "hairC": "#5a3f2a",
+         "facial": "stubble",
+         "eyewear": "square",
+         "topKind": "tee",
+         "top": "#5d6b78",
+         "pattern": "solid",
+         "botKind": "shorts",
+         "bot": "#2d3c58",
+         "outer": "none",
+         "outerC": "#c4a57a",
+         "shoeKind": "running",
+         "shoe": "#9aa0a6",
+         "acc": [],
+         "cloth": "#d8c29a",
+         "temples": "gray",
+         "facialC": "#7d7a74"
+        }
+       },
        "slot": "center",
-       "pose": "walk",
-       "face": 2
-      }
-     ]
-    },
-    {
-     "id": "p27",
-     "seed": 290,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "avenue-corner-for-rent",
-     "t": "08:47",
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "at-corner",
-       "pose": "stand",
-       "face": -1,
-       "expression": "surprised"
-      }
-     ]
-    },
-    {
-     "id": "p28",
-     "seed": 297,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "avenue-bus-mailbox",
-     "t": "08:49",
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "at-mailbox",
-       "pose": "stand",
-       "face": 2
-      }
-     ]
-    },
-    {
-     "id": "p29",
-     "seed": 304,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "avenue-new-buildings",
-     "t": "08:50",
-     "opts": {
-      "trash": 3
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "right",
-       "pose": "walk",
-       "face": 2
+       "dx": 120,
+       "pose": "run",
+       "face": 1,
+       "scale": 0.74,
+       "expression": "tired"
       }
      ]
     }
@@ -1146,8 +837,8 @@
    "layout": "two-banner",
    "panels": [
     {
-     "id": "p30",
-     "seed": 311,
+     "id": "p19",
+     "seed": 234,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1165,8 +856,8 @@
      "cast": []
     },
     {
-     "id": "p31",
-     "seed": 318,
+     "id": "p20",
+     "seed": 241,
      "crowd": 0,
      "camera": {
       "shot": "medium",
@@ -1190,8 +881,8 @@
      ]
     },
     {
-     "id": "p32",
-     "seed": 325,
+     "id": "p21",
+     "seed": 248,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1222,8 +913,8 @@
    "layout": "banner-2",
    "panels": [
     {
-     "id": "p33",
-     "seed": 332,
+     "id": "p22",
+     "seed": 255,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1248,8 +939,8 @@
      ]
     },
     {
-     "id": "p34",
-     "seed": 339,
+     "id": "p23",
+     "seed": 262,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1329,8 +1020,8 @@
      ]
     },
     {
-     "id": "p35",
-     "seed": 346,
+     "id": "p24",
+     "seed": 269,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1420,8 +1111,8 @@
    "layout": "big-bottom",
    "panels": [
     {
-     "id": "p36",
-     "seed": 353,
+     "id": "p25",
+     "seed": 276,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1447,8 +1138,8 @@
      ]
     },
     {
-     "id": "p37",
-     "seed": 360,
+     "id": "p26",
+     "seed": 283,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1552,14 +1243,14 @@
    "layout": "six",
    "panels": [
     {
-     "id": "p38",
-     "seed": 367,
+     "id": "p27",
+     "seed": 290,
      "crowd": 0,
      "camera": {
-      "shot": "wide",
+      "shot": "medium",
       "at": [
-       200,
-       140
+       242,
+       150
       ]
      },
      "wx": "clear",
@@ -1571,7 +1262,7 @@
        "prop": "old-street-tree-broken",
        "slot": "back-center",
        "dx": 10,
-       "scale": 0.85
+       "scale": 1.1
       }
      ],
      "location": "quiet-residential-corner",
@@ -1583,23 +1274,23 @@
      "cast": [
       {
        "who": "c_walker",
-       "slot": "left",
-       "dx": 40,
+       "slot": "back-center",
+       "dx": -40,
        "pose": "stand",
-       "face": 2,
-       "scale": 0.75
+       "face": 1,
+       "scale": 0.8
       }
      ]
     },
     {
-     "id": "p39",
-     "seed": 374,
+     "id": "p28",
+     "seed": 297,
      "crowd": 0,
      "camera": {
-      "shot": "wide",
+      "shot": "medium",
       "at": [
-       200,
-       140
+       242,
+       150
       ]
      },
      "wx": "clear",
@@ -1611,7 +1302,7 @@
        "prop": "old-street-tree",
        "slot": "back-center",
        "dx": 10,
-       "scale": 0.85
+       "scale": 1.1
       }
      ],
      "location": "quiet-residential-corner",
@@ -1619,17 +1310,17 @@
      "cast": [
       {
        "who": "c_walker",
-       "slot": "left",
-       "dx": 40,
+       "slot": "back-center",
+       "dx": -40,
        "pose": "stand",
-       "face": 2,
-       "scale": 0.75
+       "face": 1,
+       "scale": 0.8
       }
      ]
     },
     {
-     "id": "p40",
-     "seed": 381,
+     "id": "p29",
+     "seed": 304,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1653,8 +1344,8 @@
      ]
     },
     {
-     "id": "p41",
-     "seed": 388,
+     "id": "p30",
+     "seed": 311,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1684,8 +1375,8 @@
      ]
     },
     {
-     "id": "p42",
-     "seed": 395,
+     "id": "p31",
+     "seed": 318,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1702,15 +1393,15 @@
      "cast": [
       {
        "who": "c_walker",
-       "slot": "center",
+       "slot": "at-mouth",
        "pose": "walk",
        "face": 2
       }
      ]
     },
     {
-     "id": "p43",
-     "seed": 402,
+     "id": "p32",
+     "seed": 325,
      "crowd": 0,
      "camera": {
       "shot": "medium",
@@ -1738,11 +1429,11 @@
    ]
   },
   {
-   "layout": "two-tier",
+   "layout": "three-tier",
    "panels": [
     {
-     "id": "p44",
-     "seed": 409,
+     "id": "p33",
+     "seed": 332,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -1754,208 +1445,27 @@
      "caption": "",
      "animals": [],
      "set": [],
-     "location": "single-family-block-fall",
-     "t": "09:17",
-     "opts": {
-      "houses": [
-       "frame",
-       "victorian",
-       "frame"
-      ]
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "left",
-       "pose": "walk",
-       "face": 1,
-       "scale": 0.8
-      }
-     ]
-    },
-    {
-     "id": "p45",
-     "seed": 416,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [
-      {
-       "prop": "house-fire",
-       "slot": "back-center",
-       "dx": 0,
-       "dy": -20,
-       "scale": 1.5
-      },
-      {
-       "prop": "fire-engine",
-       "slot": "curb",
-       "dx": 90,
-       "scale": 0.75
-      }
-     ],
-     "location": "single-family-block-fall",
-     "t": "19:20",
-     "mood": "memory",
-     "opts": {
-      "houses": [
-       "frame",
-       "victorian",
-       "frame"
-      ]
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "left",
-       "pose": "stand",
-       "face": 1,
-       "expression": "worried",
-       "scale": 0.8
-      },
-      {
-       "who": {
-        "look": {
-         "age": "adult",
-         "build": "broad",
-         "skin": "#8a5a3a",
-         "hair": "short",
-         "hairC": "#3b2a20",
-         "headwear": "helmet",
-         "headC": "#22262e",
-         "topKind": "longsleeve",
-         "top": "#3b3a2e",
-         "botKind": "pants",
-         "bot": "#3b3a2e",
-         "outer": "raincoat",
-         "outerC": "#4a4636",
-         "shoeKind": "rain-boots",
-         "shoe": "#22262e",
-         "acc": []
-        }
-       },
-       "slot": "back-right",
-       "dx": 20,
-       "pose": "walk",
-       "face": 2,
-       "scale": 0.8
-      },
-      {
-       "who": {
-        "look": {
-         "age": "adult",
-         "build": "broad",
-         "skin": "#e6b790",
-         "hair": "short",
-         "hairC": "#3b2a20",
-         "headwear": "helmet",
-         "headC": "#22262e",
-         "topKind": "longsleeve",
-         "top": "#3b3a2e",
-         "botKind": "pants",
-         "bot": "#3b3a2e",
-         "outer": "raincoat",
-         "outerC": "#4a4636",
-         "shoeKind": "rain-boots",
-         "shoe": "#22262e",
-         "acc": []
-        }
-       },
-       "slot": "back-left",
-       "dx": 40,
-       "face": 2,
-       "scale": 0.8
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "layout": "grid-4",
-   "panels": [
-    {
-     "id": "p46",
-     "seed": 423,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [
-      {
-       "prop": "electric-scooter",
-       "slot": "left",
-       "dx": 0
-      },
-      {
-       "prop": "electric-scooter",
-       "slot": "center",
-       "dx": 0
-      },
-      {
-       "prop": "electric-scooter",
-       "slot": "back-right",
-       "dx": 0
-      },
-      {
-       "prop": "bicycle",
-       "slot": "right",
-       "dx": 0
-      }
-     ],
-     "location": "inside-the-underpass",
+     "location": "scooters-swarming-the-passage",
      "t": "09:20",
      "mood": "imagined",
+     "opts": {
+      "scooters": 13
+     },
      "cast": [
       {
-       "who": "extra:m-teen",
-       "slot": "left",
-       "pose": "stand",
-       "face": 1,
-       "arm": "fwd",
-       "arm2": "fwd",
-       "expression": "shout"
-      },
-      {
-       "who": "extra:f-adult",
-       "slot": "center",
-       "pose": "stand",
-       "face": 1,
-       "arm": "fwd",
-       "arm2": "fwd"
-      },
-      {
-       "who": "extra:m-adult",
-       "slot": "back-right",
-       "pose": "stand",
-       "face": -1,
-       "arm": "fwd"
-      },
-      {
        "who": "c_walker",
-       "slot": "right",
+       "slot": "against-wall",
        "pose": "stand",
-       "face": -1,
+       "face": 0,
        "expression": "surprised",
-       "arm": "up"
+       "arm": "up",
+       "arm2": "up"
       }
      ]
     },
     {
-     "id": "p47",
-     "seed": 430,
+     "id": "p34",
+     "seed": 339,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2014,8 +1524,8 @@
      ]
     },
     {
-     "id": "p48",
-     "seed": 437,
+     "id": "p35",
+     "seed": 346,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2026,74 +1536,15 @@
      "balloons": [],
      "caption": "",
      "animals": [],
-     "set": [
-      {
-       "prop": "garbage-truck",
-       "slot": "back-center",
-       "dx": -70,
-       "scale": 0.7
-      },
-      {
-       "prop": "garbage-truck",
-       "slot": "back-center",
-       "dx": 60,
-       "scale": 0.7
-      }
-     ],
-     "location": "avenue-new-buildings",
+     "set": [],
+     "location": "garbage-trucks-idling-on-the-block",
      "t": "09:23",
-     "opts": {
-      "view": "storefronts",
-      "traffic": "quiet",
-      "shops": [
-       "house",
-       "abandoned",
-       "house"
-      ]
-     },
      "cast": [
       {
        "who": "c_walker",
-       "slot": "center",
-       "dx": -20,
+       "slot": "far-sidewalk",
        "pose": "walk",
-       "face": 1,
-       "scale": 0.85
-      }
-     ]
-    },
-    {
-     "id": "p49",
-     "seed": 444,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [
-      {
-       "prop": "street-sweeper",
-       "slot": "back-center",
-       "dx": 30,
-       "scale": 0.8
-      }
-     ],
-     "location": "quiet-street-closed-storefront",
-     "t": "09:25",
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "center",
-       "dx": -50,
-       "pose": "walk",
-       "face": 1,
-       "expression": "smile",
-       "scale": 0.85
+       "face": 1
       }
      ]
     }
@@ -2103,8 +1554,8 @@
    "layout": "two-tier",
    "panels": [
     {
-     "id": "p50",
-     "seed": 451,
+     "id": "p36",
+     "seed": 353,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2118,25 +1569,24 @@
      "set": [
       {
        "prop": "student-driver-car",
-       "slot": "curb",
-       "dx": 40,
-       "scale": 0.9
+       "slot": "parking-gap",
+       "dx": 0
       }
      ],
-     "location": "single-family-block-fall",
+     "location": "parallel-parking-practice",
      "t": "09:27",
      "cast": [
       {
        "who": "c_walker",
-       "slot": "left",
+       "slot": "far-sidewalk-left",
        "pose": "walk",
        "face": 1
       }
      ]
     },
     {
-     "id": "p51",
-     "seed": 458,
+     "id": "p37",
+     "seed": 360,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2193,8 +1643,8 @@
    "layout": "two-tier",
    "panels": [
     {
-     "id": "p52",
-     "seed": 465,
+     "id": "p38",
+     "seed": 367,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2205,104 +1655,22 @@
      "balloons": [],
      "caption": "",
      "animals": [],
-     "set": [
-      {
-       "prop": "film-light",
-       "slot": "back-left",
-       "dx": 0
-      },
-      {
-       "prop": "film-light",
-       "slot": "back-right",
-       "dx": 0
-      },
-      {
-       "prop": "director-chair",
-       "slot": "right",
-       "dx": 10,
-       "scale": 0.9
-      },
-      {
-       "prop": "grip-truck",
-       "slot": "back-right",
-       "dx": 40,
-       "scale": 0.6
-      }
-     ],
-     "location": "victorians-among-apartments",
+     "set": [],
+     "location": "film-shoot-on-the-block",
      "t": "15:00",
      "mood": "memory",
      "cast": [
       {
-       "who": {
-        "look": {
-         "age": "young",
-         "build": "average",
-         "skin": "#e6b790",
-         "hair": "short",
-         "hairC": "#3b2a20",
-         "headwear": "beanie",
-         "headC": "#22262e",
-         "topKind": "hoodie",
-         "top": "#22262e",
-         "botKind": "cargo",
-         "bot": "#22262e",
-         "outer": "none",
-         "shoeKind": "boots",
-         "shoe": "#4a3628",
-         "acc": [
-          "lanyard"
-         ],
-         "cloth": "#22262e"
-        }
-       },
-       "slot": "back-center",
-       "pose": "stand",
-       "prop": "coffee",
-       "face": -1,
-       "scale": 0.85
-      },
-      {
-       "who": {
-        "look": {
-         "age": "young",
-         "build": "average",
-         "skin": "#8a5a3a",
-         "hair": "short",
-         "hairC": "#3b2a20",
-         "headwear": "beanie",
-         "headC": "#22262e",
-         "topKind": "hoodie",
-         "top": "#5d6b78",
-         "botKind": "cargo",
-         "bot": "#22262e",
-         "outer": "none",
-         "shoeKind": "boots",
-         "shoe": "#4a3628",
-         "acc": [
-          "lanyard"
-         ],
-         "cloth": "#22262e"
-        }
-       },
-       "slot": "back-right",
-       "dx": -30,
-       "pose": "sitfloor",
-       "face": -1,
-       "scale": 0.85
-      },
-      {
        "who": "c_walker",
-       "slot": "left",
-       "pose": "walk",
-       "face": 1,
-       "scale": 0.75
+       "slot": "far-sidewalk-right",
+       "pose": "stand",
+       "face": -1
       }
      ]
     },
     {
-     "id": "p53",
-     "seed": 472,
+     "id": "p39",
+     "seed": 374,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2356,134 +1724,11 @@
    ]
   },
   {
-   "layout": "three-tier",
-   "panels": [
-    {
-     "id": "p54",
-     "seed": 479,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "at": [
-       200,
-       205
-      ]
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [
-      {
-       "prop": "speeding-car",
-       "slot": "curb",
-       "dx": 40,
-       "scale": 0.85
-      }
-     ],
-     "location": "avenue-new-buildings",
-     "t": "09:30",
-     "mood": "memory",
-     "opts": {
-      "view": "storefronts",
-      "traffic": "quiet",
-      "shops": [
-       "house",
-       "house",
-       "house"
-      ]
-     },
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "back-left",
-       "pose": "stand",
-       "face": 1,
-       "scale": 0.8
-      }
-     ]
-    },
-    {
-     "id": "p55",
-     "seed": 486,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [
-      {
-       "prop": "dead-end-sign",
-       "slot": "back-right",
-       "dx": 0
-      },
-      {
-       "prop": "speeding-car",
-       "slot": "back-center",
-       "dx": 20,
-       "scale": 0.7
-      }
-     ],
-     "location": "quiet-residential-corner",
-     "t": "09:31",
-     "mood": "memory",
-     "cast": []
-    },
-    {
-     "id": "p56",
-     "seed": 493,
-     "crowd": 0,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [
-      {
-       "prop": "dead-end-sign",
-       "slot": "back-right",
-       "dx": 0
-      },
-      {
-       "prop": "speeding-car",
-       "slot": "back-center",
-       "dx": -10,
-       "scale": 0.7,
-       "flip": true
-      }
-     ],
-     "location": "quiet-residential-corner",
-     "t": "09:32",
-     "mood": "memory",
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "left",
-       "pose": "stand",
-       "face": 1,
-       "arm": "crossed",
-       "expression": "frown",
-       "scale": 0.7
-      }
-     ]
-    }
-   ]
-  },
-  {
    "layout": "banner-3",
    "panels": [
     {
-     "id": "p57",
-     "seed": 500,
+     "id": "p40",
+     "seed": 381,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2514,8 +1759,8 @@
      ]
     },
     {
-     "id": "p58",
-     "seed": 507,
+     "id": "p41",
+     "seed": 388,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2540,8 +1785,8 @@
      ]
     },
     {
-     "id": "p59",
-     "seed": 514,
+     "id": "p42",
+     "seed": 395,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2563,8 +1808,8 @@
      ]
     },
     {
-     "id": "p60",
-     "seed": 521,
+     "id": "p43",
+     "seed": 402,
      "crowd": 0,
      "camera": {
       "shot": "wide",
@@ -2585,36 +1830,6 @@
        "pose": "stand",
        "arm": "fwd",
        "prop": "phone"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "layout": "splash",
-   "panels": [
-    {
-     "id": "p61",
-     "seed": 528,
-     "crowd": 2,
-     "camera": {
-      "shot": "wide",
-      "focus": 0,
-      "angle": "eye"
-     },
-     "wx": "clear",
-     "balloons": [],
-     "caption": "",
-     "animals": [],
-     "set": [],
-     "location": "campus-new-quad",
-     "t": "09:45",
-     "cast": [
-      {
-       "who": "c_walker",
-       "slot": "on-path",
-       "pose": "walk",
-       "face": 2
       }
      ]
     }
