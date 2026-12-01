@@ -21,6 +21,8 @@ export const SLOTS = opts(['left', 'center', 'right', 'back-left', 'back-center'
 export const LAYOUTS = [
   { id: 'splash', label: 'Splash (1)', n: 1 }, { id: 'two-tier', label: 'Two tiers (2)', n: 2 }, { id: 'three-tier', label: 'Three tiers (3)', n: 3 },
   { id: 'l-shape', label: 'L-shape (3)', n: 3 }, { id: 'strip-3', label: 'Strip of 3', n: 3 }, { id: 'grid-4', label: 'Grid 2x2 (4)', n: 4 },
+  { id: 'banner-2', label: 'Banner over two (3)', n: 3 }, { id: 'two-banner', label: 'Two over a banner (3)', n: 3 },
+  { id: 'big-bottom', label: 'Short top, tall bottom (2)', n: 2 }, { id: 'banner-3', label: 'Banner over three (4)', n: 4 },
   { id: 'five', label: 'Five (2+1+2)', n: 5 }, { id: 'six', label: 'Six (3x2)', n: 6 },
 ];
 

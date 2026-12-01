@@ -1,0 +1,2624 @@
+{
+ "v": 2,
+ "title": "Walking to Work",
+ "author": "",
+ "characters": [
+  {
+   "id": "c_walker",
+   "name": "The Professor",
+   "age": 46,
+   "pronouns": "he/him",
+   "hood": "Brooklyn",
+   "role": "Professor",
+   "bio": "Walks to the college every morning.",
+   "v": 2,
+   "look": {
+    "age": "middle",
+    "build": "average",
+    "height": "average",
+    "g": "m",
+    "skin": "#cf9a6c",
+    "hair": "crop",
+    "hairC": "#5a3f2a",
+    "facial": "stubble",
+    "eyewear": "square",
+    "topKind": "blazer",
+    "top": "#3d4752",
+    "pattern": "solid",
+    "botKind": "jeans",
+    "bot": "#8d9096",
+    "outer": "band-jacket",
+    "outerC": "#c4a57a",
+    "shoeKind": "running",
+    "shoe": "#9aa0a6",
+    "acc": [
+     "sling"
+    ],
+    "cloth": "#d8c29a",
+    "temples": "gray",
+    "facialC": "#7d7a74"
+   }
+  },
+  {
+   "id": "c_spouse",
+   "name": "Spouse",
+   "v": 2,
+   "age": 44,
+   "hood": "Brooklyn",
+   "role": "",
+   "bio": "",
+   "look": {
+    "age": "middle",
+    "build": "average",
+    "height": "average",
+    "skin": "#e6b790",
+    "hair": "shoulder",
+    "hairC": "#3b2a20",
+    "facial": "none",
+    "eyewear": "none",
+    "topKind": "sweater",
+    "top": "#7f9a86",
+    "pattern": "solid",
+    "botKind": "pants",
+    "bot": "#4a443e",
+    "outer": "none",
+    "shoeKind": "slippers",
+    "shoe": "#c9b48a",
+    "acc": [],
+    "cloth": "#d39a92"
+   }
+  }
+ ],
+ "pages": [
+  {
+   "layout": "banner-3",
+   "panels": [
+    {
+     "id": "p1",
+     "seed": 108,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [
+      {
+       "kind": "tuxedo:lie",
+       "slot": "on-couch"
+      }
+     ],
+     "set": [],
+     "location": "prewar-open-plan",
+     "t": "07:35",
+     "opts": {
+      "focus": "all"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "table-left",
+       "pose": "sit",
+       "prop": "bialy-cream-cheese",
+       "face": 1,
+       "expression": "neutral"
+      },
+      {
+       "who": "c_spouse",
+       "slot": "table-right",
+       "pose": "sit",
+       "prop": "mug",
+       "face": -1
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "seed": 115,
+     "crowd": 0,
+     "camera": {
+      "shot": "medium",
+      "animal": 0
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [
+      {
+       "kind": "tuxedo:lie",
+       "slot": "on-couch"
+      }
+     ],
+     "set": [],
+     "location": "prewar-open-plan",
+     "t": "07:36",
+     "opts": {
+      "focus": "living"
+     },
+     "cast": []
+    },
+    {
+     "id": "p3",
+     "seed": 122,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "prewar-open-plan",
+     "t": "07:52",
+     "opts": {
+      "focus": "kitchen"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-sink",
+       "pose": "stand",
+       "arm": "fwd",
+       "arm2": "fwd",
+       "prop": "sponge",
+       "face": 2
+      }
+     ]
+    },
+    {
+     "id": "p4",
+     "seed": 129,
+     "crowd": 0,
+     "camera": {
+      "shot": "medium",
+      "focus": 0
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "prewar-open-plan",
+     "t": "07:58",
+     "opts": {
+      "focus": "kitchen"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-door",
+       "pose": "walk",
+       "arm": "fwd",
+       "face": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "five",
+   "panels": [
+    {
+     "id": "p5",
+     "seed": 136,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "tudor-rows-beside-houses",
+     "t": "08:02",
+     "opts": {
+      "houses": [
+       "apartment-building",
+       "frame",
+       "brick-two-family"
+      ],
+      "leaves": 0.25,
+      "leafLitter": 0.7
+     },
+     "rays": {
+      "angle": 20
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "walk",
+       "face": 1,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "seed": 143,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "rain",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "tudor-rows-beside-houses",
+     "t": "17:40",
+     "mood": "memory",
+     "water": {
+      "y": 226
+     },
+     "opts": {
+      "houses": [
+       "apartment-building",
+       "frame",
+       "brick-two-family"
+      ],
+      "season": "summer"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "stand",
+       "prop": "umbrella",
+       "face": 0,
+       "expression": "worried",
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "p7",
+     "seed": 150,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "scene": "car",
+     "kind": "doublepark",
+     "t": "09:25",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": "c_walker",
+       "expression": "tired"
+      }
+     ]
+    },
+    {
+     "id": "p8",
+     "seed": 157,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "quiet-residential-corner",
+     "t": "08:06",
+     "opts": {
+      "apartments": true,
+      "leaves": 0.3,
+      "leafLitter": 0.8
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-corner",
+       "pose": "stand",
+       "face": 2
+      }
+     ]
+    },
+    {
+     "id": "p9",
+     "seed": 164,
+     "crowd": 2,
+     "camera": {
+      "shot": "medium",
+      "at": [
+       250,
+       175
+      ]
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "school-bus-corner",
+     "t": "07:48",
+     "mood": "memory",
+     "opts": {
+      "buses": 6
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-corner",
+       "pose": "stand",
+       "face": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "big-bottom",
+   "panels": [
+    {
+     "id": "p10",
+     "seed": 171,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "tudor-rows-beside-houses",
+     "t": "08:09",
+     "opts": {
+      "shade": true,
+      "leaves": 0.3,
+      "leafLitter": 0.8
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1,
+       "scale": 0.78
+      }
+     ]
+    },
+    {
+     "id": "p11",
+     "seed": 178,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "flood-proofing-works",
+     "t": "08:12",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-barrier",
+       "pose": "stand"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "two-tier",
+   "panels": [
+    {
+     "id": "p12",
+     "seed": 185,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "down-a-tree-lined-block",
+     "t": "08:15",
+     "rays": {
+      "angle": 18
+     },
+     "opts": {
+      "houses": [
+       "brick-two-family",
+       "frame",
+       "semi-detached",
+       "frame",
+       "brick-two-family"
+      ],
+      "leaves": 0.2,
+      "leafLitter": 0.9
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "walking-away",
+       "pose": "walk"
+      }
+     ]
+    },
+    {
+     "id": "p13",
+     "seed": 192,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "scene": "car",
+     "kind": "driving",
+     "t": "21:10",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": "c_walker",
+       "expression": "tired"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "banner-2",
+   "panels": [
+    {
+     "id": "p14",
+     "seed": 199,
+     "crowd": 1,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-halal-grills",
+     "t": "08:20",
+     "opts": {
+      "shops": [
+       "deli",
+       "deli",
+       "phone",
+       "grocery"
+      ],
+      "signs": [
+       "DONUTS & COFFEE",
+       "DELI GROCERY",
+       "CELL REPAIR",
+       "FRESH GROCERY"
+      ],
+      "aroma": -1,
+      "corner": true,
+      "trash": 1
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "right",
+       "pose": "walk",
+       "face": 1
+      },
+      {
+       "who": "extra:m-adult",
+       "slot": "left",
+       "prop": "coffee",
+       "face": 1
+      },
+      {
+       "who": "extra:m-adult",
+       "slot": "back-left",
+       "face": 0
+      },
+      {
+       "who": "extra:m-adult",
+       "slot": "back-center",
+       "prop": "coffee",
+       "face": -1
+      },
+      {
+       "who": "extra:m-adult",
+       "slot": "at-door",
+       "face": 0,
+       "arm": "crossed"
+      }
+     ]
+    },
+    {
+     "id": "p15",
+     "seed": 206,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "church-and-apartment-block",
+     "t": "08:24",
+     "glare": {
+      "x": 210,
+      "y": 92
+     },
+     "opts": {
+      "view": "down-the-block",
+      "houses": [
+       "church",
+       "apartment-building",
+       "apartment-building",
+       "church"
+      ]
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "walking-away",
+       "pose": "walk"
+      }
+     ]
+    },
+    {
+     "id": "p16",
+     "seed": 213,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "piano-fountain",
+       "slot": "back-center",
+       "dx": 0
+      }
+     ],
+     "location": "church-and-apartment-block",
+     "t": "11:10",
+     "mood": "memory",
+     "opts": {
+      "houses": [
+       "apartment-building",
+       "apartment-building"
+      ]
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "dx": -34,
+       "pose": "stand",
+       "face": 2,
+       "scale": 0.8
+      },
+      {
+       "who": "c_spouse",
+       "slot": "center",
+       "dx": 30,
+       "pose": "stand",
+       "face": 2,
+       "scale": 0.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "two-banner",
+   "panels": [
+    {
+     "id": "p17",
+     "seed": 220,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "driveways-empty-curb-packed",
+     "t": "08:28",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "walking-away",
+       "pose": "walk"
+      }
+     ]
+    },
+    {
+     "id": "p18",
+     "seed": 227,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "bob-punching-bag",
+       "slot": "driveway",
+       "dx": 0,
+       "scale": 1.5
+      }
+     ],
+     "location": "single-family-block-fall",
+     "t": "08:30",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "dx": 30,
+       "pose": "walk",
+       "face": 1,
+       "expression": "surprised",
+       "scale": 0.85
+      }
+     ]
+    },
+    {
+     "id": "p19",
+     "seed": 234,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "down-a-tree-lined-block",
+     "t": "06:50",
+     "mood": "memory",
+     "opts": {
+      "season": "summer"
+     },
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "middle",
+         "build": "average",
+         "height": "average",
+         "g": "m",
+         "skin": "#cf9a6c",
+         "hair": "crop",
+         "hairC": "#5a3f2a",
+         "facial": "stubble",
+         "eyewear": "square",
+         "topKind": "tee",
+         "top": "#5d6b78",
+         "pattern": "solid",
+         "botKind": "shorts",
+         "bot": "#2d3c58",
+         "outer": "none",
+         "outerC": "#c4a57a",
+         "shoeKind": "running",
+         "shoe": "#9aa0a6",
+         "acc": [],
+         "cloth": "#d8c29a",
+         "temples": "gray",
+         "facialC": "#7d7a74"
+        }
+       },
+       "slot": "center",
+       "pose": "run",
+       "face": 1,
+       "expression": "tired"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid-4",
+   "panels": [
+    {
+     "id": "p20",
+     "seed": 241,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [
+      {
+       "kind": "pigeon",
+       "slot": "at-curb-corner",
+       "dx": 0
+      }
+     ],
+     "set": [],
+     "location": "quiet-residential-corner",
+     "t": "08:34",
+     "opts": {
+      "leaves": 0.2,
+      "leafLitter": 0.9
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-corner",
+       "pose": "stand",
+       "face": 0,
+       "expression": "neutral"
+      }
+     ]
+    },
+    {
+     "id": "p21",
+     "seed": 248,
+     "crowd": 0,
+     "camera": {
+      "shot": "close",
+      "animal": 3
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [
+      {
+       "kind": "white-pigeon",
+       "slot": "at-curb-corner",
+       "dx": -30,
+       "dy": 0,
+       "face": 1
+      },
+      {
+       "kind": "pigeon",
+       "slot": "at-curb-corner",
+       "dx": -18,
+       "dy": 4,
+       "face": -1
+      },
+      {
+       "kind": "pigeon",
+       "slot": "at-curb-corner",
+       "dx": -6,
+       "dy": 0,
+       "face": 1
+      },
+      {
+       "kind": "white-pigeon",
+       "slot": "at-curb-corner",
+       "dx": 8,
+       "dy": 4,
+       "face": -1
+      },
+      {
+       "kind": "pigeon",
+       "slot": "at-curb-corner",
+       "dx": 20,
+       "dy": 0,
+       "face": 1
+      },
+      {
+       "kind": "pigeon",
+       "slot": "at-curb-corner",
+       "dx": 32,
+       "dy": 4,
+       "face": -1
+      },
+      {
+       "kind": "white-pigeon",
+       "slot": "at-curb-corner",
+       "dx": 44,
+       "dy": 0,
+       "face": 1
+      },
+      {
+       "kind": "pigeon",
+       "slot": "at-curb-corner",
+       "dx": 12,
+       "dy": 4,
+       "face": -1
+      }
+     ],
+     "set": [
+      {
+       "prop": "rice-pile",
+       "slot": "at-curb-corner",
+       "dx": 0,
+       "scale": 1.6
+      },
+      {
+       "prop": "rice-pile",
+       "slot": "at-curb-corner",
+       "dx": 24,
+       "scale": 1.2
+      }
+     ],
+     "location": "quiet-residential-corner",
+     "t": "08:10",
+     "mood": "memory",
+     "cast": []
+    },
+    {
+     "id": "p22",
+     "seed": 255,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "scene": "bike",
+     "kind": "ride",
+     "t": "18:20",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "middle",
+         "build": "average",
+         "height": "average",
+         "g": "m",
+         "skin": "#cf9a6c",
+         "hair": "crop",
+         "hairC": "#5a3f2a",
+         "facial": "stubble",
+         "eyewear": "square",
+         "topKind": "blazer",
+         "top": "#3d4752",
+         "pattern": "solid",
+         "botKind": "jeans",
+         "bot": "#8d9096",
+         "outer": "band-jacket",
+         "outerC": "#c4a57a",
+         "shoeKind": "running",
+         "shoe": "#9aa0a6",
+         "acc": [
+          "sling"
+         ],
+         "cloth": "#d8c29a",
+         "temples": "gray",
+         "facialC": "#7d7a74",
+         "headwear": "helmet",
+         "headC": "#2d3c58"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "p23",
+     "seed": 262,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "quiet-residential-corner",
+     "t": "08:38",
+     "opts": {
+      "leaves": 0.2
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "crossing",
+       "pose": "walk",
+       "face": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "six",
+   "panels": [
+    {
+     "id": "p24",
+     "seed": 269,
+     "crowd": 2,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-halal-grills",
+     "t": "08:42",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "walk",
+       "face": -1,
+       "expression": "smile"
+      }
+     ]
+    },
+    {
+     "id": "p25",
+     "seed": 276,
+     "crowd": 1,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-grill-across",
+     "t": "08:43",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "stand",
+       "face": 2
+      }
+     ]
+    },
+    {
+     "id": "p26",
+     "seed": 283,
+     "crowd": 1,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-new-buildings",
+     "t": "08:45",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "walk",
+       "face": 2
+      }
+     ]
+    },
+    {
+     "id": "p27",
+     "seed": 290,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-corner-for-rent",
+     "t": "08:47",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-corner",
+       "pose": "stand",
+       "face": -1,
+       "expression": "surprised"
+      }
+     ]
+    },
+    {
+     "id": "p28",
+     "seed": 297,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-bus-mailbox",
+     "t": "08:49",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-mailbox",
+       "pose": "stand",
+       "face": 2
+      }
+     ]
+    },
+    {
+     "id": "p29",
+     "seed": 304,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-new-buildings",
+     "t": "08:50",
+     "opts": {
+      "trash": 3
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "right",
+       "pose": "walk",
+       "face": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "two-banner",
+   "panels": [
+    {
+     "id": "p30",
+     "seed": 311,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-tuesday-line",
+     "t": "10:20",
+     "mood": "memory",
+     "cast": []
+    },
+    {
+     "id": "p31",
+     "seed": 318,
+     "crowd": 0,
+     "camera": {
+      "shot": "medium",
+      "focus": 0
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "avenue-corner-for-rent",
+     "t": "08:51",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-corner",
+       "pose": "stand",
+       "face": -1,
+       "expression": "worried"
+      }
+     ]
+    },
+    {
+     "id": "p32",
+     "seed": 325,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "victorians-among-apartments",
+     "t": "08:55",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1,
+       "expression": "smile",
+       "scale": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "banner-2",
+   "panels": [
+    {
+     "id": "p33",
+     "seed": 332,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "meetinghouse-on-a-house-block",
+     "t": "08:58",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "p34",
+     "seed": 339,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "victorians-among-apartments",
+     "t": "15:30",
+     "mood": "memory",
+     "opts": {
+      "season": "summer"
+     },
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "young",
+         "build": "slim",
+         "skin": "#f3d3b8",
+         "hair": "side-part",
+         "hairC": "#6b4a2e",
+         "topKind": "buttonup",
+         "top": "#fbf7ea",
+         "botKind": "pants",
+         "bot": "#22262e",
+         "outer": "none",
+         "shoeKind": "loafers",
+         "shoe": "#22262e",
+         "acc": [
+          "tie",
+          "pin",
+          "backpack"
+         ],
+         "cloth": "#2d3c58"
+        }
+       },
+       "slot": "center",
+       "dx": -26,
+       "pose": "walk",
+       "face": -1,
+       "scale": 0.78
+      },
+      {
+       "who": {
+        "look": {
+         "age": "young",
+         "build": "slim",
+         "skin": "#e6b790",
+         "hair": "crop",
+         "hairC": "#6b4a2e",
+         "topKind": "buttonup",
+         "top": "#fbf7ea",
+         "botKind": "pants",
+         "bot": "#22262e",
+         "outer": "none",
+         "shoeKind": "loafers",
+         "shoe": "#22262e",
+         "acc": [
+          "tie",
+          "pin",
+          "backpack"
+         ],
+         "cloth": "#2d3c58"
+        }
+       },
+       "slot": "center",
+       "dx": 26,
+       "pose": "walk",
+       "face": -1,
+       "scale": 0.78
+      }
+     ]
+    },
+    {
+     "id": "p35",
+     "seed": 346,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "literature-cart",
+       "slot": "center",
+       "dx": -6,
+       "scale": 0.75
+      }
+     ],
+     "location": "old-wooden-station-house",
+     "t": "17:30",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "elder",
+         "g": "f",
+         "build": "average",
+         "skin": "#b07a4f",
+         "hair": "bob",
+         "hairC": "#8d8a85",
+         "topKind": "blouse",
+         "top": "#d39a92",
+         "botKind": "long-skirt",
+         "bot": "#4a443e",
+         "outer": "coat",
+         "outerC": "#6b5a48",
+         "shoeKind": "flats",
+         "shoe": "#22262e",
+         "acc": [],
+         "cloth": "#2d3c58"
+        }
+       },
+       "slot": "center",
+       "dx": -46,
+       "pose": "stand",
+       "face": 1,
+       "expression": "smile",
+       "scale": 0.72
+      },
+      {
+       "who": {
+        "look": {
+         "age": "elder",
+         "g": "m",
+         "build": "average",
+         "skin": "#5e3d28",
+         "hair": "short",
+         "hairC": "#8d8a85",
+         "topKind": "buttonup",
+         "top": "#a9cbd6",
+         "botKind": "pants",
+         "bot": "#4a443e",
+         "outer": "coat",
+         "outerC": "#6b5a48",
+         "shoeKind": "flats",
+         "shoe": "#22262e",
+         "acc": [
+          "tie"
+         ],
+         "cloth": "#2d3c58"
+        }
+       },
+       "slot": "center",
+       "dx": 40,
+       "pose": "stand",
+       "face": -1,
+       "prop": "magazine",
+       "arm": "fwd",
+       "scale": 0.72
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "big-bottom",
+   "panels": [
+    {
+     "id": "p36",
+     "seed": 353,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "one-way-bike-lane-fall",
+     "t": "09:02",
+     "rays": {
+      "angle": 22
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "walking-away",
+       "pose": "walk"
+      }
+     ]
+    },
+    {
+     "id": "p37",
+     "seed": 360,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "dust-cloud",
+       "slot": "right",
+       "dx": -20,
+       "scale": 1.4
+      },
+      {
+       "prop": "dust-cloud",
+       "slot": "back-right",
+       "dx": 10,
+       "scale": 1.6
+      }
+     ],
+     "location": "one-way-bike-lane-fall",
+     "t": "09:04",
+     "opts": {
+      "view": "sidewalk",
+      "leafLitter": 1
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1,
+       "arm": "mouth",
+       "expression": "worried"
+      },
+      {
+       "who": {
+        "look": {
+         "age": "adult",
+         "build": "average",
+         "skin": "#b07a4f",
+         "hair": "short",
+         "hairC": "#1f1a17",
+         "headwear": "cap",
+         "headC": "#5c8a5a",
+         "topKind": "sweatshirt",
+         "top": "#8a8b4f",
+         "botKind": "cargo",
+         "bot": "#4a443e",
+         "outer": "hi-vis",
+         "shoeKind": "work-boots",
+         "shoe": "#7a5234",
+         "acc": [
+          "mask",
+          "gloves"
+         ]
+        }
+       },
+       "slot": "right",
+       "prop": "leaf-blower",
+       "face": -1,
+       "arm": "fwd"
+      },
+      {
+       "who": {
+        "look": {
+         "age": "adult",
+         "build": "average",
+         "skin": "#8a5a3a",
+         "hair": "short",
+         "hairC": "#1f1a17",
+         "headwear": "cap",
+         "headC": "#c2412f",
+         "topKind": "sweatshirt",
+         "top": "#8a8b4f",
+         "botKind": "cargo",
+         "bot": "#4a443e",
+         "outer": "hi-vis",
+         "shoeKind": "work-boots",
+         "shoe": "#7a5234",
+         "acc": [
+          "mask",
+          "gloves"
+         ]
+        }
+       },
+       "slot": "back-right",
+       "prop": "leaf-blower",
+       "face": -1,
+       "arm": "fwd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "six",
+   "panels": [
+    {
+     "id": "p38",
+     "seed": 367,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "at": [
+       200,
+       140
+      ]
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "old-street-tree-broken",
+       "slot": "back-center",
+       "dx": 10,
+       "scale": 0.85
+      }
+     ],
+     "location": "quiet-residential-corner",
+     "t": "16:00",
+     "mood": "memory",
+     "opts": {
+      "season": "summer"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "dx": 40,
+       "pose": "stand",
+       "face": 2,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "p39",
+     "seed": 374,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "at": [
+       200,
+       140
+      ]
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "old-street-tree",
+       "slot": "back-center",
+       "dx": 10,
+       "scale": 0.85
+      }
+     ],
+     "location": "quiet-residential-corner",
+     "t": "09:08",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "dx": 40,
+       "pose": "stand",
+       "face": 2,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "p40",
+     "seed": 381,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "quiet-street-closed-storefront",
+     "t": "09:10",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1
+      }
+     ]
+    },
+    {
+     "id": "p41",
+     "seed": 388,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "quiet-street-torta-shop",
+     "t": "13:05",
+     "mood": "memory",
+     "opts": {
+      "season": "summer"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-door",
+       "pose": "stand",
+       "prop": "sandwich",
+       "face": 0,
+       "expression": "smile"
+      }
+     ]
+    },
+    {
+     "id": "p42",
+     "seed": 395,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "underpass-under-the-tracks",
+     "t": "09:13",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "walk",
+       "face": 2
+      }
+     ]
+    },
+    {
+     "id": "p43",
+     "seed": 402,
+     "crowd": 0,
+     "camera": {
+      "shot": "medium",
+      "focus": 0
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "deli-across-from-the-station",
+     "t": "09:15",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-deli-door",
+       "pose": "stand",
+       "prop": "sausage-egg-cheese",
+       "arm": "fwd",
+       "face": 0,
+       "expression": "smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "two-tier",
+   "panels": [
+    {
+     "id": "p44",
+     "seed": 409,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "single-family-block-fall",
+     "t": "09:17",
+     "opts": {
+      "houses": [
+       "frame",
+       "victorian",
+       "frame"
+      ]
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "p45",
+     "seed": 416,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "house-fire",
+       "slot": "back-center",
+       "dx": 0,
+       "dy": -20,
+       "scale": 1.5
+      },
+      {
+       "prop": "fire-engine",
+       "slot": "curb",
+       "dx": 90,
+       "scale": 0.75
+      }
+     ],
+     "location": "single-family-block-fall",
+     "t": "19:20",
+     "mood": "memory",
+     "opts": {
+      "houses": [
+       "frame",
+       "victorian",
+       "frame"
+      ]
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "stand",
+       "face": 1,
+       "expression": "worried",
+       "scale": 0.8
+      },
+      {
+       "who": {
+        "look": {
+         "age": "adult",
+         "build": "broad",
+         "skin": "#8a5a3a",
+         "hair": "short",
+         "hairC": "#3b2a20",
+         "headwear": "helmet",
+         "headC": "#22262e",
+         "topKind": "longsleeve",
+         "top": "#3b3a2e",
+         "botKind": "pants",
+         "bot": "#3b3a2e",
+         "outer": "raincoat",
+         "outerC": "#4a4636",
+         "shoeKind": "rain-boots",
+         "shoe": "#22262e",
+         "acc": []
+        }
+       },
+       "slot": "back-right",
+       "dx": 20,
+       "pose": "walk",
+       "face": 2,
+       "scale": 0.8
+      },
+      {
+       "who": {
+        "look": {
+         "age": "adult",
+         "build": "broad",
+         "skin": "#e6b790",
+         "hair": "short",
+         "hairC": "#3b2a20",
+         "headwear": "helmet",
+         "headC": "#22262e",
+         "topKind": "longsleeve",
+         "top": "#3b3a2e",
+         "botKind": "pants",
+         "bot": "#3b3a2e",
+         "outer": "raincoat",
+         "outerC": "#4a4636",
+         "shoeKind": "rain-boots",
+         "shoe": "#22262e",
+         "acc": []
+        }
+       },
+       "slot": "back-left",
+       "dx": 40,
+       "face": 2,
+       "scale": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "grid-4",
+   "panels": [
+    {
+     "id": "p46",
+     "seed": 423,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "electric-scooter",
+       "slot": "left",
+       "dx": 0
+      },
+      {
+       "prop": "electric-scooter",
+       "slot": "center",
+       "dx": 0
+      },
+      {
+       "prop": "electric-scooter",
+       "slot": "back-right",
+       "dx": 0
+      },
+      {
+       "prop": "bicycle",
+       "slot": "right",
+       "dx": 0
+      }
+     ],
+     "location": "inside-the-underpass",
+     "t": "09:20",
+     "mood": "imagined",
+     "cast": [
+      {
+       "who": "extra:m-teen",
+       "slot": "left",
+       "pose": "stand",
+       "face": 1,
+       "arm": "fwd",
+       "arm2": "fwd",
+       "expression": "shout"
+      },
+      {
+       "who": "extra:f-adult",
+       "slot": "center",
+       "pose": "stand",
+       "face": 1,
+       "arm": "fwd",
+       "arm2": "fwd"
+      },
+      {
+       "who": "extra:m-adult",
+       "slot": "back-right",
+       "pose": "stand",
+       "face": -1,
+       "arm": "fwd"
+      },
+      {
+       "who": "c_walker",
+       "slot": "right",
+       "pose": "stand",
+       "face": -1,
+       "expression": "surprised",
+       "arm": "up"
+      }
+     ]
+    },
+    {
+     "id": "p47",
+     "seed": 430,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "mail-cart",
+       "slot": "center",
+       "dx": 26
+      }
+     ],
+     "location": "inside-the-underpass",
+     "t": "09:20",
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "adult",
+         "g": "f",
+         "build": "average",
+         "skin": "#8a5a3a",
+         "hair": "bun",
+         "hairC": "#1f1a17",
+         "headwear": "sunhat",
+         "headC": "#3b4a63",
+         "topKind": "polo",
+         "top": "#a9bcd0",
+         "botKind": "shorts",
+         "bot": "#2d3c58",
+         "outer": "none",
+         "shoeKind": "sneakers",
+         "shoe": "#22262e",
+         "acc": [
+          "crossbody"
+         ],
+         "cloth": "#3b4a63"
+        }
+       },
+       "slot": "center",
+       "pose": "walk",
+       "face": 1,
+       "arm": "push"
+      },
+      {
+       "who": "c_walker",
+       "slot": "right",
+       "pose": "walk",
+       "face": -1
+      }
+     ]
+    },
+    {
+     "id": "p48",
+     "seed": 437,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "garbage-truck",
+       "slot": "back-center",
+       "dx": -70,
+       "scale": 0.7
+      },
+      {
+       "prop": "garbage-truck",
+       "slot": "back-center",
+       "dx": 60,
+       "scale": 0.7
+      }
+     ],
+     "location": "avenue-new-buildings",
+     "t": "09:23",
+     "opts": {
+      "view": "storefronts",
+      "traffic": "quiet",
+      "shops": [
+       "house",
+       "abandoned",
+       "house"
+      ]
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "dx": -20,
+       "pose": "walk",
+       "face": 1,
+       "scale": 0.85
+      }
+     ]
+    },
+    {
+     "id": "p49",
+     "seed": 444,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "street-sweeper",
+       "slot": "back-center",
+       "dx": 30,
+       "scale": 0.8
+      }
+     ],
+     "location": "quiet-street-closed-storefront",
+     "t": "09:25",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "dx": -50,
+       "pose": "walk",
+       "face": 1,
+       "expression": "smile",
+       "scale": 0.85
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "two-tier",
+   "panels": [
+    {
+     "id": "p50",
+     "seed": 451,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "student-driver-car",
+       "slot": "curb",
+       "dx": 40,
+       "scale": 0.9
+      }
+     ],
+     "location": "single-family-block-fall",
+     "t": "09:27",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1
+      }
+     ]
+    },
+    {
+     "id": "p51",
+     "seed": 458,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "scene": "bike",
+     "kind": "ride",
+     "t": "08:30",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "middle",
+         "build": "average",
+         "height": "average",
+         "g": "m",
+         "skin": "#cf9a6c",
+         "hair": "crop",
+         "hairC": "#5a3f2a",
+         "facial": "stubble",
+         "eyewear": "square",
+         "topKind": "blazer",
+         "top": "#3d4752",
+         "pattern": "solid",
+         "botKind": "jeans",
+         "bot": "#8d9096",
+         "outer": "band-jacket",
+         "outerC": "#c4a57a",
+         "shoeKind": "running",
+         "shoe": "#9aa0a6",
+         "acc": [
+          "sling"
+         ],
+         "cloth": "#d8c29a",
+         "temples": "gray",
+         "facialC": "#7d7a74",
+         "headwear": "helmet",
+         "headC": "#2d3c58"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "two-tier",
+   "panels": [
+    {
+     "id": "p52",
+     "seed": 465,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "film-light",
+       "slot": "back-left",
+       "dx": 0
+      },
+      {
+       "prop": "film-light",
+       "slot": "back-right",
+       "dx": 0
+      },
+      {
+       "prop": "director-chair",
+       "slot": "right",
+       "dx": 10,
+       "scale": 0.9
+      },
+      {
+       "prop": "grip-truck",
+       "slot": "back-right",
+       "dx": 40,
+       "scale": 0.6
+      }
+     ],
+     "location": "victorians-among-apartments",
+     "t": "15:00",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": {
+        "look": {
+         "age": "young",
+         "build": "average",
+         "skin": "#e6b790",
+         "hair": "short",
+         "hairC": "#3b2a20",
+         "headwear": "beanie",
+         "headC": "#22262e",
+         "topKind": "hoodie",
+         "top": "#22262e",
+         "botKind": "cargo",
+         "bot": "#22262e",
+         "outer": "none",
+         "shoeKind": "boots",
+         "shoe": "#4a3628",
+         "acc": [
+          "lanyard"
+         ],
+         "cloth": "#22262e"
+        }
+       },
+       "slot": "back-center",
+       "pose": "stand",
+       "prop": "coffee",
+       "face": -1,
+       "scale": 0.85
+      },
+      {
+       "who": {
+        "look": {
+         "age": "young",
+         "build": "average",
+         "skin": "#8a5a3a",
+         "hair": "short",
+         "hairC": "#3b2a20",
+         "headwear": "beanie",
+         "headC": "#22262e",
+         "topKind": "hoodie",
+         "top": "#5d6b78",
+         "botKind": "cargo",
+         "bot": "#22262e",
+         "outer": "none",
+         "shoeKind": "boots",
+         "shoe": "#4a3628",
+         "acc": [
+          "lanyard"
+         ],
+         "cloth": "#22262e"
+        }
+       },
+       "slot": "back-right",
+       "dx": -30,
+       "pose": "sitfloor",
+       "face": -1,
+       "scale": 0.85
+      },
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "p53",
+     "seed": 472,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "chair",
+       "slot": "back-left",
+       "dx": 0
+      },
+      {
+       "prop": "box",
+       "slot": "back-center",
+       "dx": -10
+      },
+      {
+       "prop": "lamp",
+       "slot": "back-right",
+       "dx": 0
+      },
+      {
+       "prop": "record-crate",
+       "slot": "back-center",
+       "dx": 30
+      }
+     ],
+     "location": "single-family-block-fall",
+     "t": "12:30",
+     "mood": "memory",
+     "opts": {
+      "season": "summer"
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "center",
+       "pose": "walk",
+       "face": 1,
+       "prop": "record-crate",
+       "arm": "hold",
+       "expression": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "three-tier",
+   "panels": [
+    {
+     "id": "p54",
+     "seed": 479,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "at": [
+       200,
+       205
+      ]
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "speeding-car",
+       "slot": "curb",
+       "dx": 40,
+       "scale": 0.85
+      }
+     ],
+     "location": "avenue-new-buildings",
+     "t": "09:30",
+     "mood": "memory",
+     "opts": {
+      "view": "storefronts",
+      "traffic": "quiet",
+      "shops": [
+       "house",
+       "house",
+       "house"
+      ]
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "back-left",
+       "pose": "stand",
+       "face": 1,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "p55",
+     "seed": 486,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "dead-end-sign",
+       "slot": "back-right",
+       "dx": 0
+      },
+      {
+       "prop": "speeding-car",
+       "slot": "back-center",
+       "dx": 20,
+       "scale": 0.7
+      }
+     ],
+     "location": "quiet-residential-corner",
+     "t": "09:31",
+     "mood": "memory",
+     "cast": []
+    },
+    {
+     "id": "p56",
+     "seed": 493,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [
+      {
+       "prop": "dead-end-sign",
+       "slot": "back-right",
+       "dx": 0
+      },
+      {
+       "prop": "speeding-car",
+       "slot": "back-center",
+       "dx": -10,
+       "scale": 0.7,
+       "flip": true
+      }
+     ],
+     "location": "quiet-residential-corner",
+     "t": "09:32",
+     "mood": "memory",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "stand",
+       "face": 1,
+       "arm": "crossed",
+       "expression": "frown",
+       "scale": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "banner-3",
+   "panels": [
+    {
+     "id": "p57",
+     "seed": 500,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "campus-road",
+     "t": "09:40",
+     "opts": {
+      "sunBehind": "chiller"
+     },
+     "glare": {
+      "x": 62,
+      "y": 18
+     },
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "left",
+       "pose": "walk",
+       "face": 1
+      }
+     ]
+    },
+    {
+     "id": "p58",
+     "seed": 507,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "scene": "phone",
+     "screen": "idcard",
+     "opts": {
+      "loading": true
+     },
+     "t": "09:42",
+     "cast": [
+      {
+       "who": "c_walker"
+      }
+     ]
+    },
+    {
+     "id": "p59",
+     "seed": 514,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "scene": "phone",
+     "screen": "idcard",
+     "t": "09:42",
+     "cast": [
+      {
+       "who": "c_walker"
+      }
+     ]
+    },
+    {
+     "id": "p60",
+     "seed": 521,
+     "crowd": 0,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "campus-gate",
+     "t": "09:43",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "at-booth",
+       "pose": "stand",
+       "arm": "fwd",
+       "prop": "phone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "splash",
+   "panels": [
+    {
+     "id": "p61",
+     "seed": 528,
+     "crowd": 2,
+     "camera": {
+      "shot": "wide",
+      "focus": 0,
+      "angle": "eye"
+     },
+     "wx": "clear",
+     "balloons": [],
+     "caption": "",
+     "animals": [],
+     "set": [],
+     "location": "campus-new-quad",
+     "t": "09:45",
+     "cast": [
+      {
+       "who": "c_walker",
+       "slot": "on-path",
+       "pose": "walk",
+       "face": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

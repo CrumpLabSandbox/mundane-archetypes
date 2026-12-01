@@ -1200,4 +1200,142 @@ export default {
     draw: o => rect(-0.35, -8.4, 0.7, 8.4, P.steel, { rx: 0.3, sw: 0.8 }) + ellipse(0, -0.2, 0.6, 0.3, P.steel, { sw: 0.6 })
       + path('M-3 -8.4L3 -8.4L0 -11Z', col(o, P.red)) + path('M-3 -8.4L3 -8.4L2.6 -9Q0 -9.4 -2.6 -9Z', dk(col(o, P.red), 0.2), { sw: 0.5 }) + screw(0, -9.3, 0.4),
   },
+  // ---- from the walking-to-work story: a house fire, years ago ----
+  'fire-engine': {
+    w: 132, h: 46, grip: [0, -20], ground: true, label: 'fire engine',
+    draw: o => {
+      const c = col(o, '#c2312a'), chrome = '#d9dcd8';
+      let s = rect(-64, -40, 128, 30, c, { rx: 3 }) + rect(32, -46, 32, 36, c, { rx: 3 })
+        + rect(36, -42, 22, 13, '#9cc0cc', { sw: 1 }) + ln(47, -42, 47, -29, 0.8) + rect(-62, -18, 124, 3, chrome, { sw: 0.6 })
+        + rect(-60, -38, 88, 18, dk(c, 0.12), { sw: 0.8 }) + rep(5, k => rect(-58 + k * 17.4, -36, 15, 14, dk(c, 0.2), { sw: 0.6 }) + ln(-50.5 + k * 17.4, -36, -50.5 + k * 17.4, -22, 0.5, chrome))
+        + capsule([[-60, -44], [26, -44]], 2.6, chrome) + capsule([[-56, -48], [22, -48]], 1.6, '#b9b3a6') + rep(9, k => ln(-54 + k * 9, -48, -54 + k * 9, -44, 0.8, '#b9b3a6'))
+        + rect(36, -50, 22, 4, P.red, { rx: 1.5 }) + circle(40, -48, 1.6, '#ff6a3d', { sw: 0.5 }) + circle(54, -48, 1.6, '#4b77a8', { sw: 0.5 })
+        + rect(58, -22, 8, 6, chrome, { rx: 1 }) + text(-14, -26, 'ENGINE', { size: 4.4, fill: P.white, weight: 700 }) + ln(-64, -30, 32, -30, 1.2, P.white);
+      s += wheel(-42, -8, 8) + wheel(-24, -8, 8) + wheel(46, -8, 8);
+      return s;
+    },
+  },
+  'house-fire': {
+    w: 110, h: 180, grip: [0, -60], ground: true, label: 'flames and smoke (to lay over a house)',
+    draw: () => {
+      const smoke = ['#5d5952', '#78736a', '#8f8a80', '#4a4640'];
+      let s = '';
+      // a column of smoke billowing up and drifting right
+      for (let k = 0; k < 14; k++) { const t = k / 13, x = -10 + t * 48 + Math.sin(k * 1.7) * 8, y = -70 - t * 110, r = 14 + t * 18; s += circle(x, y, r, smoke[k % 4], { sw: 0, op: 0.82 }); }
+      // flames at the windows and the roof
+      const flame = (x, y, h, w) => path(`M${x - w} ${y}Q${x - w * 0.9} ${y - h * 0.5} ${x - w * 0.2} ${y - h * 0.6}Q${x - w * 0.5} ${y - h} ${x} ${y - h}Q${x + w * 0.3} ${y - h * 0.7} ${x + w * 0.6} ${y - h * 0.85}Q${x + w} ${y - h * 0.4} ${x + w} ${y}Z`, '#e8562a', { sw: 1 })
+        + path(`M${x - w * 0.55} ${y}Q${x - w * 0.4} ${y - h * 0.45} ${x} ${y - h * 0.62}Q${x + w * 0.45} ${y - h * 0.4} ${x + w * 0.55} ${y}Z`, '#f6b23a', { sw: 0 })
+        + path(`M${x - w * 0.25} ${y}Q${x} ${y - h * 0.35} ${x + w * 0.25} ${y}Z`, '#fde98a', { sw: 0 });
+      s += flame(-26, -46, 26, 9) + flame(22, -48, 30, 10) + flame(-24, -92, 30, 10) + flame(20, -96, 36, 12) + flame(-2, -126, 44, 16);
+      return s;
+    },
+  },
+  'garbage-truck': {
+    w: 124, h: 50, grip: [0, -20], ground: true, label: 'garbage truck',
+    draw: o => {
+      const c = col(o, '#eef0ec'), green = '#2f6b4f';
+      // a white rear-loader: a high rounded body, the cab at the front (right), the hopper at the back (left)
+      let s = path('M-60 -12L-60 -40Q-60 -48 -50 -48L26 -48Q32 -48 32 -42L32 -12Z', c, { sw: 1.2 })
+        + path('M-62 -12L-62 -30L-54 -36L-50 -12Z', dk(c, 0.15), { sw: 1 }) + rect(-58, -26, 6, 10, '#3a3d3a', { sw: 0.8 })
+        + rect(32, -40, 28, 28, c, { rx: 3, sw: 1.2 }) + rect(37, -37, 18, 11, '#9cc0cc', { sw: 1 }) + rect(-60, -14, 120, 3, green, { sw: 0.8 })
+        + rep(6, k => ln(-44 + k * 12, -46, -44 + k * 12, -16, 0.6, '#c9ccc6')) + text(-12, -28, 'SANITATION', { size: 5, fill: green, weight: 700 })
+        + rect(56, -18, 6, 5, '#b9b3a6', { rx: 1 }) + circle(36, -44, 1.6, '#ecc94b', { sw: 0.5 });
+      s += wheel(-36, -8, 8) + wheel(-18, -8, 8) + wheel(44, -8, 8);
+      return s;
+    },
+  },
+  'mail-cart': {
+    w: 26, h: 40, grip: [-11, -38], ground: true, label: 'postal mail cart',
+    draw: o => {
+      const c = col(o, '#3b5578');
+      // a wheeled frame with a canvas hamper and a tray of letters and flats on top
+      return ln(-11, -38, -11, -6, 1.4, P.steel) + ln(11, -26, 11, -6, 1.4, P.steel) + capsule([[-13, -38], [-9, -38]], 1.6, '#22201d')
+        + path('M-10 -28L10 -28L9 -8L-9 -8Z', c, { sw: 1.1 }) + ln(-9.5, -18, 9.5, -18, 0.6, mix(c, P.white, 0.35))
+        + rect(-11, -32, 22, 4, P.steel, { sw: 0.8 }) + rep(9, k => rect(-10 + k * 2.2, -36 - (k % 3), 1.6, 4 + (k % 3), [P.white, P.cream, P.sky][k % 3], { sw: 0.3 }))
+        + wheel(-8, -3, 3) + wheel(8, -3, 3);
+    },
+  },
+  'street-sweeper': {
+    w: 96, h: 52, grip: [0, -20], ground: true, label: 'street sweeper',
+    draw: o => {
+      const c = col(o, '#eef0ec'), green = '#2f6b4f';
+      // a stubby sweeper: tall cab at the front (right), hopper behind, a round gutter broom under the cab
+      let s = path('M-46 -10L-46 -36Q-46 -42 -40 -42L8 -42Q14 -42 14 -36L14 -10Z', c, { sw: 1.2 })
+        + path('M14 -10L14 -50Q14 -54 18 -54L38 -54Q44 -54 44 -48L46 -10Z', c, { sw: 1.2 }) + rect(19, -50, 21, 16, '#9cc0cc', { sw: 1 })
+        + rect(-46, -12, 92, 3, green, { sw: 0.8 }) + text(-16, -26, 'SANITATION', { size: 4.4, fill: green, weight: 700 })
+        + rect(-44, -40, 12, 6, '#b9b3a6', { sw: 0.6 }) + circle(30, -56, 1.8, '#ecc94b', { sw: 0.5 })
+        + ellipse(32, -3, 9, 2.4, '#7a6a52', { sw: 0.8 }) + rep(9, k => ln(24 + k * 2, -4, 22.6 + k * 2.2, -1, 0.6, '#5a4a36'));
+      s += wheel(-32, -8, 7) + wheel(8, -8, 7);
+      return s;
+    },
+  },
+  'student-driver-car': {
+    w: 96, h: 44, grip: [0, -20], ground: true, label: 'driving-school car, mid parallel park',
+    draw: o => {
+      const c = col(o, '#e9e4d8');
+      // a sedan backing in at an awkward angle, with a STUDENT DRIVER topper and a learner and instructor inside
+      let car = path('M-44 -12L-44 -22Q-42 -27 -32 -28L-20 -29L-10 -40Q-6 -43 2 -43L18 -43Q24 -43 28 -38L36 -29L44 -27Q48 -25 48 -20L48 -12Z', c, { sw: 1.2 })
+        + path('M-7 -30L-1 -39L15 -39L15 -30Z', '#9cc0cc', { sw: 0.9 }) + path('M18 -30L18 -39L24 -39L31 -30Z', '#9cc0cc', { sw: 0.9 })
+        + ellipse(6, -34, 3, 3.4, '#b07a4f', { sw: 0.6 }) + ellipse(23, -34, 3, 3.4, '#e6b790', { sw: 0.6 })
+        + rect(-2, -51, 24, 8, '#ecc94b', { rx: 1.4, sw: 1 }) + text(10, -45.6, 'STUDENT DRIVER', { size: 3.2, weight: 700 })
+        + ln(16, -29, 16, -14, 0.6) + rect(44, -22, 4, 3, '#f6e3a0', { sw: 0.5 }) + rect(-44, -22, 3, 3, '#c2412f', { sw: 0.5 })
+        + rect(-44, -14, 92, 2.4, '#b9b3a6', { sw: 0.6 });
+      car += wheel(-26, -9, 7.5) + wheel(30, -9, 7.5);
+      return g(car, { tf: 'rotate(-4 -26 -1.5)' });
+    },
+  },
+  // ---- a film shoot on a residential street ----
+  'film-light': {
+    w: 30, h: 120, grip: [0, -60], ground: true, label: 'big film light on a stand',
+    draw: o => {
+      const st = '#3a3d3a';
+      // a wind-up stand with three legs, a big lamp head with barn doors
+      return ln(0, -8, -14, 0, 1.6, st) + ln(0, -8, 14, 0, 1.6, st) + ln(0, -8, 3, 0, 1.4, st)
+        + rect(-2, -86, 4, 80, '#b9b3a6', { sw: 1 }) + rect(-3, -50, 6, 4, st, { sw: 0.6 }) + capsule([[-6, -90], [6, -90]], 2.4, st)
+        + rect(-13, -116, 26, 22, '#4a4d4a', { rx: 2, sw: 1.2 }) + circle(0, -105, 8, '#fff6d2', { sw: 1 }) + circle(0, -105, 4.5, '#ffffff', { sw: 0 })
+        + poly([[-13, -116], [-20, -122], [-20, -92], [-13, -96]], '#2b2b2b', { sw: 0.8 }) + poly([[13, -116], [20, -122], [20, -92], [13, -96]], '#2b2b2b', { sw: 0.8 })
+        + ln(0, -94, 4, -60, 0.6, '#22201d');
+    },
+  },
+  'director-chair': {
+    w: 18, h: 30, grip: [0, -20], ground: true, label: "director's chair",
+    draw: o => {
+      const c = col(o, '#22262e'), wood = P.wood;
+      return ln(-7, 0, 7, -16, 1.4, wood) + ln(7, 0, -7, -16, 1.4, wood) + rect(-8, -17, 16, 2.4, c, { sw: 0.8 })
+        + ln(-8, -16, -8, -29, 1.4, wood) + ln(8, -16, 8, -29, 1.4, wood) + rect(-8, -29, 16, 6, c, { sw: 0.8 }) + text(0, -24.6, 'CREW', { size: 2.6, fill: P.white, weight: 700 })
+        + capsule([[-9, -20], [-5, -20]], 1, wood) + capsule([[5, -20], [9, -20]], 1, wood);
+    },
+  },
+  'grip-truck': {
+    w: 120, h: 56, grip: [0, -20], ground: true, label: 'film crew grip truck',
+    draw: o => {
+      const c = col(o, '#f1efe8');
+      // a box truck with its lift gate down and gear on carts at the back
+      let s = rect(-60, -56, 82, 46, c, { rx: 2 }) + rect(22, -40, 32, 30, c, { rx: 3 }) + rect(28, -37, 18, 12, '#9cc0cc', { sw: 1 })
+        + rect(-60, -12, 116, 3, '#5d6b78', { sw: 0.6 }) + rect(-70, -8, 12, 2.4, '#b9b3a6', { sw: 0.8 })
+        + rect(-57, -53, 34, 40, '#3a3d3a', { sw: 0.8 }) + rep(4, k => rect(-55 + k * 8, -50, 6, 34, ['#b9b3a6', '#22262e', '#c8713f', '#9aa5ab'][k], { sw: 0.4 }))
+        + rect(-20, -50, 36, 9, '#e9e2cf', { sw: 0.6 }) + text(-2, -43.6, 'PRODUCTION', { size: 3.6, weight: 700 });
+      s += wheel(-40, -6, 7) + wheel(36, -6, 7);
+      return s;
+    },
+  },
+  'speeding-car': {
+    w: 110, h: 40, grip: [0, -20], ground: true, label: 'car speeding, with motion lines',
+    draw: o => {
+      const c = col(o, '#2d3c58');
+      let s = '';
+      for (let k = 0; k < 6; k++) s += ln(-90 + (k % 2) * 10, -30 + k * 4.4, -52 + (k % 3) * 4, -30 + k * 4.4, 1.2, '#6f665a', 0.7);
+      s += path('M-44 -12L-44 -22Q-42 -27 -32 -28L-18 -29L-8 -39Q-4 -42 4 -42L18 -42Q24 -42 28 -37L36 -29L44 -27Q48 -25 48 -20L48 -12Z', c, { sw: 1.2 })
+        + path('M-5 -30L1 -38L15 -38L15 -30Z', '#9cc0cc', { sw: 0.9 }) + path('M18 -30L18 -38L24 -38L31 -30Z', '#9cc0cc', { sw: 0.9 })
+        + ellipse(23, -34, 3, 3.4, '#cf9a6c', { sw: 0.6 }) + path('M21 -36.4L22.8 -35.6M25.4 -36.4L23.6 -35.6', 'none', { sw: 0.6 })
+        + rect(44, -22, 4, 3, '#f6e3a0', { sw: 0.5 }) + rect(-44, -14, 92, 2.4, '#b9b3a6', { sw: 0.6 });
+      s += wheel(-26, -9, 7.5) + wheel(30, -9, 7.5) + rep(3, k => path(`M${-34 + k * 4} -2Q${-40 + k * 4} -6 ${-46 + k * 4} -3`, 'none', { sw: 0.7, stroke: '#9a907f' }));
+      return s;
+    },
+  },
+  'dead-end-sign': {
+    w: 20, h: 84, grip: [0, -60], ground: true, label: 'DEAD END sign',
+    draw: () => ln(0, 0, 0, -66, 1.8, '#8d9399') + poly([[0, -84], [10, -74], [0, -64], [-10, -74]], '#ecc94b', { sw: 1.2 })
+      + text(0, -75.6, 'DEAD', { size: 3.6, weight: 700 }) + text(0, -71.2, 'END', { size: 3.6, weight: 700 }),
+  },
 };

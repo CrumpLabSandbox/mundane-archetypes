@@ -1210,6 +1210,24 @@ const SCREENS = {
     s += T(X + 10, Y + 155, 'Incorrect password.', 6, P.red, 'start', 700) + T(X + 10, Y + 163, `${r.int(1, 2)} attempts left`, 5.5, P.red);
     return s + button(X + 8, Y + 176, W - 16, 18, 'SIGN IN', P.blue) + T(X + W / 2, Y + 212, 'Forgot password?', 6, P.blue, 'middle');
   },
+  // a campus ID in a phone wallet; o.loading shows it still loading
+  idcard(c, X, Y, W, H) {
+    const loading = !!c.o.loading;
+    let s = rect(X, Y, W, H, '#f4f2ec', { sw: 0 }) + T(X + W / 2, Y + 22, 'Campus ID', 8, INK, 'middle', 700);
+    if (loading) {
+      s += circle(X + W / 2, Y + H / 2 - 8, 16, 'none', { sw: 3, stroke: '#d8d4ca' })
+        + path(`M${X + W / 2} ${Y + H / 2 - 24}A16 16 0 0 1 ${X + W / 2 + 16} ${Y + H / 2 - 8}`, 'none', { sw: 3, stroke: P.blue })
+        + T(X + W / 2, Y + H / 2 + 24, 'Loading your ID…', 7, P.slate, 'middle') + T(X + W / 2, Y + H / 2 + 36, 'Please wait', 5.5, P.gray, 'middle');
+      return s;
+    }
+    const cx = X + 10, cy = Y + 34, cw = W - 20, ch = H * 0.62;
+    s += rect(cx, cy, cw, ch, P.white, { rx: 6, sw: 0.8, stroke: P.gray }) + rect(cx, cy, cw, 18, '#7a1f2b', { rx: 6, sw: 0 }) + rect(cx, cy + 10, cw, 8, '#7a1f2b', { sw: 0 })
+      + T(cx + cw / 2, cy + 12, 'FACULTY', 7, P.white, 'middle', 700)
+      + rect(cx + cw / 2 - 18, cy + 24, 36, 40, '#cfd8dc', { sw: 0.6 }) + c.clip(rect(cx + cw / 2 - 18, cy + 24, 36, 40, '#fff', { sw: 0 }), scaled(cx + cw / 2, cy + 50, 1.9, () => head(c.hero, 0, 0, 'front', 'neutral')))
+      + rect(cx + 12, cy + 72, cw - 24, 4, '#d8d4ca', { rx: 2, sw: 0 }) + rect(cx + 20, cy + 81, cw - 40, 3, '#e4e0d6', { rx: 1.5, sw: 0 });
+    for (let i = 0; i < 24; i++) s += rect(cx + 14 + i * ((cw - 28) / 24), cy + ch - 22, i % 3 ? 1 : 2, 14, INK, { sw: 0 });
+    return s + button(X + 14, Y + H - 26, W - 28, 16, 'TAP TO SCAN', P.blue);
+  },
   gig(c, X, Y, W, H) {
     const { r } = c, ride = r.chance(0.4), sec = r.int(4, 14);
     let s = mapTiles(c, X, Y, W, H * 0.5) + rect(X, Y + H * 0.42, W, H * 0.58, P.white, { rx: 8, sw: 0.6 });

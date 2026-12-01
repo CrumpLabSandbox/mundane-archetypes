@@ -14,7 +14,7 @@
 // ?scene=NAME                     7 panels across the times of day, cycling weather/crowd/companions
 //   &kinds=a,b  &props=x,y  &poses=sit,stand  &screens=..   one row per value (whichever list is given)
 //   &v={"wear":"apron"}           JSON merged into every panel's options
-//   &cols=4 &who=marisol          &scene=_props shows every prop (&cat=food to filter); &scene=_people the figure sheet
+//   &cols=4 &who=marisol          &scene=_props shows every prop (&cat=food or &names=a,b to filter); &scene=_people the figure sheet
 //   &scene=_looks every look field value, front and side (&field=hair,headwear to filter; &v={json} base look)
 //   &scene=_animals every animal (&family=dog to filter); &scene=_held props in hands
 import { DEFS, P, rect, line, rng, scaled } from '../js/ink.js';
@@ -29,7 +29,7 @@ grid.style.setProperty('--cols', q.get('cols') || 4);
 const fig = (svg, label) => grid.insertAdjacentHTML('beforeend', `<figure>${svg}<figcaption>${label}</figcaption></figure>`);
 const wrap = inner => `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="${P.cream}"/>${inner}</svg>`;
 if (scene === '_props') {
-  for (const [name, d] of Object.entries(PROPS).filter(([n, d]) => !q.get('cat') || d.cat === q.get('cat'))) {
+  for (const [name, d] of Object.entries(PROPS).filter(([n, d]) => (!q.get('cat') || d.cat === q.get('cat')) && (!q.get('names') || q.get('names').split(',').includes(n)))) {
     const s = Math.min(330 / d.w, 230 / d.h);
     fig(wrap(line(0, 265, 400, 265) + prop(name, 200, 265, s)), `${name} ${d.w}x${d.h}`);
   }

@@ -397,6 +397,13 @@ export default {
       + drip(-2.9, 2.9, -2.4, mix(P.yellow, P.orange, 0.35)) + wavy(-3.3, 3.2, -2.85, 0.6, ROSE, 0.3, 5) + wavy(-3, 3.1, -3.15, 0.45, mix(ROSE, P.white, 0.3), 0.25, 4, { sw: 0.5 })
       + bunTop(3.1, -3.3, 2.1, CRUST, { kaiser: true }) + wrapLow(3.2, -0.9),
   },
+  'sausage-egg-cheese': {
+    w: 7, h: 5.6, grip: [0, -0.8], label: 'Sausage, egg and cheese on a roll',
+    // a round browned sausage patty under the egg and the melting cheese
+    draw: () => bunBot(3, -1.5, 1.1) + ellipse(0, -1.95, 2.9, 0.62, mix(MEAT, P.wood, 0.3), { sw: 0.7 }) + ellipse(0, -2.55, 3.1, 0.5, EGG, { sw: 0.7 })
+      + drip(-2.9, 2.9, -2.9, mix(P.yellow, P.orange, 0.35)) + ellipse(-0.6, -2.6, 0.9, 0.25, P.white, { sw: 0, op: 0.7 })
+      + bunTop(3.1, -3.4, 2.1, CRUST, { kaiser: true }) + wrapLow(3.2, -0.9),
+  },
   'chopped-cheese': {
     w: 9.4, h: 4.6, grip: [0, -0.8], label: 'Chopped cheese on a hero roll',
     draw: () => {
@@ -1328,5 +1335,49 @@ export default {
     draw: () => ellipse(0, -0.35, 2.5, 0.45, P.white, { sw: 0.8 }) + path('M-2 -0.6Q-1.8 -2.2 -1.4 -2.3L1.4 -2.3Q1.8 -2.2 2 -0.6Q0 -0.2 -2 -0.6Z', mix(P.yellow, P.cream, 0.35))
       + ellipse(0, -2.3, 1.4, 0.3, mix(P.woodDark, P.mustard, 0.4), { sw: 0.7 }) + path('M-1.5 -2.2Q-1.6 -1.7 -1.4 -1.5M0.8 -2.1Q0.9 -1.6 0.8 -1.2M1.5 -2.2Q1.7 -1.6 1.9 -1.4', 'none', { sw: 0.7, stroke: mix(P.woodDark, P.mustard, 0.4) })
       + path('M-2.3 -0.4Q-1.8 -0.2 -1.2 -0.4Q0 -0.1 1.2 -0.4Q1.8 -0.2 2.3 -0.4', 'none', { sw: 0.8, stroke: mix(P.woodDark, P.mustard, 0.4) }) + hi(-1.3, -1.9, -1.4, -1, 0.6, 0.6),
+  },
+  // ---- bialys (Lower East Side by way of Białystok): a flat roll, no hole, a well of onion --------
+  bialy: {
+    w: 4.6, h: 1.9, grip: [0, 0.6], label: 'Bialy',
+    draw: () => {
+      const b = mix(P.wood, P.mustard, 0.45), fl = mix(P.cream, P.white, 0.35);
+      // a squat floury disc seen from a little above, its rim puffed, the centre pressed down
+      return path('M-2.3 -0.9Q-2.35 -1.75 0 -1.85Q2.35 -1.75 2.3 -0.9L2.25 -0.5Q2.1 0 0 0Q-2.1 0 -2.25 -0.5Z', b)
+        + path('M-2.2 -0.75Q0 0.05 2.2 -0.75', 'none', { sw: 0.45, op: 0.45 })
+        + dots(7101, 12, -2, 2, -1.7, -0.3, fl, 0.075)
+        + ellipse(0, -1.32, 1.05, 0.34, mix(b, P.woodDark, 0.35), { sw: 0.6 })
+        + ellipse(0.05, -1.36, 0.82, 0.24, mix(P.cream, P.mustard, 0.25), { sw: 0 })
+        + rep(6, i => rect(f2(-0.7 + i * 0.27), f2(-1.48 + (i % 2) * 0.13), 0.2, 0.14, i % 3 ? mix(P.cream, P.wood, 0.25) : mix(P.woodDark, P.wood, 0.4), { sw: 0.25 }))
+        + circle(0.55, -1.2, 0.05, INK, { sw: 0 }) + circle(-0.35, -1.25, 0.05, INK, { sw: 0 })
+        + path('M-1.7 -1.5Q-1.2 -1.72 -0.5 -1.76', 'none', { sw: 0.55, stroke: P.white, op: 0.55 });
+    },
+  },
+  'bialy-cream-cheese': {
+    w: 4.8, h: 3.2, grip: [0, 0.7], label: 'Bialy with cream cheese',
+    draw: () => {
+      const b = mix(P.wood, P.mustard, 0.45), cut = mix(P.cream, P.white, 0.15);
+      // bottom half, a thick wavy schmear, the onion-topped top half
+      return path('M-2.3 -0.9Q-2.3 -0.05 0 0Q2.3 -0.05 2.3 -0.9L2.3 -1.15L-2.3 -1.15Z', b) + ln(-2.2, -1.08, 2.2, -1.08, 0.7, cut)
+        + path('M-2.45 -1.15Q-2.65 -1.7 -2.25 -2Q-1.8 -1.65 -1.15 -2Q-0.45 -1.65 0.25 -2Q1 -1.65 1.7 -2Q2.55 -1.75 2.45 -1.15Q1.7 -0.9 1.1 -1.12Q0.2 -0.88 -0.6 -1.12Q-1.5 -0.9 -2.45 -1.15Z', P.white, { sw: 0.8 })
+        + path('M-1.9 -1.6Q-1.3 -1.75 -0.7 -1.6', 'none', { sw: 0.4, op: 0.35 })
+        + path('M-2.3 -2.05Q-2.35 -3.1 0 -3.2Q2.35 -3.1 2.3 -2.05L2.2 -1.9L-2.2 -1.9Z', b) + ln(-2.1, -1.98, 2.1, -1.98, 0.6, cut)
+        + ellipse(0, -2.75, 1, 0.3, mix(b, P.woodDark, 0.35), { sw: 0.55 }) + ellipse(0.05, -2.78, 0.78, 0.2, mix(P.cream, P.mustard, 0.25), { sw: 0 })
+        + rep(5, i => rect(f2(-0.6 + i * 0.27), f2(-2.88 + (i % 2) * 0.1), 0.19, 0.13, i % 3 ? mix(P.cream, P.wood, 0.25) : mix(P.woodDark, P.wood, 0.4), { sw: 0.22 }))
+        + dots(7102, 6, -2, 2, -3, -2.15, mix(P.cream, P.white, 0.35), 0.075, (x, y) => Math.abs(x) > 1.1)
+        + path('M-1.7 -2.9Q-1.2 -3.1 -0.5 -3.14', 'none', { sw: 0.5, stroke: P.white, op: 0.55 });
+    },
+  },
+  'cream-cheese-tub': {
+    w: 4.2, h: 2.8, grip: [0, -1.2], label: 'Tub of cream cheese',
+    draw: o => {
+      const lid = o.color || mix(P.sky, P.blue, 0.35);
+      // a squat white plastic tub, slightly tapered, with a snap-on coloured lid
+      return path('M-1.75 0L-1.95 -2.2L1.95 -2.2L1.75 0Z', P.white) + ellipse(0, -0.05, 1.75, 0.2, 'none', { sw: 0.5, op: 0.5 })
+        + rect(-1.9, -1.75, 3.8, 0.95, lid, { sw: 0.5 }) + text(0, -1.06, 'CREAM CHEESE', { size: 0.42, fill: P.white, weight: 'bold' })
+        + path('M-0.9 -0.45Q0 -0.65 0.9 -0.45', 'none', { sw: 0.35, stroke: lid, op: 0.8 })
+        + rect(-2.1, -2.55, 4.2, 0.45, lid, { sw: 0.7, rx: 0.15 }) + ellipse(0, -2.55, 2.05, 0.28, mix(lid, P.white, 0.25), { sw: 0.7 })
+        + ellipse(0, -2.58, 1.3, 0.14, 'none', { sw: 0.35, op: 0.5 })
+        + hi(-1.55, -0.3, -1.7, -1.85, 0.5, 0.7);
+    },
   },
 };

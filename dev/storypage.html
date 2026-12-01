@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>story page</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>body{margin:10px;background:#efe5cd} .p{display:inline-block;width:48%;margin:0 1% 14px 0;vertical-align:top} .p svg{width:100%;height:auto;display:block;border:2px solid #27231f}</style>
+<div id="defs"></div><div id="out"></div>
+<script type="module">
+// Render pages of a published story: ?story=walking-to-work&pages=1,2 (1-based; default all)
+import { DEFS } from '../js/ink.js';
+import { composePage } from '../js/studio/pages.js';
+const q = new URLSearchParams(location.search);
+document.getElementById('defs').innerHTML = DEFS;
+const st = await fetch(`../data/stories/${q.get('story') || 'walking-to-work'}.json?${Date.now()}`).then(r => r.json());
+const ctx = { characters: Object.fromEntries(st.characters.map(c => [c.id, c])) };
+const want = q.get('pages') ? q.get('pages').split(',').map(n => +n - 1) : st.pages.map((_, i) => i);
+document.getElementById('out').innerHTML = want.map(i => `<div class="p">${composePage(st, i, { ctx })}</div>`).join('');
+</script>

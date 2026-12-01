@@ -1497,4 +1497,177 @@ export default {
         + text(-20.6, -10, '~ river', { size: 1.8, fill: P.blue });
     },
   },
+
+  // ---- road works and big vehicles (side views, nose to the right) --------
+  'school-bus': {
+    w: 122, h: 46, grip: [0, -40], ground: true, label: 'School bus',
+    draw: (o = {}) => {
+      const c = o.color || mix(P.yellow, P.orange, 0.3), dk = mix(c, INK, 0.22), lt = mix(c, P.white, 0.3), blk = '#2b2a28', glass = o.glass || '#a9c3cc';
+      let s = ellipse(0, -0.6, 60, 1.6, INK, { sw: 0, op: 0.2 });
+      s += rect(-62, -12, 7, 3.2, blk, { sw: 0.8, rx: 0.8 }) + rect(56, -12, 7, 3.2, blk, { sw: 0.8, rx: 0.8 });
+      s += path('M-60 -9L-60 -39Q-60 -42 -57 -42L41 -42Q44.6 -42 45.2 -38.6L46 -24L56.6 -22Q60 -21 60 -17L60 -9Z', c);
+      // roof cap and warning lamps
+      s += path('M-58 -42Q-58 -44.4 -55 -44.4L40 -44.4Q43 -44.4 43 -42Z', lt, { sw: 0.9 });
+      for (const x of [-56.4, -52.4, 36.4, 40.4]) s += rect(x - 1.3, -46.6, 2.6, 2.4, Math.abs(x) > 40 ? P.red : P.orange, { sw: 0.6, rx: 0.5 });
+      // windows: drop-sash pairs, the driver's window up front
+      s += rect(-56, -38, 86, 12, blk, { sw: 0.8, rx: 0.6 });
+      s += rep(9, i => rect(-55 + i * 9.5, -37, 8.4, 10, glass, { sw: 0.6 }) + ln(-55 + i * 9.5, -32.2, -46.6 + i * 9.5, -32.2, 0.6) + ln(-53.6 + i * 9.5, -36, -50.6 + i * 9.5, -33.4, 0.6, P.white, 0.6));
+      s += rect(33, -38, 11, 13, glass, { sw: 0.9, rx: 0.6 }) + ln(34.6, -36.6, 38, -32, 0.7, P.white, 0.6) + circle(39, -30.6, 1.6, '#cf9a6c', { sw: 0.5 }) + rect(37, -29, 4, 3, P.navy, { sw: 0.4 });
+      // rub rails and lettering
+      s += ln(-60, -24, 46, -24, 1.3, blk) + ln(-60, -18.4, 60, -18.4, 1.3, blk) + ln(-60, -13, 60, -13, 1.3, blk);
+      s += text(-12, -19.8, String(o.name || 'SCHOOL BUS').toUpperCase(), { size: 4, weight: 'bold', fill: blk, ls: 0.5 });
+      s += text(-54, -26.5, String(o.number || '214'), { size: 2.6, weight: 'bold', fill: blk, anchor: 'start' });
+      // rear emergency door, tail lamps
+      s += rect(-60, -38, 5.6, 28, 'none', { sw: 0.7 }) + rect(-59.2, -37, 4, 9, glass, { sw: 0.5 }) + rect(-61, -22, 1.6, 4, P.red, { sw: 0.5 }) + rect(-61, -17.4, 1.6, 3, P.orange, { sw: 0.5 });
+      // hood: grille, headlamp, mirror on its arm, the crossing arm folded at the bumper
+      s += rep(4, i => ln(58.6, -21 + i * 2.6, 60, -21 + i * 2.6, 0.6)) + circle(57.4, -16, 1.4, P.white, { sw: 0.6 }) + rect(54, -14.4, 3, 1.6, P.orange, { sw: 0.4 });
+      s += capsule([[50, -24], [55, -34]], 0.5, blk) + rect(53.6, -40, 3, 6, blk, { sw: 0.5, rx: 0.6 }) + capsule([[60, -11], [63, -11]], 0.8, P.white);
+      // the stop arm, folded flat against the side
+      s += ngon(27, -21, 3.6, 8, P.red, { sw: 0.8 }, -112.5) + text(27, -20.3, 'STOP', { size: 1.7, weight: 'bold', fill: P.white });
+      // wheel arches and wheels
+      for (const x of [-34, 44]) s += path(`M${x - 9.4} -9A9.4 9.4 0 0 1 ${x + 9.4} -9Z`, blk, { sw: 0.8 }) + wheel(x, -7, 7, { disc: P.gray, hubC: P.steel });
+      return s + ln(-58.6, -40, 40, -40, 0.6, P.white, 0.4) + ln(-59, -10.6, 59, -10.6, 0.6, dk, 0.6);
+    },
+  },
+  'cement-mixer': {
+    w: 116, h: 54, grip: [0, -40], ground: true, label: 'Cement mixer truck',
+    draw: (o = {}) => {
+      const drum = o.color || P.white, st = o.stripe || P.orange, cab = o.cab || P.red, blk = '#2b2a28', dk = mix(cab, INK, 0.25), glass = '#a9c3cc';
+      let s = ellipse(0, -0.6, 56, 1.6, INK, { sw: 0, op: 0.2 });
+      s += rect(-50, -13, 102, 4.4, P.dark, { sw: 0.9 });
+      // rear fender over the tandem, wheels
+      s += path('M-47 -11Q-47 -17.6 -40 -17.6L-20 -17.6Q-14 -17.6 -14 -11Z', blk, { sw: 0.8 });
+      for (const x of [-38, -22, 42]) s += wheel(x, -7, 7, { disc: P.gray });
+      s += wheel(-5, -10, 3.4, { disc: P.gray }) + capsule([[-5, -10], [-5, -13]], 1, P.dark); // the lifted pusher axle
+      // the drum: rear opening high at the back, widest in the middle, a cone down to the front pedestal
+      const A = [-44, -41], B = [26, -23], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], n = [-u[1], u[0]];
+      const ts = [0, 0.12, 0.3, 0.5, 0.66, 0.82, 0.94, 1], rs = [4.6, 8, 12.6, 15, 14.2, 10.6, 6.4, 4.4];
+      const P2 = (t, k) => [+(A[0] + u[0] * L * t + n[0] * k).toFixed(2), +(A[1] + u[1] * L * t + n[1] * k).toFixed(2)];
+      const rAt = t => { for (let i = 1; i < ts.length; i++) if (t <= ts[i]) return rs[i - 1] + (rs[i] - rs[i - 1]) * (t - ts[i - 1]) / (ts[i] - ts[i - 1]); return rs.at(-1); };
+      // pedestal and rear roller stand
+      s += poly([[14, -12], [26, -12], [24, -24], [17, -26]], P.dark, { sw: 0.9 }) + poly([[-40, -12], [-30, -12], [-33, -30], [-37, -30]], P.dark, { sw: 0.9 });
+      s += poly([...ts.map(t => P2(t, -rAt(t))), ...[...ts].reverse().map(t => P2(t, rAt(t)))], drum, { sw: 1.2 });
+      // spiral bands
+      for (const t0 of [0.16, 0.4, 0.64]) {
+        const t1 = t0 + 0.09, sk = 0.07;
+        s += poly([P2(t0, -rAt(t0)), P2(t1, -rAt(t1)), P2(t1 + sk, rAt(t1 + sk)), P2(t0 + sk, rAt(t0 + sk))], st, { sw: 0.7 });
+      }
+      s += path(`M${P2(0.08, -rAt(0.08) + 1.6).join(' ')}L${P2(0.9, -rAt(0.9) + 1.6).join(' ')}`, 'none', { sw: 0.8, stroke: P.white, op: 0.6 });
+      s += ellipse(A[0], A[1], 2, 4.6, P.dark, { sw: 0.9, tf: `rotate(${(Math.atan2(u[1], u[0]) * 180 / Math.PI).toFixed(1)} ${A[0]} ${A[1]})` });
+      s += text(...P2(0.52, 1.6), String(o.name || 'READY MIX').toUpperCase(), { size: 3.4, weight: 'bold', fill: mix(st, INK, 0.3), rot: +(Math.atan2(u[1], u[0]) * 180 / Math.PI).toFixed(1) });
+      // the hopper above the opening, the chute swung out behind, a ladder up to it
+      s += poly([[-52, -53], [-38, -53], [-41.6, -45], [-47, -45]], P.steel, { sw: 0.9 }) + ln(-51, -51.4, -39, -51.4, 0.5, P.white, 0.5);
+      s += capsule([[-45, -39], [-58, -27]], 2.6, mix(P.steel, P.dark, 0.2)) + capsule([[-45.4, -38.4], [-57.6, -27.4]], 0.6, P.white) + capsule([[-58, -27], [-58.6, -24]], 2.2, mix(P.steel, P.dark, 0.2));
+      s += capsule([[-43, -12], [-49, -38]], 0.7, P.steel) + capsule([[-40, -12], [-46, -38]], 0.7, P.steel) + rep(6, i => ln(-43.6 - i, -16 - i * 4, -40.6 - i, -16 - i * 4, 0.6, P.steel));
+      // water tank behind the cab
+      s += rect(23, -40, 5.4, 26, P.steel, { sw: 0.9, rx: 2.4 }) + ln(24.4, -37, 24.4, -17, 0.6, P.white, 0.6);
+      // the cab
+      s += path('M30 -11L30 -40Q30 -42 32 -42L44 -42Q47 -42 48 -39L52.4 -25Q53.6 -23 53.6 -20L53.6 -11Z', cab);
+      s += poly([[33, -39], [44.4, -39], [47.8, -28], [33, -28]], glass, { sw: 0.9 }) + ln(35, -37, 38, -31, 0.7, P.white, 0.6);
+      s += rect(32, -26, 12, 14, 'none', { sw: 0.6 }) + rect(41, -22, 2.4, 0.9, P.dark, { sw: 0.4 }) + rect(51.6, -21, 2.4, 9, blk, { sw: 0.6 }) + circle(52.6, -24, 1.2, P.white, { sw: 0.5 });
+      s += text(37.6, -16.4, String(o.unit || '27'), { size: 2.6, weight: 'bold', fill: P.white });
+      s += rect(50, -12, 6.6, 2.8, P.steel, { sw: 0.7, rx: 0.6 }) + capsule([[48, -32], [52, -38]], 0.5, blk) + rect(51, -42, 2.6, 5, blk, { sw: 0.5, rx: 0.5 });
+      s += path('M35 -11Q35 -17 42 -17Q49 -17 49 -11', 'none', { sw: 1.4, stroke: dk });
+      return s;
+    },
+  },
+  excavator: {
+    w: 116, h: 72, grip: [0, -40], ground: true, label: 'Excavator, bucket raised',
+    draw: (o = {}) => {
+      const c = o.color || P.yellow, dk = mix(c, INK, 0.25), blk = '#2b2a28', glass = '#a9c3cc', soil = o.load === 'gravel' ? '#a8a092' : mix(P.woodDark, P.dark, 0.3);
+      let s = ellipse(-14, -0.6, 30, 1.6, INK, { sw: 0, op: 0.2 });
+      // tracks
+      s += rect(-42, -12.6, 54, 12.6, blk, { rx: 6.3, sw: 1.1 }) + rect(-38, -10, 46, 7.6, P.dark, { rx: 3.8, sw: 0.7 });
+      s += rep(13, i => ln(-38 + i * 3.9, -12.6, -38 + i * 3.9, -11, 0.6, P.gray)) + rep(13, i => ln(-38 + i * 3.9, -1.6, -38 + i * 3.9, 0, 0.6, P.gray));
+      s += circle(-35.6, -6.3, 4.2, P.gray, { sw: 0.8 }) + circle(5.6, -6.3, 4.2, P.gray, { sw: 0.8 }) + rep(4, i => circle(-26 + i * 7.6, -4.4, 1.8, P.gray, { sw: 0.6 }));
+      s += rect(-24, -16, 22, 3.6, P.dark, { sw: 0.8 });
+      // the house: engine deck, counterweight with hazard stripes, exhaust
+      s += path('M-40 -16L-40 -30Q-40 -34 -36 -34L12 -34L12 -16Z', c);
+      s += path('M-44 -16Q-47 -25 -42.6 -33L-34 -33L-34 -16Z', dk) + rep(3, i => poly([[-43.6 + i * 3, -19], [-41.6 + i * 3, -19], [-37 + i * 3, -26], [-39 + i * 3, -26]], blk, { sw: 0 }));
+      s += rep(5, i => ln(-30 + i * 3, -31, -30 + i * 3, -22, 0.6, undefined, 0.6)) + rect(-24, -38.6, 2.2, 4.6, blk, { sw: 0.6 }) + rect(-24.6, -39.4, 3.4, 1, blk, { sw: 0.4 });
+      s += ln(-38, -32, 10, -32, 0.6, P.white, 0.5);
+      // the cab
+      s += path('M-6 -34L-6 -56Q-6 -58.4 -3.6 -58.4L8 -58.4Q10.6 -58.4 11.4 -56L13.6 -34Z', c);
+      s += poly([[-3.6, -55.6], [8, -55.6], [10.6, -45], [11, -37], [-3.6, -37]], glass, { sw: 0.9 }) + ln(-1.6, -53, 2.6, -46, 0.8, P.white, 0.6) + ln(-3.6, -45, 10.8, -45, 0.6);
+      s += circle(4.4, -41.4, 1.8, '#b07a4f', { sw: 0.5 }) + path('M2.4 -42.4Q4.4 -45.6 6.4 -42.4Z', P.yellow, { sw: 0.4 });
+      // boom, stick and bucket (raised and curled), with their rams
+      s += capsule([[12, -24], [20, -38]], 3.8, dk) + capsule([[19, -35], [28, -52]], 1.6, P.steel);
+      s += capsule([[12, -26], [33, -64], [55, -60]], 6, c) + ln(16, -32, 32, -61, 0.6, P.white, 0.5);
+      s += capsule([[34, -66], [45, -68]], 3, dk) + capsule([[44, -67.6], [52, -66]], 1.4, P.steel);
+      s += capsule([[55, -60], [63, -38]], 4.4, c) + circle(55, -60, 1.6, P.steel, { sw: 0.6 }) + circle(12, -26, 1.6, P.steel, { sw: 0.6 });
+      s += capsule([[57, -56], [62, -45]], 1.2, P.steel);
+      if (o.load !== 'none') s += path('M58.6 -40Q63 -46 68 -44.4Q72 -43 72.6 -39Z', soil, { sw: 0.8 }) + rep(4, i => circle(61 + i * 3, -41.4 - (i % 2), 0.6, mix(soil, P.white, 0.3), { sw: 0 }));
+      s += path('M58 -39Q66 -42 72.6 -39Q73.6 -30 66 -24L60.6 -28.6Z', dk) + ln(62, -38.6, 70, -32, 0.6, undefined, 0.5);
+      s += rep(3, i => poly([[66 - i * 2, -24 - i * 1.6], [64.4 - i * 2, -21 - i * 1.6], [63.6 - i * 2, -25.4 - i * 1.6]], P.steel, { sw: 0.6 })) + circle(63, -38, 1.4, P.steel, { sw: 0.5 });
+      return mv(-13, 0, s);
+    },
+  },
+  'dump-truck': {
+    w: 104, h: 48, grip: [0, -40], ground: true, label: 'Dump truck (opts: tip 0–1, load gravel|soil|none)',
+    draw: (o = {}) => {
+      const c = o.color || mix(P.steel, P.slate, 0.35), cab = o.cab || P.orange, blk = '#2b2a28', glass = '#a9c3cc';
+      const tip = Math.max(0, Math.min(1, +o.tip || 0)), load = o.load || 'gravel', lc = load === 'soil' ? mix(P.woodDark, P.dark, 0.3) : '#a8a092';
+      let s = ellipse(0, -0.6, 52, 1.6, INK, { sw: 0, op: 0.2 });
+      s += rect(-48, -13, 100, 4.4, P.dark, { sw: 0.9 });
+      for (const x of [-38, -24, 38]) s += wheel(x, -7, 7, { disc: P.gray });
+      s += path('M-47 -11Q-47 -17.6 -40 -17.6L-22 -17.6Q-15 -17.6 -15 -11Z', blk, { sw: 0.8 });
+      if (tip > 0) s += capsule([[6, -13], [6 - tip * 4, -18 - tip * 26]], 2.2, P.steel) + capsule([[6, -13], [6 - tip * 2, -16 - tip * 10]], 3.2, P.dark);
+      // the body: tub, ribs, headboard, the load, the tailgate; tipped about the rear hinge
+      let bed = '';
+      if (load !== 'none') {
+        bed += path('M-46 -36Q-36 -45 -22 -43Q-8 -47 4 -42Q14 -44 19 -36Z', lc, { sw: 1 });
+        bed += rep(16, i => circle(-42 + i * 3.8, -38.4 - (i * 7 % 5) * 0.9, 0.7, mix(lc, i % 2 ? P.white : INK, 0.3), { sw: 0 }));
+      }
+      bed += path('M-48 -14L-48 -37L20 -37L20 -14Z', c, { sw: 1.2 }) + rect(-49, -39, 70, 2.6, mix(c, P.white, 0.25), { sw: 0.9 });
+      bed += rep(5, i => rect(-38 + i * 12, -37, 2, 23, mix(c, INK, 0.15), { sw: 0.6 })) + ln(-47, -26, 19, -26, 0.6, undefined, 0.35);
+      bed += rect(20, -44, 5, 30, mix(c, INK, 0.2), { sw: 1 }) + rect(20, -46, 14, 3, mix(c, INK, 0.2), { sw: 0.9 });
+      bed += rect(-50.6, -38, 2.6, 24, mix(c, INK, 0.3), { sw: 0.8 }) + text(-14, -22, String(o.name || '').toUpperCase(), { size: 4, weight: 'bold', fill: P.white });
+      s += tip > 0 ? rot(-tip * 38, -48, -14, bed) : bed;
+      if (tip > 0.2 && load !== 'none') s += path(`M-50 -16Q-56 -8 -62 0L-38 0Q-44 -6 -47 -14Z`, lc, { sw: 0.9 }) + rep(7, i => circle(-56 + i * 2.6, -2 - (i % 3) * 2, 0.7, mix(lc, INK, 0.3), { sw: 0 }));
+      // the cab and hood
+      s += capsule([[22, -14], [22, -46]], 1.3, blk);
+      s += path('M24 -11L24 -38Q24 -40.6 26.6 -40.6L36 -40.6Q38.4 -40.6 39 -38L40 -27L49.4 -25.6Q52 -25 52 -22L52 -11Z', cab);
+      s += poly([[26.6, -38], [36.4, -38], [37.6, -28], [26.6, -28]], glass, { sw: 0.9 }) + ln(28.4, -36, 31.6, -30.4, 0.7, P.white, 0.6) + rect(26, -26, 12, 13, 'none', { sw: 0.6 });
+      s += rep(4, i => ln(49.6, -23.4 + i * 2.6, 52, -23.4 + i * 2.6, 0.6)) + circle(50.6, -21, 1.1, P.white, { sw: 0.5 }) + rect(48, -12, 6.6, 2.8, P.steel, { sw: 0.7, rx: 0.6 });
+      s += rect(27, -45.4, 6, 2, P.orange, { sw: 0.5, rx: 0.6 }) + path('M33 -11Q33 -17 39 -17Q45 -17 45 -11', 'none', { sw: 1.4, stroke: mix(cab, INK, 0.25) });
+      return s;
+    },
+  },
+  'gravel-pile': {
+    w: 40, h: 16, grip: [0, -12], ground: true, label: 'Pile of gravel',
+    draw: (o = {}) => {
+      const c = o.color || '#a8a092', dk = mix(c, INK, 0.28), lt = mix(c, P.white, 0.35);
+      const h = x => 15.4 * Math.pow(Math.max(0, 1 - (x / 20) ** 2), 0.8);
+      let s = path('M-20.6 0Q-17 -4.6 -12 -10Q-6 -16 0 -15.6Q7 -16 12.6 -9.4Q17 -4.6 20.6 0Z', c);
+      s += path('M3 -15.4Q9 -14 12.6 -9.4Q17 -4.6 20.6 0L8 0Q10 -8 3 -15.4Z', dk, { sw: 0, op: 0.45 });
+      s += rep(46, i => { const x = -17 + ((i * 7.37) % 34), y = -h(x) * (0.06 + ((i * 0.618) % 1) * 0.82); return ellipse(+x.toFixed(2), +y.toFixed(2), 0.7 + (i % 3) * 0.25, 0.5 + (i % 2) * 0.2, [lt, dk, P.gray, mix(c, P.sand, 0.4)][i % 4], { sw: 0.3 }); });
+      return s + rep(6, i => circle(-22 + i * 9, -0.6, 0.6, dk, { sw: 0.3 })) + path('M-9 -12.6Q-4 -15 1 -14.6', 'none', { sw: 0.6, stroke: P.white, op: 0.6 });
+    },
+  },
+  'steel-road-plate': {
+    w: 40, h: 5, grip: [0, -4], ground: true, label: 'Steel road plate',
+    draw: (o = {}) => {
+      const c = o.color || mix(P.steel, P.dark, 0.35), dk = mix(c, INK, 0.3);
+      let s = poly([[-20, -1.4], [20, -1.4], [20, 0], [-20, 0]], dk, { sw: 0.8 }) + poly([[-20, -1.4], [20, -1.4], [17.4, -4.8], [-17.4, -4.8]], c, { sw: 0.9 });
+      for (let j = 0; j < 4; j++) for (let i = 0; i < 12; i++) {
+        const v = (j + 0.6) / 4.2, x = (-17 + i * 3 + (j % 2) * 1.5) * (1 - v * 0.13), y = -1.4 - v * 3.4;
+        s += ln(+x.toFixed(2), +y.toFixed(2), +(x + 1).toFixed(2), +(y - 0.3).toFixed(2), 0.35, INK, 0.45);
+      }
+      s += ellipse(-14.6, -3.4, 1, 0.4, INK, { sw: 0 }) + ellipse(14.6, -3.4, 1, 0.4, INK, { sw: 0 }) + ellipse(5, -2.6, 3.4, 0.7, P.rust, { sw: 0, op: 0.5 }) + ellipse(-8, -4, 2, 0.4, P.rust, { sw: 0, op: 0.4 });
+      return s + (o.mark !== false ? path('M-4 -2.2L0 -4L4 -2.2', 'none', { sw: 0.5, stroke: P.white, op: 0.8 }) : '');
+    },
+  },
+  'plate-compactor': {
+    w: 30, h: 20, grip: [-13, -18], ground: true, label: 'Plate compactor',
+    draw: (o = {}) => {
+      const c = o.color || P.red, blk = '#2b2a28';
+      let s = path('M-10 -3.4L8.6 -3.4Q11.6 -3.4 11.6 -1L11.6 0L-10 0Z', P.dark, { sw: 0.9 }) + ln(-9, -1.6, 10, -1.6, 0.4, P.gray, 0.7);
+      s += rect(-7, -5.6, 3, 2.2, blk, { sw: 0.6, rx: 0.6 }) + rect(4, -5.6, 3, 2.2, blk, { sw: 0.6, rx: 0.6 }) + rect(-8, -7, 16, 1.6, P.steel, { sw: 0.7 });
+      s += capsule([[-6, -7], [-17, -18]], 1, P.dark) + capsule([[-18.6, -18.4], [-15.4, -18.4]], 1.6, blk) + capsule([[-14, -15], [-12, -14]], 0.4, P.red);
+      s += poly([[-8, -7], [-2.4, -7], [-2.4, -12.4], [-6, -12.4]], P.steel, { sw: 0.7 }) + ln(-6.6, -8.4, -3.4, -11, 0.4, P.white, 0.6);
+      s += rect(-2, -13, 9, 6, c, { rx: 1 }) + rect(-1, -16, 7, 3, c, { rx: 1 }) + circle(4.4, -16.4, 0.8, blk, { sw: 0.4 });
+      s += circle(5.4, -10, 1.8, blk, { sw: 0.6 }) + ellipse(-1.4, -14.4, 1.6, 1, blk, { sw: 0.5 }) + rep(3, i => ln(0, -11.4 + i * 1.4, 3, -11.4 + i * 1.4, 0.4, INK, 0.6));
+      return mv(3.5, 0, s);
+    },
+  },
 };

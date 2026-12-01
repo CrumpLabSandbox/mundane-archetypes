@@ -150,10 +150,16 @@ clearly different (signage, colour, furniture, layout flags), not just renamed.
 }
 ```
 
+- `camera.at` `[x, y]` or `camera.animal` (index) aims the camera at a point or an animal instead of a cast member.
+- `set[]` items take `dx`, `dy`, `scale` and `flip`.
 - `camera.shot`: `wide medium close extreme-close over-shoulder`; `focus` is a cast index;
   `angle`: `eye low high` (approximated by where the frame sits vertically).
 - `balloons[].type`: `speech thought whisper shout caption sfx`; `who` is a cast index
   (ignored for `caption` and `sfx`).
+- `water`: optional `{ y }`, floodwater up to that line (scene units, 300 = bottom edge).
+- `glare`: optional `{ x, y }`, a low sun at that point (scene units) washing out the frame.
+- `rays`: optional `{ angle }`, soft beams of sunlight slanting through trees.
+- `mood`: optional; `memory` draws the panel faded and warm with a soft vignette (flashbacks); `imagined` draws it cool and pale with a dashed border (what might happen).
 - `seed` drives every random choice; the Studio's "reseed" button changes only the seed.
 
 ## 7. Story
@@ -163,7 +169,7 @@ clearly different (signage, colour, furniture, layout flags), not just renamed.
   "pages": [ { "layout": "3-tier", "panels": [ …story panels… ] } ] }
 ```
 
-Page layouts: `splash` (1), `two-tier` (2), `three-tier` (3), `grid-4` (2x2), `l-shape` (3),
+Page layouts: `splash` (1), `two-tier` (2), `big-bottom` (2), `banner-2` (3), `two-banner` (3), `banner-3` (4), `three-tier` (3), `grid-4` (2x2), `l-shape` (3),
 `five` (2+1+2), `six` (3x2), `strip-3` (one row of 3).
 
 ## 8. Claude

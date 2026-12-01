@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>character sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>body{margin:12px;background:#f4ecd8} svg{width:100%;display:block;border:2px solid #27231f;background:#efe5cd}</style>
+<div id="out"></div>
+<script type="module">
+// Character sheet for a story's character: ?story=walking-to-work&id=c_walker[&look={json overrides}]
+import { DEFS, line } from '../js/ink.js';
+import { person, head } from '../js/figure.js';
+import { scaled } from '../js/ink.js';
+const q = new URLSearchParams(location.search);
+const st = await fetch(`../data/stories/${q.get('story') || 'walking-to-work'}.json`).then(r => r.json());
+const ch = st.characters.find(c => c.id === (q.get('id') || st.characters[0].id));
+const L = { ...ch.look, ...JSON.parse(q.get('look') || '{}') };
+const poses = [[1, 'stand'], [0, 'stand'], [2, 'stand'], [1, 'walk'], [-1, 'walk']];
+let s = `<svg viewBox="0 0 1000 420">${DEFS}` + line(0, 380, 1000, 380);
+poses.forEach(([face, pose], i) => { s += person(L, { x: 110 + i * 190, y: 380, s: 3.2, face, pose }); });
+s += `</svg><svg viewBox="0 0 1000 300">`;
+['neutral', 'smile', 'tired', 'worried', 'surprised'].forEach((ex, i) => { s += scaled(110 + i * 190, 160, 7, () => head(L, 0, 0, i % 2 ? 'front' : 'side', ex)); });
+document.getElementById('out').innerHTML = s + '</svg>';
+</script>

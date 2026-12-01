@@ -17,6 +17,11 @@ export const CELLS = {
   'strip-3': [[0, 0, third, 1], [third, 0, third, 1], [2 * third, 0, third, 1]],
   'grid-4': [[0, 0, half, half], [half, 0, half, half], [0, half, half, half], [half, half, half, half]],
   five: [[0, 0, 0.45, 0.32], [0.45, 0, 0.55, 0.32], [0, 0.32, 1, 0.36], [0, 0.68, 0.55, 0.32], [0.55, 0.68, 0.45, 0.32]],
+  // a wide banner over two or three panels, two over a banner, and a short top over a tall bottom
+  'banner-2': [[0, 0, 1, 0.42], [0, 0.42, half, 0.58], [half, 0.42, half, 0.58]],
+  'banner-3': [[0, 0, 1, 0.45], [0, 0.45, third, 0.55], [third, 0.45, third, 0.55], [2 * third, 0.45, third, 0.55]],
+  'two-banner': [[0, 0, half, 0.5], [half, 0, half, 0.5], [0, 0.5, 1, 0.5]],
+  'big-bottom': [[0, 0, 1, 0.36], [0, 0.36, 1, 0.64]],
   six: [[0, 0, half, third], [half, 0, half, third], [0, third, half, third], [half, third, half, third], [0, 2 * third, half, third], [half, 2 * third, half, third]],
 };
 const ART_H = { 'strip-3': 300 }; // a strip is a short, wide page
@@ -74,7 +79,12 @@ export function composePage(story, pi, o = {}) {
     } else {
       s += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="#f1ead6"/><text x="${c.x + c.w / 2}" y="${c.y + c.h / 2}" text-anchor="middle" font-family="'Patrick Hand SC',sans-serif" font-size="20" fill="#9a907f">empty panel</text>`;
     }
-    s += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+    // memory panels get a soft, rounded, thin border; the present keeps the hard ink frame
+    s += p?.mood === 'imagined'
+      ? `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="10" fill="none" stroke="#5f7f9c" stroke-width="2.6" stroke-dasharray="10 6"/>`
+      : p?.mood === 'memory'
+      ? `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="16" fill="none" stroke="#8a7a62" stroke-width="2.2"/>`
+      : `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="none" stroke="${INK}" stroke-width="4"/>`;
     if (o.interactive) s += `<rect class="hit" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" fill="transparent"/>`;
     s += `</g>`;
   });

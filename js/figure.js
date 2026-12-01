@@ -25,11 +25,11 @@ export const TOPS = ['tee', 'longsleeve', 'tank', 'polo', 'buttonup', 'blouse', 
   'jersey', 'blazer', 'tunic', 'kurta', 'dress', 'uniform'];
 export const PATTERNS = ['solid', 'stripes', 'check', 'dots', 'floral', 'camo', 'colorblock'];
 export const BOTTOMS = ['pants', 'jeans', 'shorts', 'skirt', 'long-skirt', 'sweatpants', 'leggings', 'overalls', 'cargo'];
-export const OUTERS = ['none', 'coat', 'puffer', 'trench', 'raincoat', 'peacoat', 'denim-jacket', 'leather-jacket', 'cardigan',
+export const OUTERS = ['none', 'coat', 'puffer', 'trench', 'raincoat', 'peacoat', 'denim-jacket', 'leather-jacket', 'band-jacket', 'cardigan',
   'fleece', 'parka', 'hi-vis', 'apron', 'lab-coat', 'robe'];
-export const SHOES = ['sneakers', 'high-tops', 'boots', 'work-boots', 'heels', 'flats', 'sandals', 'loafers', 'slippers', 'rain-boots', 'barefoot'];
+export const SHOES = ['sneakers', 'high-tops', 'boots', 'work-boots', 'heels', 'flats', 'sandals', 'loafers', 'slippers', 'rain-boots', 'barefoot', 'running'];
 export const ACCESSORIES = ['earrings', 'hoops', 'necklace', 'chain', 'watch', 'scarf', 'tie', 'bowtie', 'crossbody', 'tote',
-  'backpack', 'headphones', 'earbuds', 'mask', 'lanyard', 'bracelets', 'gloves', 'nose-ring', 'tattoos', 'pin'];
+  'backpack', 'headphones', 'earbuds', 'mask', 'lanyard', 'bracelets', 'gloves', 'nose-ring', 'tattoos', 'pin', 'sling'];
 export const EXPRESSIONS = ['neutral', 'smile', 'grin', 'frown', 'sad', 'angry', 'surprised', 'tired', 'laugh', 'talk', 'shout', 'worried'];
 export const POSES = ['stand', 'walk', 'sit', 'bend', 'lean', 'crouch', 'run', 'kneel', 'sitfloor', 'lie', 'reach'];
 export const ARMS = ['down', 'back', 'low', 'fwd', 'out', 'up', 'mouth', 'lap', 'push', 'hip', 'hang',
@@ -64,7 +64,7 @@ const BUILD = {
 };
 const V1_HEAD = ['cap', 'beanie', 'hijab', 'wrap', 'hat', 'kufi', 'kippah', 'hood'];
 const OUTER_C = { coat: '#6b5a48', puffer: P.navy, trench: '#c9b48a', raincoat: P.yellow, peacoat: P.navy, 'denim-jacket': '#4a6a96',
-  'leather-jacket': '#2b2724', cardigan: P.sage, fleece: P.teal, parka: P.olive, 'hi-vis': '#d7e04b', apron: P.white, 'lab-coat': P.white, robe: P.rose };
+  'leather-jacket': '#2b2724', 'band-jacket': '#c4a57a', cardigan: P.sage, fleece: P.teal, parka: P.olive, 'hi-vis': '#d7e04b', apron: P.white, 'lab-coat': P.white, robe: P.rose };
 const HEAD_C = { hardhat: P.yellow, chef: P.white, helmet: P.blue, sunhat: P.sand };
 
 // ---- small helpers --------------------------------------------------------
@@ -153,6 +153,8 @@ export function normalize(look = {}) {
   out.headC = headC || HEAD_C[headwear] || (headwear === 'hood' ? out.top : out.cloth);
   const set = (v, list) => (v && v !== 'none' && list.includes(v) ? v : null);
   out.facial = L.beard === false ? 'none' : set(L.facial, FACIAL) || (L.beard ? 'beard' : 'none');
+  out.temples = ['gray', 'white'].includes(L.temples) ? L.temples : 'none';
+  out.facialC = L.facialC || null;
   out.eyewear = L.glasses === false ? 'none' : set(L.eyewear, EYEWEAR) || (L.glasses ? 'round' : 'none');
   out.topKind = pickIn(L.topKind, TOPS, L.skirt ? 'tunic' : 'longsleeve');
   out.pattern = pickIn(L.pattern, PATTERNS, 'solid');
@@ -193,18 +195,20 @@ export const LOOK_OPTIONS = {
   hairC: { label: 'Hair colour', type: 'color', presets: HAIR14.map((id, i) => ({ id, label: HAIR_NAMES[i] })) },
   headwear: { label: 'Headwear', type: 'enum', options: opt(HEADWEAR, { cap: 'Baseball cap', 'cap-back': 'Cap, backwards', hat: 'Wide-brim hat', hardhat: 'Hard hat', wrap: 'Head wrap', durag: 'Durag', hood: 'Hood up', helmet: 'Bike helmet', sunhat: 'Sun hat', chef: 'Chef’s toque' }) },
   headC: { label: 'Headwear colour', type: 'color', presets: garment },
+  temples: { label: 'Temples', type: 'enum', options: [{ id: 'none', label: 'Same as hair' }, { id: 'gray', label: 'Graying' }, { id: 'white', label: 'White' }] },
   facial: { label: 'Facial hair', type: 'enum', options: opt(FACIAL, { 'long-beard': 'Long beard' }) },
+  facialC: { label: 'Facial hair colour', type: 'color', presets: [] },
   eyewear: { label: 'Eyewear', type: 'enum', options: opt(EYEWEAR, { round: 'Round glasses', square: 'Square glasses', 'cat-eye': 'Cat-eye glasses', reading: 'Reading glasses' }) },
   topKind: { label: 'Top', type: 'enum', options: opt(TOPS, { tee: 'T-shirt', longsleeve: 'Long-sleeve tee', tank: 'Tank top', polo: 'Polo shirt', buttonup: 'Button-up shirt', jersey: 'Sports jersey', dress: 'Dress' }) },
   top: { label: 'Top colour', type: 'color', presets: garment },
   pattern: { label: 'Pattern', type: 'enum', options: opt(PATTERNS, { colorblock: 'Colour block' }) },
   botKind: { label: 'Bottoms', type: 'enum', options: opt(BOTTOMS, { 'long-skirt': 'Long skirt', cargo: 'Cargo pants' }) },
   bot: { label: 'Bottoms colour', type: 'color', presets: garment },
-  outer: { label: 'Outerwear', type: 'enum', options: opt(OUTERS, { puffer: 'Puffer jacket', trench: 'Trench coat', peacoat: 'Peacoat', 'hi-vis': 'Hi-vis vest', 'lab-coat': 'Lab coat', robe: 'Bathrobe' }) },
+  outer: { label: 'Outerwear', type: 'enum', options: opt(OUTERS, { puffer: 'Puffer jacket', trench: 'Trench coat', peacoat: 'Peacoat', 'hi-vis': 'Hi-vis vest', 'lab-coat': 'Lab coat', robe: 'Bathrobe', 'band-jacket': 'Leather jacket, band collar' }) },
   outerC: { label: 'Outerwear colour', type: 'color', presets: garment },
-  shoeKind: { label: 'Shoes', type: 'enum', options: opt(SHOES, { 'work-boots': 'Work boots', 'rain-boots': 'Rain boots', 'high-tops': 'High-tops' }) },
+  shoeKind: { label: 'Shoes', type: 'enum', options: opt(SHOES, { 'work-boots': 'Work boots', 'rain-boots': 'Rain boots', 'high-tops': 'High-tops', running: 'Running shoes (thick soles)' }) },
   shoe: { label: 'Shoe colour', type: 'color', presets: garment },
-  acc: { label: 'Accessories', type: 'multi', options: opt(ACCESSORIES, { bowtie: 'Bow tie', crossbody: 'Crossbody bag', tote: 'Tote bag', 'nose-ring': 'Nose ring', pin: 'Pin badge', chain: 'Gold chain' }) },
+  acc: { label: 'Accessories', type: 'multi', options: opt(ACCESSORIES, { bowtie: 'Bow tie', crossbody: 'Crossbody bag', tote: 'Tote bag', 'nose-ring': 'Nose ring', pin: 'Pin badge', chain: 'Gold chain', sling: 'Sling satchel' }) },
   cloth: { label: 'Accent colour', type: 'color', presets: garment },
   g: { label: 'Random looks lean', type: 'enum', options: [{ id: 'f', label: 'Feminine' }, { id: 'm', label: 'Masculine' }, { id: 'x', label: 'Either' }] },
 };
@@ -222,14 +226,14 @@ const OUTER_PAL = {
   coat: ['#6b5a48', P.navy, P.dark, '#22262e', P.brick, P.olive, P.gray, P.plum, '#c9b48a'],
   puffer: [P.navy, '#22262e', P.red, P.olive, P.mustard, P.teal, P.plum, P.cream], trench: ['#c9b48a', P.sand, '#6b5a48', P.dark],
   raincoat: [P.yellow, P.red, P.navy, P.teal, P.olive], peacoat: [P.navy, '#22262e', P.dark, P.brick], 'denim-jacket': DENIM.slice(0, 3),
-  'leather-jacket': ['#2b2724', '#22262e', '#6b4a2e'], cardigan: [P.sage, P.cream, P.gray, P.mustard, P.plum, P.rust, P.navy, P.rose],
+  'leather-jacket': ['#2b2724', '#22262e', '#6b4a2e'], 'band-jacket': ['#c4a57a', '#6b4a2e', '#2b2724', '#8a6a48'], cardigan: [P.sage, P.cream, P.gray, P.mustard, P.plum, P.rust, P.navy, P.rose],
   fleece: [P.teal, P.gray, P.navy, P.olive, P.plum, P.rust], parka: [P.olive, '#22262e', P.navy, '#c9b48a'],
 };
 const SHOE_PAL = {
   sneakers: [P.white, P.white, P.dark, '#22262e', P.gray, P.red, P.blue, P.cream], 'high-tops': [P.white, '#22262e', P.red, P.navy, P.mustard],
   boots: ['#4a3628', P.dark, '#22262e', '#7a5234'], 'work-boots': ['#a9774d', '#c08a52', '#7a5234'], heels: ['#22262e', P.red, P.brick, P.sand, P.plum],
   flats: ['#22262e', P.dark, P.rose, P.sand, P.navy], sandals: ['#6b4a2e', P.dark, P.sand], loafers: ['#4a3628', '#22262e', '#7a5234'],
-  'rain-boots': [P.yellow, P.red, P.olive, P.navy], slippers: [P.cream, P.rose, P.gray, P.sky], barefoot: [P.dark],
+  'rain-boots': [P.yellow, P.red, P.olive, P.navy], running: ['#9aa0a6', P.white, '#22262e', P.blue, '#4a5560'], slippers: [P.cream, P.rose, P.gray, P.sky], barefoot: [P.dark],
 };
 const wpick = (r, w) => {
   let t = 0;
@@ -406,6 +410,12 @@ function drawHead(L, hx, hy, view, ex) {
     o += back ? circle(hx, hy, big, hc) : circle(hx - (side ? 1.2 : 0), hy - 1.2, big, hc) + faceE();
   }
   if (showHair) o += hairOver(H, h);
+  // graying at the temples: a patch just above and in front of the ear
+  if (showHair && L.temples !== 'none' && !BARE.includes(h) && !back) {
+    const tc = kc(L.temples === 'white' ? '#ecebe6' : '#a8a49c');
+    o += side ? ellipse(hx - 3.9, hy - 1, 1.9, 2.9, tc, { sw: 0, op: 0.9 })
+      : ellipse(hx - R + 1.6, hy - 1, 1.5, 2.7, tc, { sw: 0, op: 0.9 }) + ellipse(hx + R - 1.6, hy - 1, 1.5, 2.7, tc, { sw: 0, op: 0.9 });
+  }
   o += hat(H, hw, hcol);
   if (!back) o += features(L, hx, hy, side, ex);
   o += ears(L, H, coverAll);
@@ -640,7 +650,7 @@ function hat({ hx, hy, R, side, back, view }, hw, c) {
 
 // eyes, brows, mouth, facial hair, glasses, mask
 function features(L, hx, hy, side, ex) {
-  const hc = kc(L.hairC), f = L.facial, masked = L.acc.includes('mask');
+  const hc = kc(L.facialC || L.hairC), f = L.facial, masked = L.acc.includes('mask');
   const beardy = f === 'beard' || f === 'long-beard';
   let o = '';
   // facial hair
@@ -778,7 +788,7 @@ FARM.reach = FARM.up;
 const FRONT_DY = { stand: 0, walk: 0, lean: 0, reach: 0, run: 1, bend: 9, sit: 16, crouch: 24, kneel: 18, sitfloor: 40 };
 const SLEEVE = { tank: 0, tee: 0.3, polo: 0.32, jersey: 0.34, dress: 0.2 };
 const TOP_EXT = { tunic: 16, kurta: 22, blazer: 3 };
-const OUTER_EXT = { coat: 13, trench: 19, 'lab-coat': 19, robe: 22, parka: 12, raincoat: 8, peacoat: 6, cardigan: 4, puffer: 1, fleece: 0, 'denim-jacket': -1, 'leather-jacket': -1 };
+const OUTER_EXT = { coat: 13, trench: 19, 'lab-coat': 19, robe: 22, parka: 12, raincoat: 8, peacoat: 6, cardigan: 4, puffer: 1, fleece: 0, 'denim-jacket': -1, 'leather-jacket': -1, 'band-jacket': -1 };
 const SLEEVED = Object.keys(OUTER_EXT);
 
 function geom(L, pose) {
@@ -955,6 +965,9 @@ function shoeSide(L, pts, W) {
     case 'work-boots': return shaft(0.22, W + 1.6) + e(2.4, 1.5, 5.5, 2.9) + rect(f2(x - 3.1), f2(y + 3), 11, 1.3, kc(shadeOf(L.shoe, 0.5)), { sw: 0.6, rx: 0.5 })
       + circle(f2(x + 0.8), f2(y - 1.2), 0.45, INK, { sw: 0 }) + circle(f2(x + 1.4), f2(y - 3.2), 0.45, INK, { sw: 0 });
     case 'rain-boots': { const a = at(pts, 0.62), b = at(pts, 0.92); return shaft(0.5, W + 2) + e(2.2, 1.7, 5, 2.5) + line(f2(a[0] + 1.6), f2(a[1]), f2(b[0] + 1.6), f2(b[1]), { stroke: kc('#ffffff'), sw: 0.8, op: 0.45 }); }
+    // thick rocker-soled running shoes
+    case 'running': return path(`M${f2(x - 3)} ${f2(y + 2.2)}L${f2(x + 6.8)} ${f2(y + 2.2)}Q${f2(x + 8)} ${f2(y + 3.6)} ${f2(x + 6.4)} ${f2(y + 4.6)}L${f2(x - 2.6)} ${f2(y + 4.6)}Q${f2(x - 4)} ${f2(y + 3.4)} ${f2(x - 3)} ${f2(y + 2.2)}Z`, kc('#eceae4'), { sw: 1 })
+      + e(1.8, 0.8, 4.6, 2.2) + line(f2(x + 0.5), f2(y - 0.6), f2(x + 3.2), f2(y + 0.4), { stroke: kc(shadeOf(L.shoe, 0.35)), sw: 0.6 });
     default: return e(2, 1.6, 4.6, 2.3) + (L.shoe !== P.white && !MONO ? line(f2(x - 1.8), f2(y + 2.9), f2(x + 5.8), f2(y + 2.9), { stroke: sole, sw: 0.8 }) : '');
   }
 }
@@ -1072,6 +1085,12 @@ function outerSide(G) {
     case 'leather-jacket':
       s += path(`M${pt(F(0.4, w - 6))}L${pt(F(7, E(7) - 1))}`, 'none', { sw: 1 }) + path(polyD([1, tl * 0.5, tl - 1].map(t => F(t, E(t) - 1.6))), 'none', { stroke: kc(SILVER), sw: 0.7 }) + band(G, d, tl - 3, tl + 1, c);
       break;
+    case 'band-jacket':
+      // a short stand collar, the zip, and the blazer showing at the neck
+      s += poly([F(0.2, w - 1.2), F(5, E(5) - 0.6), F(0.2, w - 4.2)].map(p => p.map(f2)), kc(L.top), { sw: 0.8 })
+        + path(polyD([1, tl * 0.5, tl - 1].map(t => F(t, E(t) - 1.4))), 'none', { stroke: kc(SILVER), sw: 0.7 })
+        + capsule([F(-1.2, -w + 3), F(-1.6, w - 2.6)], 2.6, c) + band(G, d, tl - 3, tl + 1, c);
+      break;
     case 'cardigan': s += strip(kc(L.top)) + btns([6, 11, 16, 21, 26], 3.2, 0.55) + crossLine(G, d, tl - 2.5); break;
     case 'fleece': s += capsule([F(0.8, 0.5), F(-2.6, 1)], 6, c) + path(polyD([0, tl * 0.5, tl - 1].map(t => F(t, E(t) - 1))), 'none', { stroke: kc(SILVER), sw: 0.6 }); break;
     case 'parka': s += path(polyD([0, tl * 0.5, tl - 1].map(t => F(t, E(t) - 1))), 'none', { sw: 0.7, op: 0.5 }) + [len - 4, tl - 7].map(t => lineAt(F(t, E(t) - 6.5), F(t, E(t) - 2), { sw: 0.9 })).join(''); break;
@@ -1094,6 +1113,14 @@ function accSide(G) {
   if (a.includes('pin')) s += dotAt(F(8, E(8) - 3), 0.9, kc(P.red));
   if (a.includes('backpack')) s += capsule([F(0.5, -2), F(1.5, 2.4), F(12, 2.8)], 1.6, kc(shadeOf(L.cloth, 0.2)));
   if (a.includes('crossbody')) { const b = F(len - 1, E(len - 1) + 1.5); s += lineAt(F(0.5, -2), b, { stroke: kc(shadeOf(L.cloth, 0.25)), sw: 1.3 }) + rect(f2(b[0] - 2.5), f2(b[1] - 2), 5, 5, cl, { rx: 1, sw: 1 }); }
+  if (a.includes('sling')) {
+    // a sling satchel: strap from the far shoulder across the chest, the bag riding high on the back
+    const neon = kc('#c6f23a'), pink = kc('#ff4fa3'), body = cl;
+    s += lineAt(F(0.2, E(0.2) - 1), F(len - 4, -hw + 1), { stroke: kc(shadeOf(L.cloth, 0.3)), sw: 1.6 });
+    const b0 = F(2, -hw - 5.5), b1 = F(15, -hw - 5);
+    s += capsule([b0, b1], 8.5, body) + lineAt(F(3, -hw - 8.2), F(14, -hw - 7.8), { stroke: neon, sw: 1 })
+      + lineAt(F(6, -hw - 2.6), F(12, -hw - 2.4), { stroke: kc(shadeOf(L.cloth, 0.45)), sw: 0.6 }) + dotAt(F(4.5, -hw - 8), 0.9, pink, { sw: 0.5 });
+  }
   if (a.includes('tote')) { const b = F(len + 2, -1); s += lineAt(F(0.5, 1), [b[0] + 2, b[1] - 9], { stroke: kc(shadeOf(L.cloth, 0.25)), sw: 1 }) + rect(f2(b[0] - 2), f2(b[1] - 9), 8, 9, cl, { rx: 1, sw: 1.1 }); }
   return s;
 }
@@ -1164,6 +1191,7 @@ function shoeFront(L, pts, W) {
     case 'boots': return shaft(0.42, W + 1) + e(3.9, 2.7);
     case 'work-boots': return shaft(0.24, W + 1.6) + e(4.5, 3) + rect(f2(x - 4.3), f2(y + 3.4), 8.6, 1.2, kc(shadeOf(L.shoe, 0.5)), { sw: 0.6, rx: 0.4 });
     case 'rain-boots': return shaft(0.5, W + 2) + e(4.2, 2.8);
+    case 'running': return rect(f2(x - 3.9), f2(y + 2.2), 7.8, 2.6, kc('#eceae4'), { rx: 1.2, sw: 1 }) + e(3.4, 2.3, c, 1.2);
     default: return e(3.6, 2.6) + (L.shoe !== P.white && !MONO ? line(f2(x - 2.8), f2(y + 3.2), f2(x + 2.8), f2(y + 3.2), { stroke: sole, sw: 0.8 }) : '');
   }
 }
@@ -1297,6 +1325,10 @@ function outerFront(G) {
       s += line(-1.5, yT + 0.5, 2.5, y1 - 1, { stroke: kc(SILVER), sw: 0.8 }) + poly([[-6.5, yT - 0.5], [-1.5, yT + 8], [-7.5, yT + 10]], c, { sw: 0.9 })
         + poly([[7, yT - 0.5], [3, yT + 5], [8, yT + 8]], c, { sw: 0.9 }) + clipTo(d, rect(-25, y1 - 3, 50, 4, c, { sw: 0.8 }));
       break;
+    case 'band-jacket':
+      s += poly([[-3.6, yT - 0.5], [0, yT + 7.5], [3.6, yT - 0.5]], kc(L.top), { sw: 0.9 }) + line(-1, yT + 0.5, 1.5, y1 - 1, { stroke: kc(SILVER), sw: 0.8 })
+        + rect(-5.4, yT - 3.2, 10.8, 3.4, c, { rx: 1.4, sw: 0.9 }) + clipTo(d, rect(-25, y1 - 3, 50, 4, c, { sw: 0.8 }));
+      break;
     case 'cardigan': s += strip() + btns([-3.6], [yT + 6, yT + 11, yT + 16, yT + 21, yT + 26, yT + 31], 0.55) + clipTo(d, line(-25, y1 - 2.5, 25, y1 - 2.5, { sw: 0.8, op: 0.5 })); break;
     case 'fleece': s += rect(-4.2, yT - 3, 8.4, 4.4, c, { rx: 2 }) + line(0, yT - 2.5, 0, y1, { stroke: kc(SILVER), sw: 0.7 }) + rect(3, yT + 7, 3.6, 2.6, kc(shadeOf(L.outerC, 0.2)), { sw: 0.6 }); break;
     case 'parka': s += line(0, yT, 0, y1, { sw: 0.8, op: 0.6 }) + [-1, 1].map(q => rect(q < 0 ? -8.5 : 3, yB - 2, 5.5, 3, c, { sw: 0.8 })).join(''); break;
@@ -1321,6 +1353,13 @@ function accFront(G) {
   }
   const q = isBack ? -1 : 1;
   if (a.includes('crossbody')) s += line(f2(-q * (hw - 1.5)), yT + 1, f2(q * (hwB - 1)), yB - 6, { stroke: strap, sw: 1.4 }) + rect(f2(q * (hwB - 1) - 3.5), yB - 9, 7, 6, cl, { rx: 1.2, sw: 1 });
+  if (a.includes('sling')) {
+    const neon = kc('#c6f23a'), pink = kc('#ff4fa3');
+    if (isBack) s += poly([[hw - 1, yT + 2], [hw + 1.5, yT + 6], [-hw + 2, yB - 3], [-hw - 1, yB - 8]], cl, { sw: 1.1 })
+      + line(hw - 1, yT + 5.5, -hw + 0.5, yB - 6, { stroke: neon, sw: 1 }) + circle(hw - 2.5, yT + 6, 1, pink, { sw: 0.5 });
+    else s += line(f2(hw - 1.5), yT + 0.5, f2(-hwB + 1), yB - 3, { stroke: kc(shadeOf(L.cloth, 0.3)), sw: 1.8 })
+      + rect(f2(hw - 3.4), yT + 6, 2.2, 3.4, neon, { rx: 0.6, sw: 0.6 }) + path(`M${f2(-hwB - 0.5)} ${yB - 10}q-3.2 3 -1 8`, 'none', { stroke: cl, sw: 3.2 });
+  }
   if (a.includes('tote')) s += line(f2(-q * (hw - 2)), yT + 0.5, f2(-q * (hw + 1.5)), yB - 10, { stroke: strap, sw: 1 }) + rect(f2(-q * (hw + 1.5) - 4.2), yB - 10, 8.5, 10, cl, { rx: 1, sw: 1.1 });
   return s;
 }

@@ -194,6 +194,14 @@ const io = new IntersectionObserver(entries => {
 
 function route(jump) {
   const [, view = '', arg = ''] = location.hash.split('/');
+  if (view === 'stories' || view === 'story') {
+    main.innerHTML = '<p class="loading">Drawing the pages…</p>';
+    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === 'stories'));
+    document.title = 'Stories · Mundane Archetypes';
+    if (jump !== false) scrollTo(0, 0);
+    import('./stories.js').then(m => view === 'stories' ? m.shelf(main) : m.reader(main, decodeURIComponent(arg)));
+    return;
+  }
   const html = view === 'canon' ? canon() : view === 'a' ? archetype(decodeURIComponent(arg)) : view === 'lives' ? lives()
     : view === 'life' ? life(arg) : view === 'hours' ? hours() : view === 'about' ? about() : cover();
   main.innerHTML = html;

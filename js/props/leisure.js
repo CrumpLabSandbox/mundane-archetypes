@@ -112,6 +112,34 @@ const monLeaf = (L, W, fill) => {
 const pot = (w, h, c, rim = 1.4) => poly([[-w * 0.4, 0], [w * 0.4, 0], [w / 2, -h + rim], [-w / 2, -h + rim]], c, { sw: 1 }) + rect(-w / 2 - 0.5, -h, w + 1, rim, c, { rx: 0.4, sw: 1 })
   + ln(-w * 0.36, -h + rim + 0.8, -w * 0.3, -1, 0.7, P.white, 0.35);
 
+// ---- a large plane tree, mostly bare, a few yellow leaves left; trunk mottled ----
+function oldTree(o, broken) {
+  const bark = '#8e8676', patch = '#c9c2ad', leaf = ['#d9a441', '#ecc94b', '#c8713f', '#a9b89a'];
+  // limbs as tapered capsules: [points, width]
+  const limbs = [
+    [[[0, -70], [-10, -110], [-34, -150], [-52, -176]], 10], [[[0, -78], [14, -116], [40, -150], [56, -170]], 10],
+    [[[-4, -96], [-24, -118], [-44, -126]], 5.6], [[[6, -104], [2, -140], [-6, -186]], 7], [[[-18, -132], [-12, -160], [-22, -184]], 4],
+    [[[24, -132], [34, -156], [28, -182]], 4], [[[-34, -150], [-58, -152]], 3], [[[40, -150], [60, -146]], 3],
+  ];
+  let s = '';
+  for (const [pts, w] of limbs) s += capsule(pts, w, bark);
+  // twigs at the tips
+  for (const [pts] of limbs) { const [x, y] = pts.at(-1); for (let k = -1; k <= 1; k++) s += ln(x, y, x + k * 6, y - 8 - Math.abs(k) * 2, 0.7, '#6e675a'); }
+  if (broken) {
+    // the snapped limb: torn stub on the trunk, the limb hanging down by a strip of bark
+    s += capsule([[10, -92], [22, -98]], 8, bark) + poly([[22, -101], [25, -97], [21, -95], [24, -99]], '#e8dcc0', { sw: 0.6 })
+      + capsule([[23, -98], [30, -80], [34, -52], [32, -30]], 7.5, bark) + capsule([[33, -64], [44, -48], [50, -34]], 4, bark)
+      + capsule([[32, -40], [22, -24], [16, -16]], 3.2, bark) + ln(23, -98, 25, -92, 1.2, '#e8dcc0');
+    for (const [x, y] of [[50, -34], [16, -16], [32, -30]]) for (let k = -1; k <= 1; k++) s += ln(x, y, x + k * 5, y + 6, 0.6, '#6e675a');
+  }
+  s += path('M-12 0Q-10 -40 -8 -72Q0 -84 8 -72Q10 -40 12 0Z', bark, { sw: 1.4 });
+  for (const [x, y, r] of [[-3, -20, 3], [3, -38, 2.6], [-2, -55, 2.2], [4, -12, 2]]) s += ellipse(x, y, r, r * 1.6, patch, { sw: 0, op: 0.8 });
+  // the last leaves
+  let i = 0;
+  for (const [pts] of limbs) { const [x, y] = pts.at(-1); for (let k = 0; k < 4; k++, i++) s += ellipse(x + ((i * 37) % 22) - 11, y + ((i * 19) % 18) - 6, 2.4, 1.5, leaf[i % 4], { sw: 0.5 }); }
+  return s;
+}
+
 export default {
   // ---- games and media --------------------------------------------------
   'deck-of-cards': {
@@ -1550,6 +1578,88 @@ export default {
       const c = col(o, P.green);
       return capsule(arc(0, -7, 1, 0.9, 180, 360, 6), 0.4, P.steel) + rect(-1.8, -6.8, 3.6, 5.2, c, { rx: 1.6 }) + circle(0, -4.2, 1.1, dk(c, 0.2), { sw: 0.5 })
         + path('M-0.8 -1.8L0.8 -1.8L1.2 0L-1.2 0Z', P.sky, { sw: 0.5 }) + path('M-1.6 -6Q-2.2 -5 -1.6 -4', 'none', { sw: 0.4, stroke: P.white, op: 0.6 });
+    },
+  },
+
+  // ---- from the walking-to-work story ----
+  'bob-punching-bag': {
+    w: 26, h: 84, grip: [0, -40], ground: true, label: 'freestanding "human" punching bag',
+    draw: o => {
+      const c = col(o, '#e3b58e'), sh = dk(c, 0.18);
+      // weighted base, a black column, then a rubber torso with a bald head
+      return ellipse(0, -4, 13, 4.2, '#2b2724') + rect(-12, -9, 24, 6, '#2b2724', { rx: 3 }) + ellipse(0, -9, 12, 3.4, '#3d3934', { sw: 0.8 })
+        + rect(-3.4, -42, 6.8, 34, '#22201d', { rx: 1.5 }) + rect(-6, -44, 12, 4, '#22201d', { rx: 1.5 })
+        + path('M-13 -46Q-14 -60 -11 -66Q-6 -70 0 -70Q6 -70 11 -66Q14 -60 13 -46Q8 -42 0 -42Q-8 -42 -13 -46Z', c)
+        + path('M-10 -64Q-5 -61 -0.6 -63M10 -64Q5 -61 0.6 -63', 'none', { sw: 0.8, stroke: sh })
+        + path('M-4.5 -58L4.5 -58M-4 -53.5L4 -53.5M-3.6 -49L3.6 -49M0 -60L0 -45', 'none', { sw: 0.7, stroke: sh })
+        + rect(-3.2, -74, 6.4, 5, c, { sw: 1 }) + ellipse(0, -79, 6.2, 7.4, c) + ellipse(-2.2, -80, 0.9, 0.6, sh, { sw: 0 }) + ellipse(2.2, -80, 0.9, 0.6, sh, { sw: 0 })
+        + path('M-1.8 -75.6Q0 -74.8 1.8 -75.6', 'none', { sw: 0.6, stroke: dk(c, 0.35) }) + path('M0 -79.2L-0.6 -77.4L0.6 -77.4', 'none', { sw: 0.5, stroke: sh });
+    },
+  },
+  'piano-fountain': {
+    w: 64, h: 52, grip: [0, -20], ground: true, label: 'piano sculpture fountain',
+    draw: o => {
+      const c = col(o, '#2f3a3a'), stone = '#cfc8b8', water = '#9cc7d4';
+      // a round stone basin; on a plinth, a bronze grand piano with its lid up; water arcs from the lid
+      let s = ellipse(0, -5, 31, 6.5, dk(stone, 0.12)) + rect(-31, -12, 62, 7, stone, { sw: 1.2 }) + ellipse(0, -12, 31, 6.2, stone) + ellipse(0, -12.4, 27, 4.8, water, { sw: 0.8 })
+        + rep(6, i => ln(-22 + i * 9, -12.6, -18 + i * 9, -12.6, 0.5, P.white, 0.7));
+      // a grand piano seen from the keyboard side: flat body with a curved tail, lid propped up at an angle
+      s += rect(-9, -20, 18, 8, dk(stone, 0.05), { sw: 1 })
+        + path('M-18 -27L10 -27Q20 -27 21 -23.5L21 -21L-18 -21Z', c, { sw: 1.2 }) + rect(-18, -21.5, 39, 1.4, dk(c, 0.3), { sw: 0.6 })
+        + rect(-19.5, -25.6, 9, 3.4, '#e9e2cf', { sw: 0.8 }) + rep(5, i => rect(-18.8 + i * 1.6, -25.6, 0.8, 2, '#1a1a1a', { sw: 0 }))
+        + ln(-15, -21, -15, -13, 1.4, c) + ln(17, -21, 17, -13, 1.4, c) + ln(3, -21, 3, -13, 1.2, c)
+        + poly([[-8, -27.5], [12, -27.5], [20, -40], [4, -43]], dk(c, 0.12), { sw: 1.1 }) + ln(14, -27.5, 15.5, -38, 0.9, dk(c, 0.45))
+        + rect(-11, -30, 6, 2.6, dk(c, 0.2), { sw: 0.6 });
+      // jets of water from the raised lid into the basin
+      for (const [x0, x1] of [[16, 27], [8, -24], [18, 20], [6, -14]]) s += path(`M${x0} -42Q${(x0 + x1) / 2} ${-58} ${x1} -13`, 'none', { sw: 1.1, stroke: water }) + circle(x1, -13.2, 1, P.white, { sw: 0, op: 0.8 });
+      return s;
+    },
+  },
+  'rice-pile': {
+    w: 12, h: 2.6, grip: [0, -1], ground: true, label: 'pile of rice for the pigeons',
+    draw: () => {
+      let s = path('M-5.5 0Q-4 -2.6 0 -2.6Q4 -2.6 5.5 0Z', '#f4f0e2', { sw: 0.6 });
+      for (let i = 0; i < 22; i++) { const a = (i * 2.39) % 6.28, rr = 3.2 + (i % 4) * 0.9; s += ellipse(n(Math.cos(a) * rr), n(-0.2 - Math.abs(Math.sin(a)) * 0.4), 0.3, 0.15, '#fbf8ee', { sw: 0.15 }); }
+      return s;
+    },
+  },
+  'literature-cart': {
+    w: 22, h: 50, grip: [0, -44], ground: true, label: 'literature display cart',
+    draw: o => {
+      const c = col(o, '#4a5560');
+      // a folding cart on two wheels with a slanted display of pamphlets and magazines
+      let s = ln(-8, -44, -8, -3, 1.6, P.steel) + ln(8, -44, 8, -3, 1.6, P.steel) + capsule([[-8, -46], [8, -46]], 1.4, P.steel)
+        + circle(-8, -2.4, 2.6, '#22201d') + circle(8, -2.4, 2.6, '#22201d')
+        + rect(-10, -40, 20, 30, c, { rx: 1.2, sw: 1.2 }) + rect(-11, -12, 22, 2.4, dk(c, 0.3), { sw: 0.8 });
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) {
+        const x = -8.6 + k * 5.9, y = -38.6 + r * 9.2, f = [P.sky, P.cream, P.sage, P.rose, P.mustard, P.white][(r * 3 + k) % 6];
+        s += rect(x, y, 5, 7.4, f, { sw: 0.6 }) + rect(x + 0.6, y + 1, 3.8, 2.6, lt(f, -0.2), { sw: 0 }) + ln(x + 0.8, y + 5, x + 4.2, y + 5, 0.4) + ln(x + 0.8, y + 6.2, x + 3.4, y + 6.2, 0.4);
+      }
+      return s;
+    },
+  },
+  'dust-cloud': {
+    w: 60, h: 26, grip: [0, -12], ground: true, label: 'cloud of dust and leaves',
+    draw: o => {
+      const c = col(o, '#c4b48e');
+      let s = '';
+      for (const [x, y, r] of [[-22, -7, 8], [-12, -12, 11], [0, -9, 12], [12, -14, 10], [22, -8, 8], [6, -20, 8], [-6, -19, 7]]) s += circle(x, y, r, c, { sw: 0, op: 0.68 });
+      for (let i = 0; i < 14; i++) { const x = -26 + (i * 37) % 54, y = -3 - (i * 13) % 22; s += ellipse(x, y, 1.4, 0.8, i % 2 ? '#c8a24a' : '#9a6a3a', { sw: 0.4, tf: `rotate(${(i * 47) % 180} ${x} ${y})` }); }
+      return s;
+    },
+  },
+  // a big old street tree in late fall; the '-broken' version has a great limb snapped and dangling
+  'old-street-tree': { w: 120, h: 190, grip: [0, -60], ground: true, label: 'big old street tree', draw: o => oldTree(o, false) },
+  'old-street-tree-broken': { w: 120, h: 190, grip: [0, -60], ground: true, label: 'old street tree with a broken hanging limb', draw: o => oldTree(o, true) },
+  'record-crate': {
+    w: 16, h: 16, grip: [0, -15], label: 'milk crate of records',
+    draw: o => {
+      const c = col(o, '#3b5578');
+      // a plastic crate of LPs, sleeves of different colours fanned up
+      let s = '';
+      for (let k = 0; k < 9; k++) s += rect(-6.6 + k * 1.5, -16 + (k % 3) * 0.6, 1.4, 12, ['#c2412f', '#ecc94b', '#2d3c58', '#f1e6c8', '#5c8a5a', '#d39a92', '#22262e', '#e08a3c', '#a9cbd6'][k], { sw: 0.4 });
+      s += rect(-8, -11, 16, 11, c, { rx: 1, sw: 1 }) + rep(3, k => rect(-6.5 + k * 4.8, -8.5, 3.4, 5.6, mix(c, INK, 0.35), { rx: 0.6, sw: 0 })) + rect(-3, -10.4, 6, 1.6, mix(c, INK, 0.35), { rx: 0.8, sw: 0 });
+      return s;
     },
   },
 };

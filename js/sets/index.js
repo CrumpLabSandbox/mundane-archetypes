@@ -8,8 +8,14 @@ import * as work from './work.js';
 import * as civic from './civic.js';
 import * as parks from './parks.js';
 import * as venues from './venues.js';
+import * as apartment from './apartment.js';
+import * as neighborhood from './neighborhood.js';
+import * as roadworks from './roadworks.js';
+import * as campus from './campus.js';
+import * as avenue from './avenue.js';
+import * as underpass from './underpass.js';
 
-const GROUPS = { reference, homes, streets, transit, shops, work, civic, parks, venues };
+const GROUPS = { reference, homes, streets, transit, shops, work, civic, parks, venues, apartment, neighborhood, roadworks, avenue, campus, underpass };
 export const BASES = {};
 export const LOCATIONS = [];
 export const LOCATION = {};
