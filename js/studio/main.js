@@ -1,5 +1,6 @@
 // main.js — the Studio: tabs, routing and test hooks.
 import { DEFS } from '../ink.js';
+import { track } from '../track.js';
 import { LOCATIONS } from '../catalog.js';
 import { S, BOOK, story, saveStories, saveCharacters, setFirstLocation, newStory, embedAll } from './store.js';
 import { status } from './ui.js';
@@ -17,9 +18,12 @@ const TABS = ['characters', 'panel', 'story'];
 const mounted = new Set();
 let current = null;
 
+track('/studio', 'studio');
+
 export function show(tab) {
   if (!TABS.includes(tab)) tab = 'story';
   current = tab;
+  track('/studio/' + tab, 'studio ' + tab);
   for (const t of TABS) document.getElementById('tab-' + t).hidden = t !== tab;
   document.querySelectorAll('.st-tabs [data-tab]').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
   const el = document.getElementById('tab-' + tab);

@@ -20,13 +20,15 @@ async function story(id) {
 const ctxOf = data => ({ characters: Object.fromEntries((data.characters || []).map(c => [c.id, c])) });
 
 // Draw pages as they come into view: each page is one SVG.
-function lazyPages(root, data) {
+function lazyPages(root, data, id) {
   return import('./studio/pages.js').then(({ composePage }) => {
     const ctx = ctxOf(data);
     const io = new IntersectionObserver(entries => {
       for (const en of entries) if (en.isIntersecting) {
         io.unobserve(en.target);
         const i = +en.target.dataset.page;
+        // reaching the last page counts as finishing the story
+        if (id && i === data.pages.length - 1) import('./track.js').then(m => m.track('story-finished/' + id, data.title, true));
         try { en.target.innerHTML = composePage(data, i, { ctx, cls: 'comicpage' }); } catch (e) { console.error('page', i, e); }
       }
     }, { rootMargin: '900px' });
@@ -60,5 +62,5 @@ export async function reader(main, id) {
 <h1>${esc(data.title || meta.title)}</h1>${data.author ? `<p class="by">by ${esc(data.author)}</p>` : ''}${meta.blurb ? `<p class="lede">${esc(meta.blurb)}</p>` : ''}
 <p class="story-tools"><a href="data/stories/${esc(meta.file)}" download>Download the story file</a> · open it in the <a href="studio.html">Studio</a> with Import JSON to remix it</p></div>
 <div class="reader">${Array.from({ length: n }, (_, i) => `<div class="pagewrap" data-page="${i}" aria-label="Page ${i + 1}"></div>`).join('') || '<p class="lede">No pages yet.</p>'}</div>`;
-  await lazyPages(main, data);
+  await lazyPages(main, data, id);
 }

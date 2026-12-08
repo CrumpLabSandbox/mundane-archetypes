@@ -8,6 +8,7 @@ import A from '../data/exp-A.js';
 import B from '../data/exp-B.js';
 import C from '../data/exp-C.js';
 import D from '../data/exp-D.js';
+import { track } from './track.js';
 
 // ---- data -----------------------------------------------------------------
 const ORDER = Object.fromEntries(ORDERS.map(o => [o.n, o]));
@@ -178,6 +179,7 @@ function about() {
 <p><b>Mundane Archetypes</b> is an attempt to draw the structure of ordinary life: to name the small acts that most people perform most days, sort them into a taxonomy, and show each one happening in many different lives across Brooklyn and the rest of New York City.</p>
 <p>It is fiction. The twenty-four recurring people are invented, as is every anonymous figure, and any resemblance to a real person is a coincidence. The neighborhoods, train lines and avenues are real. Shop names are made up. This is a portrait built from common knowledge of how the city runs, and it is no substitute for the testimony of the people who live there.</p>
 <p>The ${EXP.length.toLocaleString()} captions and the taxonomy were written with Claude, an AI model made by Anthropic, working to a brief. No panel is a stored image: each is drawn in the browser by code, from a short instruction (place, hour, weather, posture, object, company), in flat colour and a single ink line. The same instruction always draws the same panel.</p>
+<p>Page views are counted with GoatCounter, which sets no cookies and collects nothing personal; the totals are public on the <a href="#/stats">Stats</a> page.</p>
 <p>The source is on <a href="https://github.com/CrumpLabSandbox/mundane-archetypes">GitHub</a>.</p></div>`;
 }
 
@@ -194,6 +196,16 @@ const io = new IntersectionObserver(entries => {
 
 function route(jump) {
   const [, view = '', arg = ''] = location.hash.split('/');
+  // count the view under a plain path; re-renders of the same view (filters) are not counted again
+  if (jump !== false) track('/' + [view, arg].filter(Boolean).map(decodeURIComponent).join('/'), view ? `${view}${arg ? ' ' + decodeURIComponent(arg) : ''}` : 'cover');
+  if (view === 'stats') {
+    main.innerHTML = '<p class="loading">Counting…</p>';
+    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === 'stats'));
+    document.title = 'Stats · Mundane Archetypes';
+    scrollTo(0, 0);
+    import('./stats.js').then(m => m.stats(main, { ARCHETYPES, PEOPLE }));
+    return;
+  }
   if (view === 'stories' || view === 'story') {
     main.innerHTML = '<p class="loading">Drawing the pages…</p>';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === 'stories'));
